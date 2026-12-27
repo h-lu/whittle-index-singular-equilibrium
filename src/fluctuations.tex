@@ -1,0 +1,367 @@
+\section{Stationary fluctuations at a singular cut}\label{sec:chain}
+
+Under uniform attraction, integration of \eqref{eq:tail} gives
+$\E\norm{M-p}\le C(N^{-1/2}+|\alpha_N-q|)$ in every invariant WIP
+law. For $\alpha_N=K/N=q+\beta_N/\sqrt N$ with bounded $\beta_N$,
+the mean distance is thus $O(N^{-1/2})$. We now identify the limiting
+stationary law on this scale and compute the reward loss. Counting
+changes from the threshold actions will also allow us to optimize
+over policies.
+
+\subsection{The effect of changing one action}
+
+Fix a singular point $p=F_q(p)$ with cut $j$ and write $\ell=j+1$.
+Let $H_i=\1_{\{i\le j\}}$, let $P$ have rows $P^{H_i}_{i,\cdot}$,
+and put $A=P\T$. We have $Ap=p$, $H\T p=q$. On the space
+$E=\{x\in\R^d:\1\T x=0\}$ the powers of $A$ decay exponentially
+by irreducibility and aperiodicity. Inverses of $I-A$ act on $E$.
+
+Changing action $H_i$ to $1-H_i$ adds $s_i=1-2H_i$ to the number
+of activations and $b_i=\pi_i^{1-H_i}-\pi_i^{H_i}$ to the expected
+next counts. Put $B=(b_1,\ldots,b_d)$. For $\nu\in[\nu_\ell,\nu_j]$
+write $c_i(\nu)$ for the changed action's slack in \eqref{eq:arm}.
+The threshold bias is affine on this interval. Its derivative solves
+$(I-P)h'=q\1-H$, so the slope of $c_i$ is
+\begin{equation}\label{eq:slope}
+ \gamma_i=s_i-b_i\T h'=s_i+H\T(I-A)^{-1}b_i .
+\end{equation}
+For a singleton interval use the affine extension given by the
+threshold Poisson equation. Indifference at the indices gives
+\begin{equation}\label{eq:slopes}
+ c_j(\nu)=D_j(\nu_j-\nu),\quad c_\ell(\nu)=D_\ell(\nu-\nu_\ell),
+ \qquad D_j=-\gamma_j,\quad D_\ell=\gamma_\ell .
+\end{equation}
+
+Under \eqref{eq:uniform} both $D_j,D_\ell$ are positive. Indeed the
+two local linear parts of $F_q$ on $E$, on the surplus and shortage
+sides respectively, are
+\[
+ A_j=A+b_jH\T,\qquad A_\ell=A-b_\ell H\T .
+\]
+By the rank-one determinant formula,
+$\det(I-A_i)=D_i\det(I-A)$ for $i=j,\ell$. Here $\det(I-A)>0$.
+If $D_i\le0$, the characteristic polynomial of $A_i$ has a real
+root in $[1,\infty)$. A corresponding real eigenvector cannot lie
+in $\ker H\T$ since $A$ is stable. Orient it into side $i$ and
+start sufficiently close to $p$ along it. The orbit stays on that
+ray through the fixed number of steps in \eqref{eq:block}, without
+decreasing its distance, a contradiction.
+
+Whenever $D_j,D_\ell>0$, for small $\delta\ne0$ put $i=\ell$ if
+$\delta>0$ and $i=j$ otherwise. Changing a fraction $\abs\delta/D_i$
+in state $i$ at the composition
+\begin{equation}\label{eq:shift}
+ p_\delta=p+\frac{\abs\delta}{D_i}(I-A)^{-1}b_i
+\end{equation}
+balances the population and gives activity $q+\delta$ by
+\eqref{eq:slope}. It is feasible by full support and agrees with
+WIP. Thus $p_\delta$ is regular and by \eqref{eq:value} at price
+$\nu_i$,
+\begin{equation}\label{eq:piece}
+ V(q+\delta)=V(q)+\nu_i\delta .
+\end{equation}
+Neither calculation requires attraction at $p_\delta$.
+
+\subsection{The scale of the budget discrepancy}
+
+Write $t=N^{-1/2}$, $\alpha_N=K/N$, $\beta_N=(\alpha_N-q)/t$.
+In finite-system equations take $\beta=\beta_N$. Use
+$X=(M-p)/t$ and let $U_i$ be $t$ times the number of changes in
+state $i$. Every feasible allocation obeys
+\begin{equation}\label{eq:scaled}
+ \begin{aligned}
+ s\T U&=\beta-H\T X,\qquad 0\le tU_i\le M_i,\qquad U_i/t\in\mathbb Z,\\
+ X'&=AX+BU+\xi_N,\qquad \E[\xi_N\mid X,U]=0 .
+ \end{aligned}
+\end{equation}
+Given the full history and current actions, the law of $\xi_N$ still
+depends only on $X,U$. Suppose $D_j,D_\ell>0$. For any stationary
+occupation of reward $\bar R$, any $\nu\in[\nu_\ell,\nu_j]$ and
+all sufficiently small $\abs{\alpha_N-q}$,
+\eqref{eq:arm}, \eqref{eq:value} and \eqref{eq:piece} yield
+\begin{equation}\label{eq:slack}
+ \begin{aligned}
+ (V(\alpha_N)-\bar R)/t&=\E[c(\nu)\T U]-k_\nu(\beta),\\
+ k_\nu(\beta)&=(\nu-\nu_\ell)\beta_++(\nu_j-\nu)(-\beta)_+ .
+ \end{aligned}
+\end{equation}
+Indeed the mean slack before scaling is $g_\nu+\nu\alpha_N-\bar R$.
+Identity \eqref{eq:slack} also holds for limits of expected empirical
+occupations since endpoint terms vanish.
+
+In a fixed neighborhood of $(p,q)$ in the original variables WIP
+uses $U=w_\beta(X)$, where
+\begin{equation}\label{eq:w}
+ w_\beta(x)=e_j(H\T x-\beta)_++e_\ell(\beta-H\T x)_+,\qquad
+ f_\beta(x)=Ax+Bw_\beta(x).
+\end{equation}
+For a categorical draw with probabilities $\pi_i^a$, write
+$C_i^a=\diag(\pi_i^a)-\pi_i^a(\pi_i^a)\T$. The limiting recursion
+on $E$ has fresh independent Gaussian innovations at each step,
+\begin{equation}\label{eq:chain}
+ X'=f_\beta(X)+Z,\qquad Z\sim\gauss(0,\Gamma),\qquad
+ \Gamma=\sum_i p_i C_i^{H_i}.
+\end{equation}
+The invariant law need not be Gaussian.
+
+For common changes and innovations, state differences evolve by $A$.
+A difference is invisible to all subsequent budgets exactly when it
+lies in
+\begin{equation}\label{eq:quotient}
+ \mathcal K=\bigcap_{n\ge0}\ker(H\T A^n|_E).
+\end{equation}
+Let $\Pi:E\to\bE=E/\mathcal K$ be the quotient map. We identify $\bE$ with the orthogonal
+complement of $\mathcal K$ in $E$ and use its Euclidean coordinates.
+Since $\mathcal K$ is $A$-invariant, $f_\beta$ induces a map on
+$\bE$ and $w_\beta$ depends only on $\Pi x$. Some sharper estimates
+will assume
+\begin{equation}\label{eq:rank}
+ \Pi\,\operatorname{range}\Gamma=\bE .
+\end{equation}
+This says that $\Pi Z$ has a positive definite covariance.
+It holds in particular for strictly positive transition matrices.
+
+\begin{theorem}\label{th:stationary}
+At a singular point satisfying \eqref{eq:uniform}, for every
+$\beta\in\R$ the recursion \eqref{eq:chain} has a unique invariant
+probability $\mu_\beta$. If $\beta_N\to\beta$, then under any sequence of
+stationary WIP laws, $X$ converges to $\mu_\beta$ in distribution
+and in all absolute moments. For any fixed $\nu\in[\nu_\ell,\nu_j]$ set
+\[
+ \JW(\beta)=\int c(\nu)\T w_\beta(x)\,\mu_\beta(\dd x).
+\]
+Uniformly on each bounded interval of $\beta_N$ and over initial laws,
+\begin{equation}\label{eq:leadingW}
+ \loss(\alpha_N)=t[\JW(\beta_N)-k_\nu(\beta_N)]+o(t).
+\end{equation}
+The coefficient is continuous and strictly positive at every finite
+$\beta$ if $\nu_j>\nu_\ell$. Under \eqref{eq:rank} the error is
+$O(t^2)$. For $\nu_j=\nu_\ell$, $\loss(\alpha_N)\le C e^{-cN}$
+uniformly for $\abs{\alpha_N-q}$ sufficiently small.
+\end{theorem}
+\subsection{Uniqueness with singular noise}
+
+Even when a single innovation cannot affect the budget, a later
+observation of it can. We use the first such observation to prescribe
+a finite sequence of sides of the cut and obtain a common component
+of transition laws.
+
+\begin{lemma}\label{lem:unique}
+Under \eqref{eq:uniform}, \eqref{eq:chain} has a unique invariant
+probability. It has a bounded exponential square moment uniformly
+for $\beta$ in compact sets, with a sufficiently small exponent.
+\end{lemma}
+\begin{proof}
+We first obtain an invariant law and locate the first time at which
+noise affects the choice of side. We then identify the coordinates
+in which a prescribed sequence of sides can produce a density.
+
+\textbf{Step 1. Existence and the first noisy observation.}
+Homogeneity near the interior point $p$ and \eqref{eq:block} give
+$\norm{f_0^h(x)}\le\norm x/2$ on all of $E$ by scaling. Comparison
+over $h$ steps gives \eqref{eq:stochblock} with $D_n=\norm{X_n}$,
+$\abs\beta$ in place of $\abs{\alpha-q}$ and noise of order one.
+The convexity argument there gives uniform Gaussian tails from zero.
+Tight Ces\`aro averages have invariant limit points by continuity
+of the transition on bounded continuous functions. The same tail
+bound holds for any invariant law since $2^{-k}\norm{X_0}$ tends
+to zero in probability.
+
+Let $S=\operatorname{range}\Gamma$ and $\Sigma=\diag(p)-pp\T$.
+By $Ap=p$ we have $\Gamma=\Sigma-A\Sigma A\T$ and hence
+\begin{equation}\label{eq:gram}
+ \sum_{n\ge0}A^n\Gamma(A\T)^n=\Sigma,\qquad
+ H\T\Sigma H=q(1-q)>0 .
+\end{equation}
+Let $m$ be the first $n$ with $H\T A^n S\ne\{0\}$. Write $L=A_j$
+and $b=b_j+b_\ell$. Then
+\begin{equation}\label{eq:hinge}
+ f_\beta(x)=Lx-\beta b_j+b(\beta-H\T x)_+ .
+\end{equation}
+An input $z_i\in S$ added at arrival time $i$ first affects the
+observation $H\T X_{i+m}$ with nonzero linear coefficient
+$H\T A^m|_S$. Indeed its variations up to that time are $A^n z_i$
+after $n$ further steps, since for $n<m$ they leave the observation
+unchanged. Later inputs cannot affect $H\T X_{i+m}$. We can therefore
+prescribe any finite sequence of strict signs of $H\T X_k-\beta$
+starting at $k=m+1$, using successive inputs.
+
+\textbf{Step 2. Which coordinates can vary?}
+Let $\mathcal U$ be the span of the spaces $L^n S$, $n\ge0$,
+and $\mathcal R$ its sum with the span of $L^n b$, $n\ge0$.
+On $E/\mathcal R$ the update is deterministic affine. The induced
+linear map is stable since the projection of $f_0^h$ halves the
+quotient norm (take the infimum over lifts). Thus all invariant
+laws lie in one affine translate of $\mathcal R$, over the unique
+fixed point in the quotient. Choose an origin in that translate.
+On $\mathcal R/\mathcal U$ split the induced $L$ into its nilpotent
+and invertible parts on $V_0,V_1$, respectively, by taking kernel
+and image of a sufficiently high power. Write $J$ for the invertible
+restriction and $b_1'$ for the $V_1$ component of the image of $b$.
+Every tail of $(J^n b_1')_{n\ge0}$ spans $V_1$, by invertibility and
+the definition of $\mathcal R$.
+
+\textbf{Step 3. A common transition component.}
+Call a step with $H\T x>\beta$ a surplus step. Choose $r>m$ large
+enough that after $r$ consecutive surplus steps the $V_0$ coordinate
+is independent of its initial value and the inputs allow arbitrary
+variations in $\mathcal U$ in the affine formula.
+This follows from nilpotence and the span of $S,\ldots,L^{r-1}S$.
+Choose a sequence of surplus steps interspersed with isolated
+shortages, with at least $r$ surplus steps before, between and after
+the shortages. Choose the numbers $n$ of steps following the shortages
+so that the corresponding $J^n b_1'$ span $V_1$. This is possible
+by choosing the numbers in increasing order with gaps greater than
+$r$, using the tail span property. No shortages are needed if $V_1=0$.
+
+Let $T$ be the terminal time and $k$ any shortage time.
+First extend the affine formulas to all inputs, ignoring the sign
+constraints. The observation delay and the two uses of surplus
+blocks are shown here.
+\[
+ \begin{array}{rcll}
+ z_i\text{ enters }X_i &\longrightarrow& H\T X_{i+m}
+    &\text{first observation affected}\\
+ X_{k-r}\xrightarrow{r\ \mathrm{surpluses}} X_k
+    \xrightarrow{\mathrm{shortage}} X_{k+1}
+    &\xrightarrow{n=T-k-1}& X_T
+    &J^n b_1'\text{ in }V_1\\
+ X_{T-r} &\xrightarrow{r\ \mathrm{surpluses}}& X_T
+    &V_0\text{ fixed},\quad\mathcal U\text{ free}
+ \end{array}
+\]
+For each such $k$, the inputs $z_{k-r+1},\ldots,z_k$ vary $X_k$
+arbitrarily in $\mathcal U$ without changing its image in
+$\mathcal R/\mathcal U$. Since $H\T\mathcal U\ne0$ by Step~1, we can
+vary $\beta-H\T X_k$ by any amount. The input blocks are disjoint,
+so we prescribe these variations successively, compensating for the
+effects of earlier changes. By \eqref{eq:hinge} each unit variation
+contributes $J^{T-k-1}b_1'$ to the terminal $V_1$ coordinate. These
+vectors span $V_1$. The last $r$ inputs then adjust the terminal
+$\mathcal U$ component arbitrarily. Thus the affine map has full
+rank on the terminal slice with fixed $V_0$ coordinate.
+
+To respect the strict signs, take any compact set of starts in the
+invariant translate. Begin the prescribed steps at time $m+1$.
+Choose a reference input sequence from zero for $\beta=0$ by
+Step~1, and multiply the inputs by $R>0$. The reference path scales
+by $R$. For the given $\beta$ and all the compact starts, deviations
+from that path are bounded independently of $R$ by finite-time
+Lipschitz continuity, also under any fixed bounded input perturbations.
+Allow the first $m+1$ inputs to vary within unit balls around their
+centers. The resulting terminal centers for the prescribed affine
+steps differ by a uniformly bounded amount. By the full rank just
+proved, a fixed sufficiently large ball of variations of the remaining
+inputs covers a common unit ball in the terminal affine slice, with
+room to spare (use a linear right inverse). Now take $R$ large so
+all those perturbations preserve the signs. The joint Gaussian density
+on the product of copies of $S$ is bounded below on these compact
+input sets. Integrating in the kernel directions of the surjection
+and over the first input balls gives a positive common lower bound
+times Lebesgue measure on the terminal ball.
+
+If two invariant probabilities differed, the normalized positive
+and negative parts of their difference would be mutually singular
+invariant probabilities. Indeed their images still have the same
+masses and difference, hence give the Jordan decomposition. On a
+compact set of positive mass for both, the common component for one
+iterate contradicts singularity.
+\end{proof}
+
+\subsection{Passage from one step to stationary reward}
+
+We state the sampling estimate also for controls other than WIP.
+It will be used for a lower bound on the optimal loss even when the
+limiting noise is singular.
+
+\begin{lemma}\label{lem:couple}
+Given any counts and allocation in \eqref{eq:scaled}, let
+$\Lambda=1+\norm X+\norm U$. There is a coupling with $Z$ of
+\eqref{eq:chain} satisfying
+\[
+ \big(\E\norm{\xi_N-Z}^2\big)^{1/2}\le C t^{1/2}\Lambda .
+\]
+Under \eqref{eq:rank} one can couple $\Pi\xi_N,\Pi Z$ with root
+mean square distance at most $Ct\Lambda$. For the part of $\xi_N$ from
+arms retaining their threshold action, the bound $Ct\Lambda$ holds on
+$E$ without \eqref{eq:rank}.
+\end{lemma}
+
+\Cref{sec:normal} proves this by successive binomial couplings.
+For a rate in \eqref{eq:leadingW} we use a Poisson equation on the
+quotient. The following argument also specifies how the solution
+depends on $\beta$.
+
+\begin{lemma}\label{lem:poisson}
+Assume \eqref{eq:uniform} and \eqref{eq:rank}. Write $Q_\beta$ for the kernel of
+\eqref{eq:chain}. For $g_\beta(x)=c(\nu)\T w_\beta(x)$ there is a
+jointly continuous function $h_\beta(x)$ of $\beta,\Pi x$ such that
+\begin{equation}\label{eq:poisson}
+ \begin{gathered}
+ h_\beta-Q_\beta h_\beta=g_\beta-\JW(\beta),\qquad
+ \abs{h_\beta(x)}\le C(1+\norm x),\\
+ \abs{h_\beta(x)-h_\beta(y)}
+ \le C(1+\norm x+\norm y)\norm{x-y}.
+ \end{gathered}
+\end{equation}
+The constants can be chosen uniformly over bounded $\beta$.
+\end{lemma}
+\begin{proof}
+Work on $\bE$. The induced $f_0^h$ at least halves the norm, so for
+$T=Q_\beta^h$ and $V_0(x)=1+\norm x$, $TV_0\le V_0/2+b_0$,
+as in Step~1 of \cref{lem:unique}. On $V_0\le R$, all $T(x,\cdot)$
+dominate a common measure of mass $\epsilon_R>0$ by the strictly
+positive Gaussian density, keeping intermediate states in a fixed
+ball. Both estimates are uniform for bounded $\beta$.
+
+For $x\ne y$ set $d_a(x,y)=2+a[V_0(x)+V_0(y)]$, and $d_a(x,x)=0$.
+If $s=V_0(x)+V_0(y)>R>4b_0$, any coupling after $h$ steps has
+expected $d_a$ at most $2+a(s/2+2b_0)$, a uniform factor less than
+one times $d_a(x,y)$ for fixed $a>0$. On $s\le R$, coupling the
+common measure identically subtracts $2\epsilon_R$ from this bound,
+so choosing $a$ small gives strict uniform contraction there too.
+Consequently the seminorm $\sup_{x\ne y}\abs{g(x)-g(y)}/d_a(x,y)$
+contracts geometrically under $T$.
+
+Apply this to $Q_\beta^i g_\beta$, $0\le i<h$, which have uniform
+linear growth, and integrate differences against $\mu_\beta$.
+It follows that $\sum_{n\ge0}(Q_\beta^n g_\beta-\JW(\beta))$
+converges with a geometric tail bounded by a constant times
+$1+\norm x$. Its sum solves \eqref{eq:poisson}. The expectations
+at each finite time are jointly continuous. The stationary mean is
+continuous as the locally uniform limit of these expectations.
+Finally Gaussian convolution of the sum has gradient bounded by
+$C(1+\norm x)$ by differentiation of the density. The equation and
+the Lipschitz bounds for $f_\beta,g_\beta$ give the difference bound.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:stationary}]
+By \eqref{eq:tail} all powers of $\norm X$ are uniformly integrable
+for bounded $\beta_N$. In every subsequential limit with
+$\beta_N\to\beta$, stationarity passes to \eqref{eq:chain} against
+bounded Lipschitz tests by \cref{lem:couple}, since \eqref{eq:w}
+applies on every fixed scaled ball for large $N$. By \cref{lem:unique}
+the limit is $\mu_\beta$. The same tightness and uniqueness argument
+gives continuity in $\beta$ of the invariant law and all its moments.
+The exception to $U=w_{\beta_N}(X)$ has probability $O(e^{-cN})$
+and $\norm U\le1/t$. Hence \eqref{eq:slack} gives \eqref{eq:leadingW},
+uniformly by subsequences.
+
+Under \eqref{eq:rank}, stationarity gives
+$\E g_\beta(X)-\JW(\beta)=\E[h_\beta(X')-Q_\beta h_\beta(X)]$.
+On a WIP step satisfying \eqref{eq:w}, the conditional absolute
+error in expectation is at most $Ct(1+\norm X)^2$ by
+\cref{lem:couple,lem:poisson} and Cauchy--Schwarz. Elsewhere the
+growth bound costs $O(1/t)$. This proves the $O(t^2)$ assertion.
+
+For $\beta\ge0$, choosing $\nu_\ell$ gives coefficient
+$D_j(\nu_j-\nu_\ell)\int(H\T x-\beta)_+\,\mu_\beta(\dd x)$.
+For $\beta\le0$, choosing $\nu_j$ gives
+$D_\ell(\nu_j-\nu_\ell)\int(\beta-H\T x)_+\,\mu_\beta(\dd x)$.
+The coefficient is independent of the price by \eqref{eq:slack}
+and passage to the limit along integer budgets with $\beta_N\to\beta$. From each start, $H\T X_{m+1}$ is a translate
+of a nonconstant normal by Step~1 of \cref{lem:unique}, so both
+signs have positive stationary probability. At a tie the same
+price has zero slack locally for all small quota shifts, giving
+the exponential estimate by \eqref{eq:tail}.
+\end{proof}

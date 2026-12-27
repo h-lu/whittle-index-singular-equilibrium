@@ -1,0 +1,261 @@
+\section{Uniform attraction and the loss to the relaxation}\label{sec:uniform}
+
+We first identify the reward at a fixed point and then bound the
+distance of the stochastic population from that point. This gives
+the upper bound without a linearization across the cut.
+
+\subsection{Actions, prices and occupation measures}
+
+An arm in state $i\in\{1,\ldots,d\}$ receives a bounded reward $r_i^a$
+and moves according to row $i$ of $P^a$, where $a=1$ means active and
+$a=0$ passive. Write $\pi_i^a$ for this row as a column. The controller
+observes all states at integer epochs and selects exactly $K=N\alpha$
+arms, $0<K<N$. Transitions are simultaneous and conditionally independent
+given the history and the chosen actions.
+
+Each deterministic stationary rule on one arm is assumed to induce one
+aperiodic communicating class containing all states. The single closed
+class requirement of \cite[Section~2.1]{GGYpre} is stated for the
+population in \cite[Section~2.1]{GGYauthor}. That hypothesis implies
+ours. Indeed, one may apply any prescribed rule to the first arm,
+filling the remaining $K-a$ places from the other arms. The autonomous
+first coordinate inherits irreducibility and aperiodicity.
+
+Fix any initial law. Let $\opt(\alpha)$ be the supremum over
+nonanticipating policies of the upper Ces\`aro average of expected
+per-arm rewards. A deterministic stationary policy attains this value
+as a limit, as required for the formulation in \cite[(2)--(3)]{GGYpre}.
+Here is a finite-state argument that also permits several population
+classes. In the discounted problem a common deterministic stationary
+rule is optimal along a sequence of discount factors $\theta\uparrow1$,
+by Bellman contraction and finiteness. For this rule with matrix $Q_f$
+and reward $r_f$, $(I-\theta Q_f)^{-1}r_f$ is rational in $\theta$
+and $O((1-\theta)^{-1})$. Thus its expansion is
+$g/(1-\theta)+h+O(1-\theta)$.
+For any rule with transition matrix $Q$ and reward vector $r$ the first
+two Bellman comparisons give
+\[
+ Qg\le g,\qquad r+Qh-h\le g+C(g-Qg).
+\]
+In rows with $Qg=g$ the constant term gives the second inequality
+directly. A finite $C$ covers all other rows. Both are equalities for
+the selected rule. Thus expected $g$ is nonincreasing under every
+policy, and summation bounds the upper average by the initial mean of
+$g$, attained by that rule. The proof applies to counts, since
+feasibility, rewards and next-count laws depend only on the state and
+action counts. Labeled policies can randomize over these counts using
+the history and have the same upper bound.
+
+In the single-arm problem let $\nu$ be a charge for activation,
+equivalent up to a constant to a subsidy for passivity. The optimal
+average $g_\nu$ and bias $h_\nu$ satisfy
+\begin{equation}\label{eq:arm}
+ g_\nu+h_{\nu,i}
+   =\max_{a=0,1}\{r_i^a-\nu a+(\pi_i^a)\T h_\nu\}.
+\end{equation}
+Indeed the preceding argument gives constant gain by irreducibility.
+The \emph{slack} of an action is the left side minus its term on
+the right. Under every optimal deterministic rule the stationary
+mean slack is zero. Since all states recur, the rule uses only
+maximizers, and conversely any maximizing rule is optimal. The bias
+normalized by $h_{\nu,1}=0$ is unique by the Poisson equation of any
+such rule. It is continuous piecewise affine in $\nu$ since each
+rule's gain and normalized bias are affine and its optimality interval
+is closed.
+
+In particular, passivity in a given state has zero slack exactly
+when some optimal deterministic rule is passive in that state.
+This identifies the set used to define the index in
+\cite[Definition~2.1]{GGYpre} and \cite[Definition~1]{GGYauthor}.
+\begin{definition}\label{def:index}
+The arm is \emph{indexable} if the set of states where passivity
+maximizes \eqref{eq:arm} increases by inclusion with $\nu$. The
+\emph{Whittle index} $\nu_i$ is the infimum of the prices at which
+$i$ belongs to this set.
+\end{definition}
+
+We assume indexability. The constant-action rules have price-independent
+normalized biases, so they are strictly optimal at the respective
+price extremes. Thus indices are finite, and by continuity there is
+indifference at $\nu_i$. Activity is optimal below $\nu_i$ and
+passivity above it. We allow additional indifference above $\nu_i$.
+The stronger convention in \cite[Definition~1 and Appendix~A.1]{GGK}
+requires nesting of the active sets of every pair of Bellman optimal
+rules at strictly ordered prices. It excludes these additional ties.
+
+For the time-average constraint in \cite[(5)]{GGYpre} and
+\cite[(4)--(5)]{GGYauthor} we allow stationary randomization.
+The deterministic stationary rules of \cite[Section~2.1]{GGYauthor}
+suffice for the hard problem. On one arm they need not realize a
+prescribed average activity. In the two-state reset, for instance,
+they realize only $0,1/2,1$.
+Since the masses in \cite[(6)]{GGYauthor} sum to one, we read its
+objective per arm, consistently with Theorem~1 and (10) there.
+With $z_i^a$ the mass in state $i$ using action $a$, the LP is
+\begin{equation}\label{eq:lp}
+ \begin{aligned}
+ V(\alpha)&=\max_{z\ge0}\ \sum_{i,a}r_i^a z_i^a,\\
+ &\sum_a z_j^a=\sum_{i,a}z_i^a P^a_{ij}\quad(1\le j\le d),
+ \qquad \sum_{i,a}z_i^a=1,\qquad \sum_i z_i^1=\alpha .
+ \end{aligned}
+\end{equation}
+Every limit of expected time-averaged occupation fractions satisfies
+balance by telescoping state counts. Conversely, conditioning $z$ on
+the state gives a randomized rule, arbitrary in zero-mass states.
+Its matrix contains the support of a deterministic rule and hence
+is irreducible. Its stationary occupation is $z$, so independent copies realize
+the time-average constraint almost surely by the finite-chain
+ergodic theorem.
+The value $V$ is concave piecewise affine and Lipschitz on $[0,1]$,
+by projection of the compact occupation polytope onto activity and
+reward. Writing $\Wip$ for the WIP average, we have
+\begin{equation}\label{eq:gaps}
+ \loss=V-\Wip,\qquad \lossO=V-\opt\ge0,\qquad
+ \gap=\opt-\Wip=\loss-\lossO\ge0 .
+\end{equation}
+
+\subsection{The priority map}
+
+Label states in decreasing index order. Gast, Gaujal and Yan assume
+distinct indices in \cite[Section~3.1]{GGYpre} and
+\cite[Section~3.1]{GGYauthor}. We break ties by fixing a strict order
+of states, as discussed in footnote~2 of both versions. Any
+nonanticipating choice among arms in the same state gives the same
+count law. For state proportions $m$ in the simplex $\Delta$,
+the active fractions, expected next proportions and reward under WIP
+are
+\begin{equation}\label{eq:map}
+ \begin{aligned}
+ a_i&=\min\{m_i,(\alpha-\textstyle\sum_{j<i}m_j)_+\},\\
+ F_\alpha(m)&=\sum_i\big[(m_i-a_i)\pi_i^0+a_i\pi_i^1\big],\\
+ R_\alpha(m)&=\sum_i\big[(m_i-a_i)r_i^0+a_i r_i^1\big].
+ \end{aligned}
+\end{equation}
+These functions are jointly Lipschitz and piecewise affine in
+$(m,\alpha)$ with finitely many pieces. The empirical proportions
+$M$ form a finite Markov chain, so expected Ces\`aro rewards converge.
+
+\begin{definition}\label{def:cut}
+At a reference quota $0<q<1$, a fixed point $p=F_q(p)$ is
+\emph{singular} if $\sum_{i\le j}p_i=q$ for some $j$, called the
+\emph{cut}. Otherwise it is \emph{regular}. We say that $p$ is
+\emph{uniformly attracting} if
+\begin{equation}\label{eq:uniform}
+ \lim_{n\to\infty}\sup_{m\in\Delta}\norm{F_q^n(m)-p}=0 .
+\end{equation}
+\end{definition}
+
+At a fixed point the fractions in \eqref{eq:map} satisfy
+\eqref{eq:lp}, so $p$ has full support and any cut is unique. Take $\nu$ equal to the
+index of the partially active state, or any $\nu\in[\nu_{j+1},\nu_j]$
+at a cut. All actions used have zero slack. Averaging
+\eqref{eq:arm} over any feasible occupation bounds its reward by
+$g_\nu+\nu q$, with equality here. Hence
+\begin{equation}\label{eq:value}
+ R_q(p)=V(q)=g_\nu+\nu q .
+\end{equation}
+
+On the compact simplex, \eqref{eq:uniform} is equivalent to convergence
+from every start and Lyapunov stability, meaning that for every
+$\varepsilon>0$ all iterates from a sufficiently small neighborhood
+of $p$ lie within $\varepsilon$ of $p$. Indeed uniform attraction
+controls late times and continuity controls the finitely many others.
+Conversely each start has a neighborhood mapped after finitely many
+steps into a stability neighborhood. A finite subcover bounds all
+entrance times.
+
+\subsection{A common time for halving the distance}
+
+For discrete-time conewise linear inclusions Shen and Hu
+\cite[Theorem~3]{SH} prove equivalence of asymptotic and exponential
+stability in their strong sense. Here a scaling argument gives a
+direct estimate on the entire simplex, comparing each orbit only
+with $p$.
+
+\begin{lemma}\label{lem:block}
+For a continuous map $F:\Delta\to\Delta$ affine on each of finitely many closed
+polyhedra covering $\Delta$, uniform attraction to a fixed point $p$
+implies that for some integer $h\ge1$,
+\begin{equation}\label{eq:block}
+ \norm{F^h(m)-p}\le\tfrac12\norm{m-p}\qquad(m\in\Delta).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose a radius $R>0$ such that all pieces meeting the relative
+$R$-ball contain $p$. In this ball,
+$F(p+t v)-p=t(F(p+v)-p)$ for $0\le t\le1$, by affinity on the
+segment. By stability choose $0<r<R$ so that orbits from the closed
+$r$-ball stay in the $R$-ball. Decrease $r$ so that every feasible
+ray from $p$ remains feasible to radius $r$ (the other bounding
+hyperplanes are a positive distance away). Choose $h$ so that
+$F^h(\Delta)$ lies within $r/2$ of $p$. This suffices outside the
+$r$-ball. Inside, scale the whole orbit from radius $r$ on the same
+ray by the factor $\norm{m-p}/r$ about $p$.
+\end{proof}
+
+The estimate persists under the one-step sampling errors with a shift
+for a possibly different implemented quota.
+\begin{theorem}\label{th:uniform}
+Assume \eqref{eq:uniform}. There are $c,C>0$, depending only on the
+arm, order and $q$, such that for every $N$, $0<K<N$ and
+$\alpha=K/N$, every invariant WIP law satisfies
+\begin{equation}\label{eq:tail}
+ \Prob\{\norm{M-p}>C\abs{\alpha-q}+u\}\le C e^{-cNu^2}
+ \qquad(u\ge0).
+\end{equation}
+For every initial law,
+\begin{equation}\label{eq:upper}
+ 0\le\gap(\alpha)\le\loss(\alpha)\le C(N^{-1/2}+\abs{\alpha-q}).
+\end{equation}
+At $\alpha=q$ the upper bound improves to $C e^{-cN}$ for a regular
+point or a cut with equal adjacent indices.
+\end{theorem}
+\begin{proof}
+Apply Hoeffding's inequality conditionally in each coordinate to get
+\[
+ \Prob\{\sqrt N\norm{M'-F_\alpha(M)}>z\mid M\}\le C e^{-cz^2}
+ \qquad(z\ge0).
+\]
+Compare $h$ steps with the $F_q$ orbit from $M_n$.
+By joint Lipschitz continuity and \eqref{eq:block}, for
+$D_n=\norm{M_n-p}$,
+\begin{equation}\label{eq:stochblock}
+ D_{n+h}\le D_n/2+C\abs{\alpha-q}+Z_n/\sqrt N,\qquad
+ \E e^{c Z_n^2}\le C ,
+\end{equation}
+where $Z_n$ is a constant times the maximum scaled error in the block.
+After $k$ blocks, the noise in units of $N^{-1/2}$ is bounded by a
+sum with weights $1,1/2,\ldots,2^{1-k}$. Half this sum still has a
+uniform exponential square moment by convexity, placing the missing
+weight at zero. The initial term is bounded by
+$2^{-k}\operatorname{diam}(\Delta)$. Letting $k\to\infty$ in
+stationarity gives \eqref{eq:tail}.
+
+Integrate \eqref{eq:tail} and use \eqref{eq:value} and the Lipschitz
+bounds for $V,R$. This proves \eqref{eq:upper} in each invariant law,
+hence in the Ces\`aro limit from each start. For the last assertion,
+in a neighborhood of $p$ all actions used have zero slack at the
+same price as at $p$. At a tied cut both adjacent states are
+indifferent. The stationary mean slack equals $\loss(q)$ by balance
+and \eqref{eq:value}, so only the exponentially unlikely complement
+contributes.
+\end{proof}
+
+Rounding $Nq$ to either adjacent integer changes $V$ by $O(N^{-1})$
+and is covered by \eqref{eq:upper}. Independent redraws from the
+two integers at each step with mean $Nq$ give a different budget
+constraint. In that case \eqref{eq:stochblock} holds with
+$\abs{\alpha-q}$ replaced by $1/N$, and the relaxation uses $V(q)$.
+
+The inverse square root bound also holds with transient states if
+each deterministic rule has one recurrent class and indexability uses
+the Bellman maxima of \eqref{eq:arm}. Indeed the single-arm gain is
+still constant. For two biases, the states of maximum difference
+are closed under a maximizing selector for the first, and those of
+minimum difference under one for the second. If disjoint, combining
+these selectors contradicts the single-class assumption. This gives
+bias uniqueness up to constants and the same piecewise affine
+description by Bellman optimal selectors. Randomized rules still have
+one recurrent class by support inclusion. Thus \eqref{eq:value} and
+the proof through \eqref{eq:upper} remain valid even on a face.
+We use full recurrence in the rest of the paper.

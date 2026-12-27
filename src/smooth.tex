@@ -1,0 +1,148 @@
+\section{A one-step expansion on the count lattice}\label{sec:lattice}
+
+We prove \eqref{eq:edge} under \eqref{eq:rank}. The projection
+of the count lattice under $\Pi$ need not be discrete. We use
+Fourier inversion on the space of the threshold draws, then add
+the remaining draws after smoothing. This order of operations
+also handles biases with a kink at the cut.
+
+All estimates are uniform for bounded $\beta$. We write
+$\operatorname{poly}(\Lambda)$ for a fixed polynomial bound whose
+degree can increase between estimates. It suffices to consider
+$t\Lambda\le\epsilon$ for sufficiently small fixed $\epsilon>0$.
+Elsewhere the growth bounds for the biases and the derivatives
+of their convolutions give \eqref{eq:edge} with a larger exponent.
+Conditionally on $(x,u)$, write $\xi_N=Y_N+V_N$ as the independent
+sums from unchanged and changed arms. Their covariances are
+\begin{align*}
+ \cov Y_N&=\Gamma+t\Gamma^-,& \Gamma^-&=\sum_i(x_i-u_i)C_i^{H_i},\\
+ \cov V_N&=t\Gamma^+,& \Gamma^+&=\sum_i u_i C_i^{1-H_i}.
+\end{align*}
+In particular $\dot\Gamma=\Gamma^-+\Gamma^+$.
+
+\paragraph{Step 1. Local probabilities.}
+Let $S=\operatorname{range}\Gamma$. Join two output states by an
+edge when some threshold row gives both positive probability. A
+linear functional has zero variance on all these rows exactly when
+it is constant on each connected component. Thus $S$ consists of
+vectors summing to zero on each component. In each component choose
+a root $o$ and the basis vectors $e_i-e_o$ for the nonroot vertices.
+In the resulting coordinates of dimension $D=\dim S$ each draw
+minus the root vector of its component is zero or a coordinate
+vector. The law of $Y_N$ is supported on a translate of
+$t\mathbb Z^D$. Write $\phi$ for the density of $Z$ in these
+coordinates and use the corresponding coordinates for all moment
+tensors on $S$.
+
+At every node $z$ of the translated lattice we claim
+\begin{equation}\label{eq:inversion}
+ \begin{aligned}
+ t^{-D}\Prob(Y_N=z)
+   &=\phi(z)+t p_1(z)+t^2p_2(z)+O(t^3\operatorname{poly}(\Lambda)),\\
+ p_1&=\tfrac12\Gamma^-:D^2\phi-\tfrac16 T:D^3\phi ,
+ \end{aligned}
+\end{equation}
+where $p_2$ is a linear combination of derivatives of $\phi$
+through order six with coefficients bounded by
+$\operatorname{poly}(\Lambda)$. Keeping $p_2$ permits summation
+of the uniform remainder without a logarithmic loss.
+
+Indeed every threshold row occurs at least $cN$ times.
+The product of characteristic function moduli for one unscaled
+draw per row equals one on $[-\pi,\pi]^D$ only at zero. Equality
+requires agreement of phases along all edges, hence agreement
+with the root phase in each component. Compactness away from zero
+and the positive definite quadratic term near zero then give
+$\abs{\E e^{\mathrm i s\T Y_N}}\le e^{-c_0\norm s^2}$ for
+$\norm s_\infty\le\pi/t$.
+
+On $\norm s\le N^{1/16}$ the log characteristic function is
+\[
+ -\tfrac12 s\T\Gamma s+tA_1(s)+t^2 A_2(s)
+       +O(t^3\Lambda(\norm s^4+\norm s^5)),\qquad
+ A_1(s)=-\tfrac12s\T\Gamma^-s+\tfrac16 T:(\mathrm i s)^{\otimes3}.
+\]
+Here $A_2$ uses the third cumulants with weights $x_i-u_i$ and
+the fourth cumulants with weights $p_i$, contracted with
+$(\mathrm i s)^{\otimes k}/k!$ for $k=3,4$ respectively.
+This follows by adding Taylor expansions of the single-draw
+logarithms, whose fifth derivatives are bounded near zero.
+The perturbation of the Gaussian exponent is at most
+$(C\epsilon+o(1))\norm s^2$ on this ball. On exponentiating, the
+multiplier of the Gaussian transform is
+$1+tA_1+t^2(A_2+A_1^2/2)$ up to an error in the transform bounded
+by $t^3$ times a polynomial in $\Lambda,\norm s$ times a fixed
+Gaussian bound, taking $\epsilon$ small. The complementary
+Fourier integral is negligible by the modulus estimate. Lattice
+Fourier inversion now gives \eqref{eq:inversion} with an error
+uniform in $z$.
+
+\paragraph{Step 2. Integrating the bias.}
+For a locally absolutely continuous integrable function $f$ on a
+line with derivative of finite total variation, the midpoint bound is
+\begin{equation}\label{eq:mid}
+ \left|t\sum_{z\in b+t\mathbb Z} f(z)-\int_\R f(r)\,\dd r\right|
+ \le C t^2\operatorname{Var}_{\rm tot}(f').
+\end{equation}
+Use a representative of $f'$ of bounded variation.
+On each cell subtract the affine function through the midpoint with slope between the one-sided
+derivatives there. The integrated remainder is bounded by $t^2$
+times the variation on that cell, and endpoint jumps are counted
+at most twice.
+
+Apply \eqref{eq:mid} in each coordinate to $h(m_0+z)\phi(z)$
+and the products with derivatives of $\phi$, at arbitrary shift
+$m_0\in E$. On a coordinate line with remaining coordinates
+$z_\perp$, the derivative has variation bounded by
+$C(1+\norm{m_0})e^{-c_1\norm{z_\perp}^2}$. For $v$ use convexity
+and the Lipschitz bound, which bounds variation of the unweighted
+derivative by twice that constant. For $h_\beta$ use
+\eqref{eq:poisson}. On each side of the cut the function and its
+first two derivatives have at most linear growth by Gaussian
+convolution followed by affine substitution. There is at most one
+derivative jump on the line, of at most linear growth. On a line
+contained in the cut either formula works. In both cases the
+product rule and Gaussian decay give the asserted bound. Summing
+with mesh weights or integrating in the other coordinates costs
+a bounded factor uniformly in the translate of the lattice.
+
+Sum \eqref{eq:inversion} on $\norm z\le C_2\sqrt{\log N}$.
+The uniform remainder contributes at most
+$O(t^2(1+\norm{m_0})\operatorname{poly}(\Lambda))$, since the
+extra power of $t$ absorbs the logarithmic volume and linear
+growth. Outside this ball use the conditional Hoeffding bound
+and Gaussian tails of all density derivatives, choosing $C_2$
+large. Apply \eqref{eq:mid} and absorb the $p_2$ term to obtain
+\[
+ \begin{aligned}
+ \E h(m_0+Y_N)&=\mathcal H_h(m_0)+t\mathcal B_h(m_0)
+        +O(t^2(1+\norm{m_0})\operatorname{poly}(\Lambda)),\\
+ \mathcal B_h&=\tfrac12\Gamma^-:D^2\mathcal H_h
+                    +\tfrac16 T:D^3\mathcal H_h .
+ \end{aligned}
+\]
+The signs follow by differentiating the density with respect to
+the shift.
+
+\paragraph{Step 3. Changed actions.}
+Take $m_0=m+V_N$, $m=Ax+Bu$. The independent centered terms of
+$V_N$ have size $O(t)$ and number at most $C\Lambda/t$.
+Consequently
+\[
+ \norm{\E V_N^{\otimes3}}\le Ct^2\Lambda,\qquad
+ \E\norm{V_N}^k\le C_k(t\Lambda)^{k/2}\quad(k\ge2)
+\]
+by centering for the signed third moment and Hoeffding's inequality
+for absolute moments. By \eqref{eq:rank} the derivatives of every
+fixed order of $\mathcal H_h$ on $E$ have at most linear growth.
+Taylor expansion through degree three for $\mathcal H_h$ and
+degree one for $\mathcal B_h$ gives
+\begin{align*}
+ \E\mathcal H_h(m+V_N)&=\mathcal H_h(m)+
+   \tfrac{t}{2}\Gamma^+:D^2\mathcal H_h(m)
+        +O(t^2\operatorname{poly}(\Lambda)),\\
+ \E\mathcal B_h(m+V_N)&=\mathcal B_h(m)+O(t\operatorname{poly}(\Lambda)).
+\end{align*}
+This uses the signed third moment in the cubic term. The two
+covariance terms add to the one in \eqref{eq:T}, proving
+\eqref{eq:edge}. \hfill$\square$

@@ -1,0 +1,98 @@
+# Attraction and optimality gaps for Whittle’s index policy at a singular equilibrium
+
+**Haibo Lu · Shanghai Institute of Technology**
+
+[Read the paper (PDF, 37 pages)](paper.pdf) · [LaTeX source](src/paper.tex) · [Exact reproducibility materials](evidence/README.md)
+
+## Research question and motivation
+
+Whittle's index policy is a widely used method of allocating a limited number of actions among many restless bandits. At each discrete time, exactly $K$ of $N$ identical finite-state arms must be activated. The policy ranks the states by their Whittle indices and acts on the highest-ranked arms.
+
+At a *singular equilibrium*, the stationary mass of the states above an index cut is exactly the available activation fraction $q=K/N$. Random fluctuations can therefore create shortages and surpluses on either side of the cut. How fast does the finite-population loss disappear, and how much reward could an optimal feasible policy recover?
+
+Gast, Gaujal and Yan conjectured an inverse-square-root rate at singular attracting equilibria ([2020 preprint](https://arxiv.org/abs/2012.09064v1), [Queueing Systems 2023](https://doi.org/10.1007/s11134-023-09875-x); references [3] and [4] in the paper). This work distinguishes uniform attraction from convergence of every individual deterministic trajectory, and characterizes the losses at their natural stationary fluctuation scales.
+
+## Main results
+
+Let $L_N^{\mathrm W}$ denote the per-arm loss of Whittle's index policy relative to the average-activity relaxation, $L_N^*$ that of the optimal hard-budget policy, and $G_N=L_N^{\mathrm W}-L_N^*$ the attainable improvement.
+
+### 1. Uniform attraction gives the conjectured rate (Theorem 2.4)
+
+Under uniform attraction at a reference $q$, at the implemented fraction $\alpha=K/N$,
+
+$$
+0\le G_N(\alpha)\le L_N^{\mathrm W}(\alpha)
+\le C\bigl(N^{-1/2}+|\alpha-q|\bigr).
+$$
+
+At the exact quota $\alpha=q$, the loss is $O(N^{-1/2})$. At a regular equilibrium or a cut with equal adjacent indices, the bound improves to $Ce^{-cN}$. The proof also establishes a uniform Gaussian concentration bound for stationary population proportions.
+
+### 2. Pointwise attraction alone is insufficient (Theorem 3.1)
+
+There exists an indexable four-state arm with strictly positive rational transition probabilities and distinct indices. At $q=7/48$, every deterministic orbit converges to a singular but Lyapunov-unstable fixed point. For integers $N$ divisible by 48,
+
+$$
+L_N^{\mathrm W}=\Theta(1/\log N),\qquad
+L_N^*=\Theta(N^{-1/2}),\qquad
+G_N=\Theta(1/\log N).
+$$
+
+Thus a globally attracting fluid limit need not imply a fast stationary convergence rate or near-optimality of Whittle's index policy relative to feasible alternatives.
+
+### 3. Leading constants and second-order terms (Theorems 4.1, 5.1, 7.1)
+
+At a singular cut between distinct indices, consider the critical quota window
+
+$$
+\alpha_N=q+\frac{\beta_N}{\sqrt N},\qquad |\beta_N|\le b.
+$$
+
+Under uniform attraction, the stationary fluctuation law of Whittle's policy converges to the invariant law of a piecewise affine Gaussian recursion. Under strict single-arm optimality, a Gaussian average-cost control problem determines the corresponding leading coefficient for the hard-budget optimum, without requiring attraction under Whittle's policy.
+
+Under the respective additional assumptions on the noise in budget-relevant directions, the two losses have expansions
+
+$$
+L_N^i(\alpha_N)
+=t\bigl[J_i(\beta_N)-k_\nu(\beta_N)\bigr]
++t^2 S_i(\beta_N)+O(t^{2+\delta_i}),
+\qquad t=N^{-1/2},\quad i\in\{\mathrm W,*\}.
+$$
+
+The functions and assumptions are given in Sections 4, 5 and 7. Integer quota rounding is retained in the actual value of $\beta_N$.
+
+### 4. A strict second-order improvement (Theorem 8.1)
+
+A separate four-state passive-set-indexable example exhibits a genuine variance-driven gain of order $N^{-1}$, even though both policies' losses to the relaxation have order $N^{-1/2}$.
+
+| Example at a singular quota | Whittle loss | Optimal loss | Attainable gain |
+| --- | --- | --- | --- |
+| Two-state reset | $N^{-1/2}$ | $N^{-1/2}$ | $0$ |
+| Three-state example | $N^{-1/2}$ | $N^{-1/2}$ | $N^{-1/2}$ |
+| Variance reduction | $N^{-1/2}$ | $N^{-1/2}$ | $N^{-1}$ |
+| Unstable cut | $(\log N)^{-1}$ | $N^{-1/2}$ | $(\log N)^{-1}$ |
+
+The table summarizes the two-sided orders proved for the specified examples (Table 1 of the paper). The variance example uses passive-set indexability; the hypotheses of each result are stated separately in the paper.
+
+## Proof roadmap
+
+1. Establish the reward and a uniform contraction over a common finite block of deterministic fluid iterations.
+2. Convert that contraction into stationary concentration under random population fluctuations.
+3. Construct a singular unstable cut where small random errors can generate excursions of fixed size in logarithmic time, despite convergence of each deterministic trajectory.
+4. Derive the limiting Gaussian recursions and average-cost controls; round the controls to feasible integer policies.
+5. Identify when variance distinguishes policies at the next order.
+
+## Reproducibility
+
+The [paper](paper.pdf) contains the mathematical proofs, while the accompanying finite arithmetic checker reproduces the exact rational examples and figure data.
+
+```sh
+sha256sum -c SHA256SUMS
+python3 -B evidence/check.py
+sh build.sh          # optional: compile the LaTeX manuscript with pdfLaTeX
+```
+
+The checker uses the Python standard library. The optional build requires a TeX installation with the packages declared in [src/paper.tex](src/paper.tex). The published PDF is the checked 37-page final manuscript.
+
+## Attribution and license
+
+Copyright © 2026 Haibo Lu. The manuscript, its LaTeX source, and original scholarly figures are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reproducibility scripts and numerical records are provided alongside the work to support verification; third-party licenses remain unaffected. The paper includes the author's AI-use disclosure.

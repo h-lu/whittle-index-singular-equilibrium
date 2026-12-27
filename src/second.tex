@@ -1,0 +1,495 @@
+\section{The loss through order \texorpdfstring{$1/N$}{1/N}}\label{sec:second}
+
+If the leading terms in \eqref{eq:gap} cancel, the gain might be a
+positive multiple of $1/N$ or smaller. We determine the coefficient
+by accounting for two effects on the next transition, the change in
+covariance with the allocation and the skewness of individual draws.
+Several allocations can give the same first-order cost. Their effects
+on later covariances must also be compared.
+
+Throughout this section assume \eqref{eq:rank} at the singular cut.
+For WIP we assume uniform attraction \eqref{eq:uniform} and take
+any price in $[\nu_\ell,\nu_j]$. For the optimum we require
+$\nu_j>\nu_\ell$ and an interior price satisfying \eqref{eq:strict},
+with no attraction assumption. In comparisons we impose both sets
+of hypotheses and use the same strict interior price for both costs.
+Write $c=c(\nu)$ for the chosen price.
+
+\subsection{The one-step correction and the two coefficients}
+
+Let $T_i^a$ be the third centered moment tensor of a categorical
+draw with probabilities $\pi_i^a$. With $C_i^a$ as in
+\cref{sec:chain}, set
+\begin{equation}\label{eq:mom}
+ \dot\Gamma(x,u)=\sum_i x_i C_i^{H_i}
+       +\sum_i u_i(C_i^{1-H_i}-C_i^{H_i}),\qquad
+ T=\sum_i p_i T_i^{H_i}.
+\end{equation}
+The conditional covariance of $\xi_N$ is $\Gamma+t\dot\Gamma(x,u)$.
+For a function $h$ of at most polynomial growth put
+$\mathcal H_h(m)=\E h(m+Z)$. Take $h=h_\beta$ from \cref{lem:poisson}
+for WIP and $h=v_\beta$ from \cref{th:control} for the optimum.
+Both are functions of $\Pi x$, so their Gaussian convolutions are
+smooth by \eqref{eq:rank}. Define, with $m=Ax+Bu$,
+\begin{equation}\label{eq:T}
+ \mathcal T_h(x,u)=\tfrac12\dot\Gamma(x,u):D^2\mathcal H_h(m)
+                  +\tfrac16 T:D^3\mathcal H_h(m).
+\end{equation}
+The colon contracts all tensor indices on $E$. Derivatives vanish
+if any argument lies in $\mathcal K$. For $P_N h(x,u)=\E h(m+\xi_N)$
+conditionally on the allocation, \cref{sec:lattice} proves
+\begin{equation}\label{eq:edge}
+ P_N h(x,u)=\mathcal H_h(m)+t\mathcal T_h(x,u)
+              +O(t^2\Lambda^b),\qquad \Lambda=1+\norm x+\norm u
+\end{equation}
+for all feasible pairs and a fixed exponent $b$. In particular the
+kinks in the biases do not produce a first-order lattice term.
+
+For WIP the coefficient is an invariant mean,
+\begin{equation}\label{eq:SW}
+ \SW(\beta)=\int\mathcal T_{h_\beta}(x,w_\beta(x))\,\mu_\beta(\dd x).
+\end{equation}
+For the optimum let $\mathcal P_\beta$ consist of laws of $(X,U)$
+with finite first moments, $U$ minimizing \eqref{eq:bellman} at $X$
+almost surely and $AX+BU+Z$ distributed as $X$ for independent $Z$.
+Define
+\begin{equation}\label{eq:SO}
+ \SO(\beta)=\min_{\lambda\in\mathcal P_\beta}
+           \int\mathcal T_{v_\beta}(x,u)\,\lambda(\dd x,\dd u).
+\end{equation}
+We will reduce this minimum to one linear program at each projected
+state.
+
+\begin{theorem}\label{th:second}
+Under the respective hypotheses of this section, $\SW$ and $\SO$
+are well defined and continuous. For $i\in\{\mathrm W,*\}$, uniformly
+for bounded $\beta_N$ and all initial laws,
+\begin{equation}\label{eq:two}
+ L_N^i(\alpha_N)=
+ t[J_i(\beta_N)-k_\nu(\beta_N)]+t^2 S_i(\beta_N)+O(t^{2+\delta_i}),
+ \qquad t=N^{-1/2},
+\end{equation}
+where $\delta_{\rm W}=1$ and $0<\delta_*\le1$ can depend on the
+arm and the bounded interval. The optimal expansion is attained by
+minimizing \eqref{eq:linear} and using the rounding and return
+policy of \cref{sec:control}.
+
+If $\JW(\beta)=\JO(\beta)$ at a given $\beta$, then
+$\SW(\beta)\ge\SO(\beta)$. In this case $\SW(\beta)=\SO(\beta)$
+whenever the only zero-slack change at $\nu_i$ is in state $i$
+for each $i\in\{j,\ell\}$.
+\end{theorem}
+
+\subsection{The projected mean under optimal controls}
+
+We first show why the projected Gaussian system requires no further
+control once the first cost is minimized. Write $y=\Pi x$ and
+$\mathcal M(y)$ for the set of minimizers in \eqref{eq:bellman}.
+Dependence on $\beta$ is implicit.
+
+\begin{lemma}\label{lem:proj}
+All $u\in\mathcal M(y)$ have the same $c\T u=r(y)$ and
+$\Pi(Ax+Bu)=F(y)$. The normalized bias obtained by discounting is
+unique, and $v,r,F$ depend continuously on state and $\beta$.
+The recursion
+\begin{equation}\label{eq:projected}
+ Y'=F(Y)+\Pi Z
+\end{equation}
+has a unique invariant probability $\pi$, with full support on
+$\bE$ and Gaussian tails uniform for bounded $\beta$. The law and
+all its moments depend continuously on $\beta$.
+\end{lemma}
+\begin{proof}
+We prove strict convexity after smoothing and then use stationarity
+to identify the bias.
+
+\textbf{Step 1. Strict convexity on the quotient.}
+By convexity, Lipschitz continuity and $v(0)=0$, the recession
+function $v^\infty(x)=\lim_{a\to\infty}v(ax)/a$ exists and is finite.
+It is nonnegative by \cref{lem:bias}. If $v^\infty(x)=0$, divide \eqref{eq:bellman}
+at $ax$ by $a$ and take a subsequence as $a\to\infty$ on which the
+minimizers divided by $a$ converge to $u$, possible by
+\eqref{eq:drift}. Lipschitz continuity gives
+\[
+ 0=c\T u+v^\infty(Ax+Bu),\qquad s\T u=-H\T x .
+\]
+Thus $u=0$, $H\T x=0$ and $v^\infty(Ax)=0$. Iterating gives
+$x\in\mathcal K$. Midpoint equality for $\mathcal H_v$ along a
+nontrivial segment on the quotient would imply equality for $v$
+on every translate of that segment by convexity, continuity and
+positivity of the density. Then $v$ would be affine on each line
+in that direction, contradicting positivity of both opposite
+recession values. Strict convexity at the midpoint of two distinct
+projected means now excludes such a pair for minimizers.
+Equation \eqref{eq:bellman} then gives their common cost.
+
+\textbf{Step 2. Invariance and uniqueness.}
+At fixed $\beta$ take $y_n\to y$ and choose lifts $x_n\to x$ in
+$\mathcal K^\perp\cap E$. Minimizers at $x_n$ are bounded by
+\eqref{eq:drift} and every limit point minimizes at $x$ by continuity
+in \eqref{eq:bellman}. Hence $F,r$ are continuous. The drift
+proof of \eqref{eq:drift} works on $\bE$ since the induced $A$ is
+stable and the lower bias bound holds on linear lifts. Thus the
+continuous transition \eqref{eq:projected} has an invariant law
+with the stated tails by the iteration and averaging argument of
+\cref{lem:unique}. The positive density gives full support and
+uniqueness by a common component on compact sets.
+
+For another normalized discount limit at the same $\beta$, evaluate
+its Bellman inequality on minimizers of the first. The slack depends
+on their actions only through $F,r$, so it is continuous in $y$.
+Its integral against $\pi$ is zero. Hence the slack vanishes
+everywhere, and the bias difference $w$ is harmonic for
+\eqref{eq:projected}. In stationarity harmonicity gives
+$\E(w(Y')-w(Y))^2=0$ by the second moment bound. Positivity of
+the density and continuity give constancy, so $w=0$.
+
+\textbf{Step 3. Varying $\beta$.}
+The uniform Lipschitz and growth bounds give subsequential compact
+convergence of normalized biases when $\beta_n\to\beta$. The limit
+solves \eqref{eq:bellman} by boundedness of minimizers on compact
+sets, continuity of $\JO$ and feasibility under small corrections.
+The same harmonicity argument identifies it with $v_\beta$.
+Taking limits of minimizing actions gives joint continuity of $r,F$.
+Uniform tails, stationarity and uniqueness then give continuity of
+$\pi$ and its moments.
+\end{proof}
+
+In particular the minimizing sets are compact polytopes with a
+fixed constraint matrix,
+\begin{subequations}
+\begin{equation}\label{eq:poly}
+ \mathcal M(y)=\{u\ge0:s\T u=\beta-H\T x,\ 
+           \Pi Bu=F(y)-\Pi Ax,\ c\T u=r(y)\}.
+\end{equation}
+For a fixed matrix $D$ and any $b$ with $\{u\ge0:Du=b\}\ne\varnothing$,
+\begin{equation}\label{eq:distance}
+ \dist(w,\{u\ge0:Du=b\})\le C_D\norm{Dw-b}\qquad(w\ge0).
+\end{equation}
+\end{subequations}
+Otherwise take nearest points $u_n$ along a violating sequence with ratios tending
+to infinity. Pass to a subsequence with fixed zero coordinates of
+$u_n$ and $(w_n-u_n)/\norm{w_n-u_n}\to z$. Then $Dz=0$ and $z$
+is nonnegative on the zero coordinates. For each $n$,
+$u_n+\epsilon z$ is feasible for small enough $\epsilon>0$.
+Nearest-point optimality gives $(w_n-u_n)\T z\le0$, a contradiction.
+Applying \eqref{eq:distance} in both directions to \eqref{eq:poly}
+proves continuity of $\mathcal M$
+in Hausdorff distance in $(y,\beta)$.
+
+\subsection{A linear program for the second term}
+
+All minimizing actions at $y=\Pi x$ give the same projected mean
+$F(y)=\Pi(Ax+Bu)$. They may give different full means $Ax+Bu$,
+and a difference invisible to the budget can affect later covariances.
+For the optimum let $Q$ be the kernel in \eqref{eq:projected}.
+On $\mathcal M(y)$ write \eqref{eq:T} as
+\begin{equation}\label{eq:affine}
+ \mathcal T_h(x,u)=a(y)x+d(y)\T u+e(y).
+\end{equation}
+Here $a,d$ are the coefficients from $\dot\Gamma$ and $e$ is the
+third-moment term, with derivatives evaluated at projected mean
+$F(y)$. They are bounded and continuous for $h=v$, since every
+positive-order derivative of $\mathcal H_v$ is bounded by
+differentiating the density after subtracting $v(m)$.
+For WIP the same notation will mean $h=h_\beta$,
+$\mathcal M(y)=\{w_\beta(x)\}$, $F(y)=\Pi f_\beta(x)$, $Q$ the
+corresponding projected kernel and $\pi$ the projection of
+$\mu_\beta$. In that case $a,d,e$ grow at most linearly by
+\cref{lem:poisson}.
+
+In both cases the row $a(y)\in E^*$ in \eqref{eq:affine} acts on the full
+fluctuation $x\in E$. To account for the effect of $Bu$ on later values of
+$a(Y)X$, set
+\begin{equation}\label{eq:B0}
+ B_0(y)=\sum_{n\ge0}(Q^n a)(y)(A^n|_E)\in E^*,\qquad
+ d_0(y)\T=d(y)\T+(QB_0)(y)B .
+\end{equation}
+For computation in $\R^d$, replace any row representative $\tilde a(y)$ by
+$\tilde a(y)(I-p\1\T)$ before summing. The projection fixes $E$
+pointwise and sends the stationary vector $p$ to zero.
+The series converges locally uniformly, by summability of the
+powers of $A$ on $E$ and $\E_y\norm{Y_n}\le C(1+\norm y)$ from the
+respective drift estimates. It is bounded for the optimum and of
+at most linear growth for WIP. In any stationary law under these
+choices, $B_0=a+(QB_0)A$ gives
+\begin{align*}
+ \E[a(Y)X]
+ &=\E[B_0(Y)X-(QB_0)(Y)AX]\\
+ &=\E[B_0(Y')(BU+Z)] .
+\end{align*}
+Thus the desired coefficient in either case is
+\begin{equation}\label{eq:linear}
+ \begin{aligned}
+ S&=\int g(y)\,\pi(\dd y),\\
+ g(y)&=e(y)+\E[B_0(F(y)+\Pi Z)Z]
+                 +\min_{u\in\mathcal M(y)}d_0(y)\T u .
+ \end{aligned}
+\end{equation}
+
+For example, in \cref{subsec:exchange} the two competing changes
+satisfy $(QB_0)(y)(b_2-b_4)=0$, so only their immediate variance
+effects distinguish their costs in \eqref{eq:linear}.
+
+For attainment in \eqref{eq:SO}, choose a measurable minimizer of
+\eqref{eq:linear} by quadratic regularization as in
+\cref{sec:control}. Use a two-sided stationary version of
+\eqref{eq:projected} with this action $U_n$ and fresh full
+innovations $Z_{n+1}$, given by the consistent stationary
+finite-dimensional laws. Set
+\[
+ X_n=\sum_{k\ge0}A^k(BU_{n-1-k}+Z_{n-k}).
+\]
+The series is absolutely summable almost surely by the first
+moment bound. Projecting and iterating \eqref{eq:projected} gives
+$\Pi X_n=Y_n$ since the term from the distant past tends to zero
+in $L^1$. This constructs a law in $\mathcal P_\beta$ attaining
+\eqref{eq:linear}. Joint continuity of $g$ in $(y,\beta)$ follows from
+Hausdorff continuity in \eqref{eq:poly}--\eqref{eq:distance},
+Gaussian integration and local uniform convergence in \eqref{eq:B0}.
+It has at most linear growth for the optimum
+and quadratic growth for WIP. Consequently both coefficients are
+continuous by the uniform tails.
+
+\subsection{An estimate for deviations from the minimizing set}
+
+A finite controller might lower the correction in \eqref{eq:T}
+by choosing an action outside $\mathcal M(y)$. We quantify the
+first-order cost of doing so. In this subsection all objects refer
+to the optimum.
+
+\begin{lemma}\label{lem:growth}
+For some $C<\infty$, uniformly on compact sets of $\beta$,
+\begin{equation}\label{eq:growth}
+ \dist(u,\mathcal M(\Pi x))^2\le C e^{C\Lambda^2} R_\beta(x,u)
+ \qquad (u\in\sa_\beta(x)).
+\end{equation}
+On $\norm y\le D$, $D\ge1$, the Lipschitz constants in $y$ of
+$F,r$ and $\mathcal M$ (Hausdorff distance) are at most $C e^{CD^2}$.
+\end{lemma}
+\begin{proof}
+We first control variation of the action at a fixed state and then
+compare minimizers at different states.
+
+\textbf{Step 1. A lower bound for the Hessian.}
+In every unit direction on $\bE$ the distributional second
+derivative of $v$ is a nonnegative, nonzero measure. Indeed convexity
+gives nonnegativity by restriction to parallel lines, and a zero
+derivative would give affinity along all such lines by continuity,
+contradicting Step~1 of \cref{lem:proj}. Convolution with a centered
+normal of half the projected covariance therefore has positive
+second derivative at zero in every direction. The minimum is positive
+uniformly over unit directions and compact sets of $\beta$, by
+continuity of the smoothed derivatives. The full Gaussian density
+shifted by $\Pi m$ dominates this centered density times
+$c_0 e^{-C\norm{\Pi m}^2}$, by the squared triangle inequality
+in covariance coordinates. Hence on the quotient
+\[
+ D^2\mathcal H_v(m)\succeq c_0 e^{-C\norm{\Pi m}^2}I .
+\]
+For $w\in\mathcal M(\Pi x)$ the first variation toward $u$ is
+nonnegative. Integrating the Hessian on the segment, using
+\eqref{eq:drift} for $w$, gives
+$\norm{\Pi B(u-w)}^2\le C e^{C\Lambda^2} R_\beta(x,u)$.
+The equation gives
+$\abs{c\T(u-w)}\le R_\beta(x,u)+C\norm{\Pi B(u-w)}$.
+Since $R_\beta(x,u)\le C\Lambda$, applying \eqref{eq:distance}
+to the constraints in \eqref{eq:poly} proves \eqref{eq:growth}.
+
+\textbf{Step 2. Varying the projected state.}
+Take linear lifts $x,x'$ of $y,y'$ and minimizers $u,u'$.
+Suppose $b=\beta-H\T x\ge b'=\beta-H\T x'\ge0$.
+Transfer a part $0\le u_0\le u$ on positive signs of $s$ of mass
+$b-b'$. Then $u'+u_0$ and $u-u_0$ are feasible at $x$ and $x'$.
+Set $m=F(y)$, $m'=F(y')$, $z=\Pi(A(x-x')+Bu_0)$.
+The immediate costs cancel when adding the residuals. In quotient
+coordinates,
+\begin{align*}
+ R_\beta(x,u'+u_0)+R_\beta(x',u-u_0)
+ &=\mathcal H_v(m'+z)-\mathcal H_v(m')
+   +\mathcal H_v(m-z)-\mathcal H_v(m)\\
+ &\le C\norm z(\norm{m-m'}+\norm z)
+\end{align*}
+by the bounded Hessian. Step~1 bounds the first residual below by
+$c_0 e^{-CD^2}\norm{m'+z-m}^2$. Since
+$\norm z\le C\norm{y-y'}$, solving the quadratic inequality proves
+the Lipschitz estimate for $F$. For $b\le b'\le0$ transfer negative
+signs, interchanging the points if necessary. For opposite signs
+split the segment at budget zero. Equation \eqref{eq:bellman}
+now gives the estimate for $r$. Applying \eqref{eq:distance} in both
+directions to \eqref{eq:poly} gives it for the polytopes.
+\end{proof}
+
+\subsection{A second Poisson equation}
+
+To control the error in a stationary average, we will telescope a
+correction to the first bias. We resume the common notation for
+WIP and the optimum from \eqref{eq:affine}--\eqref{eq:linear}.
+
+Let $w=\sum_{n\ge0}(Q^n g-S)$ and put
+\begin{equation}\label{eq:correct}
+ W(x)=B_0(\Pi x)x+w(\Pi x).
+\end{equation}
+For the optimum the series converges with a geometric tail times
+$C(1+\norm y)$ by the coupling proof of \cref{lem:poisson}. Indeed
+the quotient drift in \cref{lem:proj} gives $QL\le r_0L+C$ for a
+positive $L$ comparable with $1+\norm y$, and there is a common
+Gaussian component on bounded sets. For WIP use $1+\norm y^2$
+and the same proof over a block, squaring the halving bound with
+noise and absorbing the cross term. Thus $w-Qw=g-S$, with $W$
+of at most linear growth for the optimum and quadratic growth for
+WIP. Substitution of \eqref{eq:B0} and \eqref{eq:linear} gives
+\begin{equation}\label{eq:W}
+ W(x)+S=\min_{u\in\mathcal M(\Pi x)}
+           \{\mathcal T_h(x,u)+\mathcal H_W(Ax+Bu)\}.
+\end{equation}
+In fact $\E[B_0(Y')AX]=(QB_0)(y)Ax$ given $X=x,U=u$.
+The minimizers are precisely those in \eqref{eq:linear}.
+
+We need regularity of $W$ even in directions where $\Gamma$ is
+singular. Conditional expectation of $Z$ given $\Pi Z$ gives,
+with $D_Z=\Gamma\Pi\T(\Pi\Gamma\Pi\T)^{-1}$,
+\begin{equation}\label{eq:regress}
+ \mathcal H_W(m)=\E\big[B_0(\Pi m+\Pi Z)(m+D_Z\Pi Z)
+                              +w(\Pi m+\Pi Z)\big].
+\end{equation}
+Consequently $\mathcal H_W$ is smooth with derivatives of polynomial
+growth by differentiation of the projected density. On a ball of
+radius $D\ge1$, $W$ has Lipschitz constant bounded by a polynomial
+in $D$ for WIP and by $Ce^{CD^2}$ for the optimum. To see this,
+first use the smooth derivatives of $\mathcal H_h$ at $F(y)$
+in \eqref{eq:affine}, then the identity $B_0=a+(QB_0)A$, in which
+$QB_0$ is a smooth convolution evaluated at $F(y)$. Apply the
+same argument to the expectation in \eqref{eq:linear}, using
+Gaussian regression. For its minimum compare actions with nearest
+points of the other polytope. The bounds follow by
+\cref{lem:growth} or the explicit WIP rule, and finally
+$w=g-S+Qw$ in \eqref{eq:correct}.
+
+It follows that for some constants $b,C,c_0>0$,
+\begin{equation}\label{eq:West}
+ \abs{P_N W(x,u)-\mathcal H_W(Ax+Bu)}
+ \le
+ \begin{cases}
+ Ct\Lambda^b &\text{for WIP},\\
+ Ct e^{CD^2}+C e^{-c_0D^2}&\text{for the optimum if }\Lambda\le D .
+ \end{cases}
+\end{equation}
+Indeed couple $\xi_N$ first to a centered normal with the actual
+covariance $\Gamma_N=\Gamma+t\dot\Gamma$, at root mean square
+cost $O(t)$ on $E$ by \cref{sec:normal}. Both noises have uniform
+Gaussian tails. For WIP apply the polynomial Lipschitz bound at
+the random radius covering both arguments and use Cauchy--Schwarz.
+For the optimum restrict the sum of noise norms to $D$ and use
+linear growth on the complement. Finally change the covariance
+from $\Gamma_N$ to $\Gamma$. When $t\Lambda$ is small the projected
+covariances along the segment are uniformly positive definite.
+In \eqref{eq:regress} the regression matrix and density then have
+bounded first derivatives in the covariance entries, with Gaussian
+decay times a polynomial for the density. This comparison costs
+$Ct\Lambda^b$ after increasing $b$. For larger $t\Lambda$ the
+growth bound suffices with a higher power.
+
+\subsection{Transfer of the expansion to the finite system}
+
+We combine \eqref{eq:edge} and \eqref{eq:West}. The only tail issue
+is that first moment bounds for optimal occupations alone need not
+justify a second term.
+
+\begin{proof}[Proof of \cref{th:second}]
+For either policy use its $h,J,S,W$ and set
+\[
+ D_N(x,u)=c\T u+P_N(h+tW)(x,u)-(h+tW)(x)-J-tS.
+\]
+In stationarity the expected difference in biases vanishes. We
+bound the expected residual in three steps.
+
+\textbf{Step 1. WIP.}
+At $u=w_\beta(x)$, \eqref{eq:poisson} and \eqref{eq:W} cancel
+the constant and linear terms in $t$. Hence
+$D_N=O(t^2\Lambda^b)$ by \eqref{eq:edge} and \eqref{eq:West}.
+The other WIP steps have probability $O(e^{-c_0N})$ in stationarity
+by \eqref{eq:tail} and cost at most a polynomial in $1/t$.
+All scaled moments are bounded. Thus $\E D_N=O(t^2)$, proving
+\eqref{eq:two} for WIP by \eqref{eq:slack}.
+
+\textbf{Step 2. Arbitrary actions and a rounded minimizer.}
+For the optimum let $R=R_\beta(x,u)$. Globally,
+\begin{equation}\label{eq:global}
+ \abs{D_N-R}\le Ct\Lambda
+\end{equation}
+by the projected coupling in \cref{lem:couple}, Lipschitz continuity
+of $v$ and linear growth of $W$. On $\Lambda\le D$,
+\begin{equation}\label{eq:local}
+ \begin{aligned}
+ D_N&=R+t\Phi(x,u)+O(t^2 e^{CD^2}+t e^{-c_0 D^2}),\\
+ \Phi(x,u)&=\mathcal T_v(x,u)+\mathcal H_W(Ax+Bu)-W(x)-S_* .
+ \end{aligned}
+\end{equation}
+On $\mathcal M(\Pi x)$ the minimum of $\Phi$ is zero by
+\eqref{eq:W}. Its gradient in $u$ has polynomial growth.
+Compare $u$ with a nearest minimizer of \eqref{eq:bellman}, using
+\eqref{eq:growth} and the growth bound for minimizing actions.
+This gives
+\[
+ R+t\Phi\ge R-Ct e^{CD^2}\sqrt R\ge-C't^2 e^{C'D^2}.
+\]
+Conversely choose a minimizer in \eqref{eq:linear} and round as in
+\cref{sec:control}. The rounding displacement has size $O(t)$,
+signed sum zero and support within the positive coordinates of
+the chosen action. Thus both signs of any sufficiently small
+multiple are feasible in \eqref{eq:actions}, so the first variation
+of $R$ vanishes in that direction. Boundedness of the Hessian
+gives $R=O(t^2)$ and the gradient bound gives
+$\abs{\Phi}=O(t\Lambda^b)$ at the rounded action. Consequently the
+error in \eqref{eq:local}, with enlarged constants, bounds the
+negative part of $D_N$ for all actions and its absolute value on
+rounded steps.
+
+\textbf{Step 3. Stationary tails.}
+For an optimal finite stationary occupation, $\E\Lambda=O(1)$
+by \eqref{eq:opt}, \eqref{eq:slack}, \eqref{eq:strict} and
+\eqref{eq:first}. Thus $\E R=O(t)$ by \eqref{eq:global} and
+\eqref{eq:opt}. Moreover
+\begin{equation}\label{eq:split}
+ \Lambda\le Z_0+Z_1,\qquad Z_i\ge0,\qquad
+ \E e^{c_1 Z_0^2}\le C,\qquad \E Z_1\le Ct .
+\end{equation}
+Indeed realize the occupation as a two-sided stationary chain
+and iterate \eqref{eq:drift} from the distant past, adding
+$C\norm{\xi_N}$ at each step by Lipschitz continuity. The initial
+term vanishes for fixed $N$. The geometrically weighted constants
+and noises have a uniform exponential square moment by convexity.
+The weighted residuals have mean $O(t)$. Use the second inequality
+of \eqref{eq:drift} for the current action to obtain \eqref{eq:split}.
+
+On $\Lambda>D$, split at $\Lambda\le2Z_0$ or $\Lambda\le2Z_1$.
+By \eqref{eq:global} the expected negative part there is bounded
+by $Ct(e^{-c_2D^2}+t)$. For the rounded policy, use the Gaussian
+tails from \eqref{eq:epochs} on rounded steps, $R=O(t^2)$ there
+and the exponentially small frequency of return blocks. This gives
+the same upper estimate on the expected absolute error on the tail.
+Combining with Step~2, both $\E(-D_N)_+$ at the optimum and
+$\E\abs{D_N}$ under the feasible policy are at most
+\[
+ C\big(t^2 e^{C D^2}+t e^{-c_3D^2}\big).
+\]
+Set $D^2=b_0\log(1/t)$ with $0<b_0<1/C$. The bound is
+$O(t^{1+\delta_*})$ with $\delta_*=\min(1-Cb_0,c_3 b_0)>0$.
+Apply \eqref{eq:slack} and optimality to obtain \eqref{eq:two}.
+
+Finally, if $\JW=\JO$ at a given $\beta$, then $w_\beta$ minimizes
+\eqref{eq:bellman} everywhere by \eqref{eq:equal}. The biases
+agree up to a constant by the Poisson equation and the harmonicity
+argument of \cref{lem:proj}. Thus $\SW-\SO$ is the integral of
+the excess of $d_0(y)\T w_\beta(x)$ over its minimum in
+\eqref{eq:linear}. It vanishes exactly when WIP minimizes that
+objective everywhere, by continuity and full support.
+For any $u\in\mathcal M(\Pi x)$, both the interior cost and
+$\gamma\T u$ equal those for WIP, by \eqref{eq:poly} and
+\eqref{eq:price} since $\psi$ vanishes on $\mathcal K$.
+Thus costs also agree at each endpoint. At the index of the
+state used by WIP the cost is zero. If only that change is free,
+the budget gives $u=w_\beta(x)$. If $w_\beta(x)=0$, strictness
+gives $u=0$. This proves the endpoint assertion.
+\end{proof}

@@ -1,0 +1,30 @@
+\begin{figure}
+\centering
+\input{iterates}
+\begin{tikzpicture}[font=\small,line join=round]
+\definecolor{orbitblue}{RGB}{0,93,168}
+\definecolor{orbitred}{RGB}{189,68,0}
+\definecolor{orbitgreen}{RGB}{0,122,95}
+\begin{scope}[x=.188cm,y=1.35cm]
+ \draw[black!38] (-25,0) -- (41,0);
+ \draw[black!60] (-25,1.96) -- (-25,-1.22) -- (41,-1.22);
+ \foreach \i in {-24,-16,-8,0,8,16,24,32,40}
+    \draw (\i,-1.22) -- ++(0,-2pt) node[below] {$\i$};
+ \foreach \a in {-1,0,1}
+    \draw (-25,\a) -- ++(-2pt,0) node[left] {$\a$};
+ \foreach \i in {0,9,16}
+    \draw[black!30,densely dotted] (\i,-1.22) -- (\i,1.95);
+ \node[above right] at (-25,1.96) {Shortage $100x_n$ (percentage points)};
+ \node[below] at (8,-1.63) {Step $n$};
+ \draw[orbitblue] plot[only marks,mark=*,mark size=1.45pt] coordinates {\excRising};
+ \draw[orbitblue] plot[only marks,mark=*,mark size=1.45pt] coordinates {\excFalling};
+ \draw[orbitred] plot[only marks,mark=square*,mark size=1.65pt] coordinates {\excSaturated};
+ \draw[orbitgreen,thick] plot[only marks,mark=o,mark size=1.55pt] coordinates {\excReturning};
+ \node[orbitblue,anchor=west] at (-24,1.35) {$0<x_n<m_{2,n}$};
+ \node[orbitred] at (4.5,.54) {$x_n\ge m_{2,n}$};
+ \node[orbitgreen,anchor=west] at (23,-.97) {$x_n<0$};
+\end{scope}
+\end{tikzpicture}
+\caption{One deterministic excursion at the four-state cut.}
+\label{fig:orbit}
+\end{figure}

@@ -1,0 +1,271 @@
+\section{How much can another policy gain?}\label{sec:examples}
+
+The two leading losses contain the same correction for the slope of
+the relaxation. Their difference can be tested using a single
+Bellman equation. We apply the test first to the data motivating the
+conjecture and then to a family for which we can also decide exact
+optimality.
+
+\subsection{A deterministic test for a positive leading gap}
+
+Assume \eqref{eq:uniform} and \eqref{eq:strict} at a singular cut
+with $\nu_j>\nu_\ell$. By \cref{th:stationary,th:control},
+\begin{equation}\label{eq:gap}
+ \gap(\alpha_N)=t[\JW(\beta_N)-\JO(\beta_N)]+o(t).
+\end{equation}
+The error is uniform for bounded $\beta_N$ and is $O(t^2)$ under
+\eqref{eq:rank}. By stationarity and \eqref{eq:res} the coefficient satisfies
+\begin{equation}\label{eq:equal}
+ \JW(\beta)-\JO(\beta)=\int R_\beta(x,w_\beta(x))\,\mu_\beta(\dd x).
+\end{equation}
+Under \eqref{eq:rank} it vanishes
+if and only if $w_\beta(x)$ minimizes \eqref{eq:bellman} for every
+$x\in E$. Indeed the residual is continuous, nonnegative and depends
+only on $\Pi x$, and the projected invariant law has full support
+by positivity of the Gaussian density.
+
+To rule out equality for every $\beta$ at once, consider the cost
+along the deterministic trajectory at $\beta=0$,
+\[
+ D_{\rm W}(x)=\sum_{n\ge0}c\T w_0(f_0^n(x)).
+\]
+It is finite since $\norm{f_0^h(x)}\le\norm x/2$ by Step~1 of
+\cref{lem:unique} and $w_0,f_0$ are Lipschitz and vanish at zero.
+
+\begin{proposition}\label{prop:ray}
+Under the assumptions of \eqref{eq:gap} and \eqref{eq:rank}, if
+for some $x\in E$ and $u\in\sa_0(x)$
+\begin{equation}\label{eq:ray}
+ c\T u+D_{\rm W}(Ax+Bu)<D_{\rm W}(x),
+\end{equation}
+then $\JW(\beta)>\JO(\beta)$ at every finite $\beta$ and
+$\gap(\alpha_N)=\Theta(t)$ on every bounded interval of $\beta_N$.
+\end{proposition}
+\begin{proof}
+If equality held at some $\beta$, WIP would minimize
+\eqref{eq:bellman} everywhere. By convexity, $v(0)=0$ and Lipschitz
+continuity, $v^\infty(x)=\lim_{a\to\infty}v(ax)/a$ exists.
+Divide the equation at $ax$ by $a$ and pass to the limit.
+Bounded shifts and integrable noise disappear by Lipschitz continuity,
+giving $v^\infty(x)=c\T w_0(x)+v^\infty(f_0(x))$. Iteration gives
+$v^\infty=D_{\rm W}$. Applying the Bellman inequality at $ax$ with the feasible control
+$au+w_\beta(0)$ gives $D_{\rm W}(x)\le c\T u+D_{\rm W}(Ax+Bu)$. The order assertion
+follows by continuity and compactness.
+\end{proof}
+
+In this test one may compute the costs at either endpoint price.
+Indeed for $\psi=H\T(I-A)^{-1}$, \eqref{eq:slope} yields
+\begin{equation}\label{eq:price}
+ \gamma\T u=\beta+\psi(Ax+Bu-x)\qquad(u\in\sa_\beta(x)).
+\end{equation}
+For the two paths in \eqref{eq:ray}, a price change adds the same
+telescoping sum since both paths tend to zero.
+
+\subsection{The three-state data of Gast, Gaujal and Yan}\label{sec:data}
+
+The location of the cut matters when the quota is held fixed as
+$N$ grows. Read the decimals in \cite[Appendix~E.1]{GGYpre} as
+exact rational numbers,
+\begin{equation}\label{eq:print}
+ \begin{aligned}
+ 10^8P^0&=\begin{pmatrix}
+ 30368587&25184515&44446898\\
+ 40839084&41334941&17825975\\
+ 66146205&18408290&15445505
+ \end{pmatrix},\\
+ 10^8P^1&=\begin{pmatrix}
+ 23763148&42381178&33855674\\
+ 54401527&27028947&18569526\\
+ 6938943&38776507&54284550
+ \end{pmatrix},\\
+ r^0&=0,\qquad 10^8 r^1=(99663977,22770951,17300611)\T .
+ \end{aligned}
+\end{equation}
+Activating only state $1$ gives the equilibrium activity
+\begin{equation}\label{eq:quota}
+ q=\frac{1544082906852485}{3860207940394447}=0.3999999302355\ldots .
+\end{equation}
+For the printed entries at fixed $\alpha_N=2/5$ ($5\mid N$), the
+distance from the cut in units of $N^{-1/2}$ is
+$\beta_N=(2/5-q)\sqrt N\approx 6.97645\cdot10^{-8}\sqrt N$.
+It grows without bound but reaches unit size only near
+$N=2.05\cdot10^{14}$. This gives no estimate of the exponential
+rate constant.
+
+For comparison, transfer $4039579407/15414669800000000$ from entry
+$(1,3)$ to $(1,1)$ in $P^1$. This defines a second calibration with
+$q=2/5$ exactly. No assumption about unrounded source data is needed.
+
+\begin{proposition}\label{prop:data}
+At each calibration's own cut, all three quantities in \eqref{eq:gaps}
+are $\Theta(N^{-1/2})$ uniformly over bounded $\beta_N$.
+For \eqref{eq:print} at fixed $\alpha_N=2/5$ all three are
+$O(e^{-c_0N})$ for some $c_0>0$.
+\end{proposition}
+\begin{proof}
+We give the rational checks for both calibrations. For the rule
+activating the first $k$ states, write $P_k,r_k,H_k$ for its matrix,
+rewards and indicator. Put $Z_k=(I-P_k+\1\1\T)^{-1}$.
+The invariant column is $Z_k\T\1$. Indeed this vector has mass one
+and satisfies balance by multiplication. For the same reason
+$Z_k(r_k-\nu H_k)$ solves the charged Poisson equation. The active
+advantages are $a_k-\nu b_k'$ with
+\begin{equation}\label{eq:advantages}
+ a_k=r^1-r^0+(P^1-P^0)Z_k r_k,\qquad
+ b_k'=\1+(P^1-P^0)Z_k H_k.
+\end{equation}
+Substitution gives $b_k'>0$ componentwise. The componentwise ratios
+$a_k/b_k'$ lie in the following intervals, with $t_i$ denoting the
+$i$th ratio for $k=i-1$,
+\[
+\begin{array}{c|ccc}
+ k&1&2&3\\\hline
+ 0&t_1&(0.22,0.23)&(0.17,0.18)\\
+ 1&t_1&t_2&(-0.48,-0.46)\\
+ 2&(0.87,0.89)&t_2&t_3\\
+ 3&(1.01,1.02)&(0.29,0.30)&t_3
+\end{array}
+\]
+where $t_1=0.99663977$, $0.3110<t_2<0.3111$ and
+$-0.3282<t_3<-0.3280$. These signs certify the successive prefixes
+as uniquely optimal on the open price intervals, with indices $t_i$.
+The exact rational values for these checks and the trajectory bounds
+below are included in the supplementary data.
+The first and second prefix activities are the stated $q$ and a
+number exceeding $0.75$, respectively. For \eqref{eq:print} at $2/5$,
+interpolating the two occupations gives a regular WIP fixed point
+with state $2$ partially active.
+
+On a region with marginal state $k+1$ the derivative of $F_\alpha$
+is the transpose of $P_k-H_k(P^1-P^0)_{k+1,\cdot}$. Half the
+largest $\ell^1$ distance between rows bounds its $\ell^1$ norm on
+$E$ by separating positive and negative parts. The maximum over
+the three regions is $111891/200000$ for \eqref{eq:print} and is
+less than $0.56$ in both cases. Subdivision of line segments proves
+global contraction, giving the regular assertion by \cref{th:uniform}.
+
+At each cut use price $(t_1+t_2)/2$. From $x_0=(-1,0,1)\T$ iterate
+$x_{n+1}=Ax_n+Bu_n$ under $u_n=w_0(x_n)$, and compare with
+$u_0=(0,1/2,1/2)\T$ followed by the same rule. For both
+calibrations three steps give
+\[
+\begin{array}{c|ccc|c}
+ & (x_1)_1 &(x_2)_1 &(x_3)_1 &\sum_{n=0}^2 c\T u_n\\\hline
+ \mathrm{WIP}&(0.559,0.560)&(-0.104,-0.103)&(0.070,0.071)&>0.6003\\
+ \mathrm{split}&(0.195,0.196)&(-0.017,-0.016)&(0.018,0.019)&<0.576
+\end{array}
+\]
+For the split, $\norm{x_3}_1<0.0366$ and $\max(c_1,c_2)<0.3845$.
+Since $\abs{H\T x}\le\norm x_1/2$ on $E$, the remaining cost is
+at most $0.3845\cdot0.0366/[2(1-0.56)]<0.0161$. Thus
+\eqref{eq:ray} holds. Positivity of the rows implies \eqref{eq:rank}.
+Apply \cref{prop:ray,th:control,th:stationary}.
+\end{proof}
+\subsection{An exact boundary for optimality at every population size}
+
+A change of priority may prevent several future surpluses. In the
+following family their cumulative value gives an exact threshold.
+Let
+\[
+ a=2/5,\qquad a<\lambda<13/10,\qquad
+ d_0=\lambda-a,\qquad 0<\chi\le1.
+\]
+For the row $R(u)=(u,(1-u)/4,3(1-u)/4)$, take passive rows
+$R(1/5),R(1/10),R(23/30)$ in that order. Only row $2$ changes
+under activation, to $R(1/10+d_0)$. Take $r^0=0$ and
+$r^1=(1,-d_0/(1+a),-\chi)\T$.
+
+State $1$ will be called high. After one step the low states have
+the prescribed split in mean, and the passive probability of entering
+the high state from this split is $3/5$. A change in high mass then
+has multiplier $-a$ under passive dynamics. With state $2$ passive
+and states $1,3$ maximizing immediate charged reward, the advantage
+of activating $2$ is
+\[
+ -d_0/(1+a)-\nu+
+ \frac{d_0}{1+a}\left[(1-\nu)_+-\tfrac34(-\chi-\nu)_+\right].
+\]
+Indeed the row change adds $d_0$ to the next high mass and the
+subsequent effects sum with ratio $-a$. When only state $2$ changes
+action, the change in average charged reward equals this advantage
+times the new stationary mass of state $2$, by the single-row
+calculation in \cref{subsec:gain}. This mass is positive, and the
+advantage decreases strictly through zero at price zero. Hence the indices are
+$1,0,-\chi$, and the first cut has $q=3/7$ from $q=3/5-aq$.
+After the first deterministic step, the shortage $z=q-m_1$
+satisfies $z'=-az-d_0\min(z_+,m_2)$. Signs alternate and the
+two-step factor in absolute value is at most $a\lambda<1$.
+Thus \eqref{eq:uniform} holds. Positivity and the strict price
+comparisons give \eqref{eq:rank} and \eqref{eq:strict}.
+
+\begin{theorem}\label{th:family}
+In this family WIP is optimal for every $N$ and integer $0<K<N$
+if and only if
+\begin{equation}\label{eq:family}
+ \chi\ge\frac{\lambda-a}{1-a\lambda}.
+\end{equation}
+If \eqref{eq:family} fails, $\gap(\alpha_N)=\Theta(N^{-1/2})$
+uniformly for bounded $\beta_N$.
+\end{theorem}
+\begin{proof}
+\textbf{Sufficiency.}
+At price zero the total slack is the number of passive high arms
+plus $\chi$ times the number activated in state $3$. Comparisons
+of average slack reverse comparisons of reward by telescoping
+\eqref{eq:arm}, at any budget. Given the high count $n$ and past
+actions and states, the number $B_2$ in state $2$ has law
+$\mathrm{Bin}(N-n,1/4)$ after the first transition. WIP uses
+$L=\min(B_2,(K-n)_+)$ activations in state $2$ and pays
+$(n-K)_++\chi((K-n)_+-L)$. Let $g(n)$ be this expected slack and
+$Q$ the transition on $n$ before observing the split. Define
+\[
+ L_+=\frac{1+a\chi}{1-a^2},\qquad L_-=\frac{\chi+a}{1-a^2}.
+\]
+Then $L_-= \chi+aL_+$, $L_+=1+aL_-$ and $L_-\le L_+$.
+Condition \eqref{eq:family} is equivalent to $d_0L_+\le\chi$ and
+implies $\lambda\le1$.
+
+Suppose consecutive differences of $f$ are in $[-L_-,L_+]$.
+Changing one independent Bernoulli success probability by $b\ge0$
+changes the expectation of $f$ of the total by $b$ times an expected
+consecutive difference, by conditioning on the other trials.
+To pass from $n$ to $n-1$ replace one high arm by a fresh low arm
+and retain the existing state-$2$ activations. Before any further
+activation change, its marginal probability rises from $1/5$ to
+$3/5$, independently of the old split and other draws. For $n>K$
+this is the whole change to the transition. Thus the difference
+$(g+Qf)(n)-(g+Qf)(n-1)$ lies in $[1-aL_+,1+aL_-]$.
+
+For $n\le K$ the number of state-$2$ activations rises by at most
+one. If $p_+$ is the probability of this increase, the expected
+slack rises by $\chi(1-p_+)$. Conditional on a split with an
+increase one more probability rises by $d_0$. The same consecutive
+difference therefore lies in
+\[
+ [ -\chi(1-p_+)-(a+d_0p_+)L_+,\ 
+   -\chi(1-p_+)+(a+d_0p_+)L_- ] .
+\]
+Both intervals lie in $[-L_-,L_+]$ by the identities for $L_\pm$,
+$d_0L_+\le\chi$ and $a+d_0\le1$.
+
+After observing the split, a competitor has nonnegative extra counts
+$e_1,e_3$ of passive high arms and activations in state $3$ relative
+to WIP, since WIP fills states $1,2$ first. Its state-$2$ count of
+activations changes by $e_1-e_3$. Its expected next $f$ can decrease
+by at most $d_0(L_-e_1+L_+e_3)\le e_1+\chi e_3$.
+Thus WIP minimizes immediate slack plus expected next $f$ for every
+split. Starting with zero terminal cost, induction proves optimality
+for total slack at every finite horizon, even for an arbitrary
+initial split. Passage to average reward gives sufficiency.
+
+\textbf{Necessity.}
+Start the deterministic recursion of \cref{prop:ray} at
+$x=(-z,z/4,3z/4)\T$ with shortage $z>0$. WIP gives successive shortages $-\lambda z,a\lambda z$,
+so the cumulative slack at price zero is $\lambda z/(1-a\lambda)$.
+Assign $w\in(0,z)$ of the initial shortage to state $3$ instead of
+state $2$, then revert to WIP. The next shortage is
+$-\lambda z+d_0w<0$, and the change in cumulative cost is
+$\chi w-d_0w/(1-a\lambda)$. If \eqref{eq:family} fails this is
+negative. By \eqref{eq:price} and \cref{prop:ray} the gap has
+the stated order, excluding optimality for all budgets.
+\end{proof}

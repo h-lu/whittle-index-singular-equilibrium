@@ -1,0 +1,79 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[a4paper,11pt]{article}
+\ifdefined\pdfglyphtounicode\input{glyphtounicode-cmex.tex}\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\usepackage[left=28mm,right=28mm,top=25mm,bottom=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage{microtype,aliascnt}
+\usepackage{tikz}
+\usetikzlibrary{plotmarks}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\usepackage[nameinlink,capitalize,noabbrev]{cleveref}
+\hypersetup{pdftitle={Attraction and optimality gaps for Whittle's index policy at a singular equilibrium},
+ pdfauthor={Haibo Lu},pdfsubject={Synchronous restless bandits with a hard activation budget},
+ pdfkeywords={Whittle index, average reward, restless bandits, stationary fluctuations, optimal control}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\gauss}{\mathcal N}
+\newcommand{\opt}{V_N^*}
+\newcommand{\Wip}{V_N^{\rm W}}
+\newcommand{\loss}{L_N^{\rm W}}
+\newcommand{\lossO}{L_N^*}
+\newcommand{\gap}{G_N}
+\newcommand{\JW}{J_{\rm W}}
+\newcommand{\JO}{J_*}
+\newcommand{\SW}{S_{\rm W}}
+\newcommand{\SO}{S_*}
+\newcommand{\sa}{\mathcal A}
+\newcommand{\bE}{\bar E}
+\title{Attraction and optimality gaps for Whittle's index policy at~a~singular~equilibrium}
+\author{Haibo Lu\\ \normalsize Shanghai Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\input{introduction}
+\input{attraction}
+\input{counterexample}
+\input{fluctuations}
+\input{control}
+\input{applications}
+\input{second}
+\input{variance}
+\appendix
+\crefalias{section}{appendix}
+\input{normal}
+\input{smooth}
+\section*{Supplementary material}
+The supplement contains exact rational data for the examples in
+\cref{sec:point,sec:data,sec:variance}, the coordinates of
+\cref{fig:orbit}, and code for checking the finite calculations.
+
+\section*{Use of artificial intelligence}
+OpenAI Codex (GPT-6.3 Astra) was used extensively to assist in developing and checking mathematical arguments, searching the literature, preparing and revising the manuscript, and preparing and running reproducible computational materials. The mathematical conclusions are based on the arguments presented in the paper. The author takes responsibility for the manuscript.
+\input{references}
+\end{document}

@@ -1,0 +1,98 @@
+\section{Conditional coupling with a normal vector}\label{sec:normal}
+
+We prove \cref{lem:couple}. The bound for each row must allow a
+small number of draws and a singular row covariance. We work first
+in unscaled counts.
+
+\begin{proof}[Proof of \cref{lem:couple}]
+We couple one binomial count at a time, combine these couplings
+within each row, and then change the covariance.
+
+\textbf{Step 1. Binomial counts.}
+For fixed $0<p<1$ and $B\sim\mathrm{Bin}(n,p)$, $n\ge1$, put
+$s^2=np(1-p)$. We couple $B$ with a standard normal $G$ so that
+\begin{equation}\label{eq:bin}
+ \E(B-np-sG)^2\le C_p
+\end{equation}
+uniformly in $n$. Deterministic cases require no estimate.
+Add independent uniform noise on $[-1/2,1/2]$ to $B-np$ to get
+$Y$ with density $f$. Inside its support define
+$\tau(y)=f(y)^{-1}\int_y^\infty u f(u)\,\dd u$. Then
+$\E[Y\phi(Y)]=\E[\tau(Y)\phi'(Y)]$ for smooth $\phi$ by integration
+by parts, since $f\tau$ is continuous and vanishes at both endpoints. At
+$y=k-np+v$, $\abs v<1/2$, we have
+\[
+ \tau(y)=(n-k)p+(k-np)(1/2-v)+1/8-v^2/2 .
+\]
+Indeed the complete bins above $k$ contribute
+$\sum_{i>k}(i-np)\Prob(B=i)=(n-k)p\,\Prob(B=k)$
+by the binomial recursion. Hence
+$\norm{\tau(Y)-s^2}_{L^2}\le C_p s$.
+
+For an independent standard normal $G_0$ let
+$Y_r=rY+s\sqrt{1-r^2}G_0$, $0<r<1$. Differentiating for smooth
+compactly supported $\phi$ and integrating by parts gives
+\begin{align*}
+ \frac{\dd}{\dd r}\E\phi(Y_r)
+ &=r\E[(\tau(Y)-s^2)\phi''(Y_r)]=\E[\phi'(Y_r)v_r(Y_r)],\\
+ v_r(z)&=\frac{r\,\E[(\tau(Y)-s^2)G_0\mid Y_r=z]}{s\sqrt{1-r^2}} .
+\end{align*}
+The smooth positive density $f_r$ therefore satisfies
+$\partial_r f_r=-\partial_z(f_r v_r)$. The product $f_r v_r$
+vanishes at infinity by the Gaussian formula and boundedness of
+$Y$. Integrating to the quantile $Q_r(u)$ and differentiating its
+defining identity yields $\partial_r Q_r(u)=v_r(Q_r(u))$.
+By the triangle inequality and conditional Jensen inequality,
+\[
+ \norm{Q_1-Q_0}_{L^2(0,1)}
+ \le\int_0^1\norm{v_r(Y_r)}_{L^2}\,\dd r
+ \le \norm{\tau(Y)-s^2}_{L^2}/s .
+\]
+One can integrate first on compact subintervals and then use
+quantile convergence and Fatou's lemma. The common quantile
+coupling of $Y$ and $sG$, with the bounded uniform noise removed,
+gives \eqref{eq:bin}.
+
+\textbf{Step 2. Categorical counts.}
+For $n$ draws from a fixed probability vector $p$, omit zero
+probabilities and reveal categories successively. With remaining
+mass $h$ and count $m$, the next count has conditional law
+$\mathrm{Bin}(m,u)$ where $u=p_i/h$. Use \eqref{eq:bin} with a
+fresh independent standard normal $G_i$. Replacing $\sqrt m$ by
+$\sqrt{nh}$ costs bounded root mean square error since
+$m\sim\mathrm{Bin}(n,h)$ and
+$\E(\sqrt m-\sqrt{nh})^2\le\var(m)/(nh)$ for $nh>0$.
+The Gaussian count fluctuations satisfy
+\[
+ Y_i=-u\sum_{k<i}Y_k+\sqrt{nh\,u(1-u)}\,G_i .
+\]
+The last centered count is minus the preceding centered sum. Inductively
+the covariance is $n(\diag(p)-pp\T)$, since the preceding sum has
+variance $nh(1-h)$ and covariance $np_k h$ with $Y_k$ for $k<i$.
+The errors satisfy the same linear recursion with bounded $L^2$
+inputs, so the full count error is bounded in $L^2$.
+
+\textbf{Step 3. Comparing covariances.}
+Sum independent couplings over the at most $2d$ rows and multiply
+by $t=N^{-1/2}$. This couples $\xi_N$ to a normal of its actual
+covariance $\Gamma_N$ at root mean square cost $O(t)$.
+We have $\norm{\Gamma_N-\Gamma}\le Ct(\norm X+\norm U)$ by
+linearity in the row proportions. Couple the two normals using
+the same standard normal and their positive semidefinite square
+roots. With respective eigenpairs $(\lambda_i,v_i),(\mu_j,w_j)$
+on $E$, the squared Frobenius distance of the roots is
+\[
+ \sum_{i,j}(\sqrt{\lambda_i}-\sqrt{\mu_j})^2\abs{v_i\T w_j}^2 .
+\]
+Bound the squared difference by $\abs{\lambda_i-\mu_j}$ and apply
+Cauchy--Schwarz for the general bound, using the same sum with
+$(\lambda_i-\mu_j)^2$ for the squared distance of the covariances.
+After projection under \eqref{eq:rank}, use the bound
+$(\lambda_i-\mu_j)^2/\mu_j$ in projected coordinates. The couplings
+compose by conditioning on the intermediate normal.
+
+For unchanged arms alone, use Step~2 separately for each row and
+replace its normal multiplier $\sqrt{p_i+t(X_i-U_i)}$ by $\sqrt{p_i}$.
+The difference is at most $t\abs{X_i-U_i}/\sqrt{p_i}$. This proves
+the last estimate even for singular $\Gamma$.
+\end{proof}

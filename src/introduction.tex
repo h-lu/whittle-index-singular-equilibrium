@@ -1,0 +1,262 @@
+\begin{abstract}
+For $N$ identical synchronous restless bandits, Gast, Gaujal and Yan
+conjectured an $O(N^{-1/2})$ loss per arm for Whittle's index policy
+relative to the time-average relaxation at a singular attracting
+equilibrium. We prove the bound under uniform attraction. Convergence
+from every initial population alone allows a loss of order $1/\log N$,
+even with four states and positive transition probabilities. The gap
+to the best feasible policy has the same order in this example.
+At a uniformly attracting cut between distinct indices we identify
+the positive leading loss coefficient. Under strict single-arm
+optimality a Gaussian average-cost equation gives the corresponding
+coefficient for the finite-population optimum without any attraction
+assumption. For each loss we extend the expansion through order
+$1/N$ under the additional assumption of nondegenerate noise in the
+directions relevant to the budget. We exhibit a gain of precisely
+this smaller order.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Consider $N$ identical restless bandits evolving in discrete time.
+At every step a controller must activate exactly $K$ arms. Whittle's
+index policy (WIP) \cite{Whittle} ranks the states by the least
+subsidy at which leaving the arm passive is optimal. It activates
+the $K$ arms with highest indices. Suppose the top states contain, in
+equilibrium, exactly the fraction $q=K/N$ of the population. Even if
+the population stays close to equilibrium, the controller may face a
+shortage of arms in these states at one step and a surplus at the next.
+How much reward is lost in these fluctuations, and how much could
+a better policy recover?
+
+In the example of Gast, Gaujal and Yan
+\cite[Remark~3.1]{GGYpre}, \cite[Remark~2]{GGYauthor}, each arm
+resets independently to either of two states with equal probabilities
+at each step. Activation in the first state earns one unit.
+All other rewards are zero. At $q=1/2$ a relaxation that constrains only average
+activity earns $1/2$ per arm. For even $N$, let $B\sim{\rm Bin}(N,1/2)$
+count arms in the first state and let $G$ be standard normal.
+The WIP loss per arm satisfies
+\[
+ \sqrt N\,\frac{\E(N/2-B)_+}{N}
+ \longrightarrow \tfrac12\E G_+=\frac{1}{\sqrt{8\pi}} .
+\]
+The central limit theorem and bounded second moments give the limit.
+Evaluating the normal expectation in the two remarks requires
+the factor $1/2$, the standard deviation of $(B-N/2)/\sqrt N$.
+WIP maximizes current reward and actions have no effect on the future.
+Thus the attainable gain is zero, as in the last example of
+\cite[Section~EC.5.1]{HXexp}.
+
+\subsection{Which attraction hypothesis is needed?}
+
+Under WIP the expected next proportions are a continuous piecewise
+affine function of the current proportions. A fixed point is
+\emph{singular} if the budget coincides there with the mass of an initial
+segment of the priority list. At a regular fixed point the same state
+can absorb small budget discrepancies of either sign. For this case
+Gast, Gaujal and Yan proved exponential convergence under attraction
+and stability \cite[Theorem~3.2]{GGYpre}, \cite[Theorem~3]{GGYauthor}.
+In Section~4.2 of both versions they conjecture an $O(N^{-1/2})$ rate
+at a singular global attractor. In their notation equation~(10)
+defines the loss
+\[
+ \operatorname{subgap}(N)
+ = V_{\rm rel}^{(1)}(\alpha)-V_{\rm WIP}^{(N)}(\alpha)/N .
+\]
+Here $\alpha$ is the active fraction, the first term is the
+single-arm time-average relaxation, and the numerator of the second
+term is total WIP reward per unit time.
+
+The conjecture does not repeat the stability quantifiers.
+Theorem~3.2 of \cite{GGYpre} requires a common convergence time
+for all starting proportions at each prescribed tolerance.
+Theorem~3 of \cite{GGYauthor} lists convergence from every start
+and Lyapunov stability separately in (iii) and (iv).
+Together these are equivalent to uniform attraction. We give the
+answers with and without stability.
+
+Throughout the main results the arms have finitely many states, are
+indexable, and are irreducible and aperiodic under every deterministic
+stationary single-arm rule. Indexability means that the set of states
+where passivity is optimal increases with the subsidy. We use a fixed
+order for ties. Rewards are long-run averages per arm.
+Write $\loss$ for the relaxed value minus the WIP reward, $\lossO$ for
+the relaxed value minus the hard-budget optimum, and
+$\gap=\loss-\lossO$ for the attainable improvement over WIP.
+For fixed arm data and fixed $\alpha=q\in(0,1)$, along integers $N$
+with $Nq$ integral, we prove the following.
+\begin{itemize}
+\item Under uniform attraction, $0\le\gap\le\loss=O(N^{-1/2})$.
+At a singular cut between distinct adjacent indices,
+$\sqrt N\,\loss$ tends to a strictly positive constant
+(\cref{th:uniform,th:stationary}).
+\item With convergence from every start alone, both $\loss$ and
+$\gap$ can be of order $1/\log N$. Our four-state arm has positive
+rational transition probabilities and distinct indices. A change of
+priority reduces the loss to order $N^{-1/2}$ (\cref{th:point}).
+\end{itemize}
+Thus the bound holds with the attraction hypotheses of the exponential
+theorems. The stronger assertion obtained by keeping pointwise
+convergence alone fails. The example is singular. It leaves open
+whether (iii) implies (iv) at a regular point, in connection with
+the question following Theorem~3 of \cite{GGYauthor}.
+
+For the upper bound we use a common finite time at which all distances
+to equilibrium have at least halved. Local homogeneity extends a
+bound on a small sphere down to arbitrarily small distances. In the
+four-state example, even the sum of the distances along a deterministic
+trajectory is bounded uniformly in its starting point. Yet a small
+random error can grow to a fixed size in logarithmic time. A uniform
+estimate on the probability of such an excursion gives the lower bound.
+
+\subsection{What can another policy recover?}
+
+Fix a singular equilibrium at a reference fraction $q$. We allow the
+implemented fraction to vary in the window
+\[
+ \alpha_N=K/N=q+\beta_N/\sqrt N,\qquad
+ \beta_N=(K-Nq)/\sqrt N,\qquad |\beta_N|\le b
+\]
+for any fixed $b>0$. We count changes from the equilibrium
+actions in units of $\sqrt N$ arms. Near equilibrium WIP changes
+actions in at most one of the two states adjacent to the cut.
+Under uniform attraction its stationary fluctuations for $\beta_N\to\beta$ converge to
+the invariant law of a piecewise affine recursion with Gaussian
+innovations. We prove uniqueness of that law even for singular
+innovation covariance.
+
+To analyze the hard optimum, suppose that at some price strictly
+between the two adjacent indices the equilibrium rule is the unique
+optimal deterministic single-arm rule.
+Allowing changes in all states gives an average-cost control
+problem for the Gaussian recursion. We prove that
+$\sqrt N\,\lossO$ is given, up to $o(1)$, by a strictly positive
+continuous function of $\beta_N$ (\cref{th:control}). This conclusion
+requires no attraction under WIP. We round the limiting controls near equilibrium
+and use a feasible return policy elsewhere.
+
+Under both uniform attraction and strict single-arm optimality we can
+compare the two leading costs.
+If they agree, a smaller gain may remain. For each loss we compute
+the next coefficient under its own hypotheses if the innovations are
+also nondegenerate after discarding directions that never affect a
+future budget under common changes. At this order the transition
+variance can distinguish two actions with the same leading cost. We retain the actual
+$\beta_N$ in the expansion, since rounding the activation count
+can itself affect terms of order $1/N$.
+
+\Cref{tab:rates} compares the examples. In a three-state family we
+locate the transition from a gain of order $N^{-1/2}$ to exact optimality.
+Taking the decimals in \cite[Appendix~E.1]{GGYpre} as exact, we obtain
+different rates at $0.4$ and at the first cut just below it.
+
+The variance example uses passive-set indexability. The indices are
+distinct, yet both actions are optimal in state~$4$ at price zero, above
+its index $-25/22$. At $-1/2$ only passivity is optimal there. This
+violates the active-set nesting required by \cite[Definition~1]{GGK}.
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Model at its singular quota & $\loss$ & $\lossO$ & $\gap$\\
+\midrule
+Two-state reset & $N^{-1/2}$ & $N^{-1/2}$ & $0$\\
+Three-state data (\cref{prop:data}) & $N^{-1/2}$ & $N^{-1/2}$ & $N^{-1/2}$\\
+Variance reduction (\cref{th:variance}) & $N^{-1/2}$ & $N^{-1/2}$ & $N^{-1}$\\
+Unstable cut (\cref{th:point}) & $1/\log N$ & $N^{-1/2}$ & $1/\log N$\\
+\bottomrule
+\end{tabular}
+\caption{Two-sided orders per arm along $N$ with integral $Nq$.}
+\label{tab:rates}
+\end{table}
+
+\subsection{Related work}
+
+Weber and Weiss \cite{WW} used the stability of a fluid equation in
+continuous time. In the synchronous setting, Gast, Gaujal and Yan
+\cite[Theorem~13]{GGYmor} establish asymptotic optimality of priorities
+from the occupation linear program (LP) under attraction and exponential convergence
+under nondegeneracy and uniform attraction. At a deterministic cut
+there is no partially active state. The two affine pieces can have
+different derivatives there, so the smooth stationary expansion of
+Gast, Latella and Massink \cite[Theorem~2]{GLM} does not apply in
+general. Concentration up to a fixed time at fixed tolerance, as in
+Fu, Moran and Ni\~no-Mora \cite[Theorem~1]{Fu}, also leaves the
+stationary scale undetermined.
+
+For a fixed active fraction, write $V$, $\opt$ and $V_N^\pi$ for the
+per-arm values of the relaxation, the hard optimum and a feasible
+policy $\pi$. For rational transitions under their recurrence assumption,
+Gast, Gaujal and Yan \cite[Theorem~1]{GGYauthor} give
+$\lossO=V-\opt=O(N^{-1/2})$.
+Hong, Xie, Chen and Wang \cite[Theorems~1--2, (7)--(8)]{HX} bound
+$\opt-V_N^\pi$ by $O(N^{-1/2})$ for the set-expansion and ID policies
+from every initial state. Their Assumption~1 requires an LP optimum
+inducing an aperiodic unichain on one arm. The proofs on pp.~18
+and~25 give the stronger comparison
+\[
+ 0\le\lossO\le V-V_N^\pi=O(N^{-1/2}).
+\]
+Indeed the proof of \cite[Theorem~5, Section~5.2, before (19)]{HX}
+bounds $R^{\rm rel}-R(\pi,S_0)=V-V_N^\pi$ for initial state $S_0$. Retaining this intermediate difference in the Ces\`aro argument
+of \cite[Appendix~D]{HX} gives the general case.
+At a singular cut under strict single-arm optimality,
+\cref{th:control} identifies the positive leading coefficient of
+$\lossO$ and gives a feasible policy attaining it.
+
+Theorems~1 and~2 of \cite{HXexp} both require an aperiodic unichain
+and exactly one \emph{neutral} state at the chosen LP optimum
+(Assumptions~1--2). Both actions have positive mass in that state.
+Under local stability and the stated feasibility and rounding
+conditions, Theorem~1 gives exponentially small loss to the relaxation
+for a two-set policy.
+
+Theorem~2 concerns the regular unstable class in
+\cite[Definition~2]{HXexp}. The LP optimum must be unique with full
+state support. Their matrix $\Phi$ in (7) must have an eigenvalue
+outside the unit circle and none on it. Part~(c) concerns one step under
+LP priority near the optimal state distribution. Conditional on the
+current states and actions, the mean absolute error of the affine
+prediction in every unit direction orthogonal to that distribution
+must be at least $c/\sqrt N$ for some common $c>0$.
+Theorem~2 gives $V-V_N^\pi=\Omega(N^{-1/2})$ for every policy with a
+long-run average and every starting state. This yields no lower bound
+on $\gap$. In \cref{th:point} the unique LP optimum at the cut is
+deterministic, so there is no neutral state.
+
+Hong, Zhang, Xie, Chen and Wang \cite[(1)--(2), Theorem~1]{HZ} use
+resource upper bounds and obtain an $O(1/N)$ loss to their relaxation
+for a two-set policy under Assumptions~1--3 and a rounding condition.
+An exact activation count here does not imply that their LP exhausts
+the budget. Suppose a single activation constraint is tight at the chosen
+deterministic LP optimum with full support on $d$ states. With binary
+actions the system in \cite[(6)--(7), Assumption~2 and Remark~1]{HZ}
+sets $d$ unused state-action masses to zero and prescribes $d$ state
+marginals and one budget equality. Its $2d\times(2d+1)$ matrix $C^*$ lacks full column rank.
+
+Yan, Wang and Ying \cite[Theorems~4.1 and~4.2]{YWY} use Gaussian
+approximation to compare policies with the finite-horizon optimum
+and exhibit an inverse square root gap for a class of fluid policies.
+Our comparison concerns stationary average reward. It requires
+control of invariant laws and of integer policies over arbitrarily
+long horizons. For recovery we adapt the allocations of Yan
+\cite[(13)]{Yan} and Goldsztajn and Avrachenkov \cite[(15)]{GA}.
+
+\paragraph{Organization.}
+\Cref{sec:uniform,sec:point} settle the two readings of the rate
+conjecture. \Cref{sec:chain,sec:control} derive the two leading
+coefficients, which we compare in \cref{sec:examples}.
+\Cref{sec:second,sec:variance} determine the next term and exhibit
+a gain due to variance reduction. The appendices prove the one-step
+approximation estimates.
+
+\paragraph{Conventions and notation.}
+State counts and probability vectors are columns. Transition matrices
+are row stochastic. We write $\1$ for the vector of ones, $e_i$ for a
+coordinate vector and $z_+=\max(z,0)$. We use Euclidean norms unless
+specified. Constants in bounds may change between occurrences.
+The symbols $O$, $o$ and $\Theta$ refer to $N\to\infty$ for fixed arm
+data unless another limit is indicated. Theorem and equation numbers
+for the references follow the manuscript versions listed in the
+bibliography.

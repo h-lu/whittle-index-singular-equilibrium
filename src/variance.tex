@@ -1,0 +1,255 @@
+\section{A gain from reducing transition variance}\label{sec:variance}
+
+The endpoint condition in \cref{th:second} can fail even for distinct
+indices under \cref{def:index}. We give an example in which two
+changes have the same effect on the next mean high count, and the
+variance difference determines which one to use.
+
+Take $r^0=0$, $r^1=(1,-1/20,-1,-1/20)\T$ and
+\begin{equation}\label{eq:variance}
+ P^0=\frac1{100}
+ \begin{pmatrix}
+ 20&20&44&16\\15&2&66&17\\15&2&66&17\\40&47&1&12
+ \end{pmatrix},\qquad
+ \begin{pmatrix}P^1_{2,\cdot}\\ P^1_{4,\cdot}\end{pmatrix}
+ =\frac1{100}\begin{pmatrix}20&63&1&16\\45&3&41&11\end{pmatrix}
+\end{equation}
+with rows $1,3$ unchanged. The active advantages in states $1,3$
+are $1-\nu,-1-\nu$. For the first $k$ states active,
+\eqref{eq:advantages} gives the other two,
+\[
+ \begin{array}{c|cc}
+ k&2&4\\\hline
+ 0&-1/20-\nu&-1/20-\nu\\
+ 1&-21\nu/20&-21\nu/20\\
+ 2&-700\nu/257&35\nu/257\\
+ 3&(1309-791\nu)/771&(-875-770\nu)/771\\
+ 4&19/11-\nu&-25/22-\nu
+ \end{array}
+\]
+so the indices in order are $1,0,-1,-25/22$. On each open price
+interval the prescribed actions are strict. At zero, state $4$ is
+also indifferent, with passivity optimal on both sides.
+
+Call state $1$ high and group the low states into types
+$\mathsf B=\{2,3\}$ and $\mathsf C=\{4\}$.
+Under passivity the probabilities of entering the high state are
+$q=1/5$ from high, $p_{\mathsf B}=3/20$ from $\mathsf B$ and
+$p_{\mathsf C}=2/5$ from $\mathsf C$. Activation in $2$
+or $4$ raises the respective probability by $d_1=1/20$.
+In every row, conditional on a low destination, type $\mathsf C$ has
+probability $\tau=1/5$. Since $(1-\tau)p_{\mathsf B}+\tau p_{\mathsf C}=q$, after
+one deterministic step the mean high mass before activation
+effects is always $q$. At quota $q$ the next high mass is at
+least $q$, so WIP thereafter uses only high activations.
+All rows of $(P^0)^3$ equal $p\T=(1/5,16/125,64/125,4/25)$.
+Thus attraction to this singular point is uniform. Positivity of
+the rows gives \eqref{eq:rank}, and \eqref{eq:strict} holds at
+every price in $(0,1)$.
+
+For $\sigma^2=q(1-q)$ and $\beta\in\R$, let $\mu$ be the invariant
+law of
+\begin{equation}\label{eq:scalar}
+ z'=d_1(\beta-z)_++\sigma G,\qquad G\sim\gauss(0,1).
+\end{equation}
+For its kernel $Q$ and $g(z)=(z-\beta)_+$ put
+\[
+ b(z)=\sum_{n\ge0}(Q^n g(z)-Q^n g(0)),\qquad
+ H_\sigma(m)=\E b(m+\sigma G).
+\]
+Common innovations contract distances by a factor at most $d_1$.
+Starting at zero $k$ steps in the past, one more past step changes
+the present value by $O(d_1^k)$ in $L^1$. The limit is stationary
+and coupling from any other start gives uniqueness. The contraction
+also gives convergence of the series. In particular
+$\mu g+b=g+Qb$ and $\Lip(b)\le L_0=1/(1-d_1)$.
+
+\begin{theorem}\label{th:variance}
+For \eqref{eq:variance}, the order $1,4,2,3$ is within $O(e^{-cN})$
+per arm of the optimum uniformly for bounded $\beta_N$. Whenever
+$\beta_N\to\beta$,
+\begin{equation}\label{eq:variancegap}
+ N\gap(\alpha_N)\ \longrightarrow\
+ d_1(p_{\mathsf C}-p_{\mathsf B})\int(\beta-z)_+H_\sigma''(d_1(\beta-z)_+)\,\mu(\dd z)>0 .
+\end{equation}
+Thus $\gap=\Theta(N^{-1})$ on every bounded interval of $\beta_N$,
+while $\loss,\lossO$ are both of order $N^{-1/2}$.
+\end{theorem}
+
+\subsection{A comparison for integer counts}
+
+We prove the finite-policy assertion by comparing with a rule that
+can increase the success probability of any low arm, including state
+$3$. At price zero the actual total slack is $v_1+u_3$, the number of
+passive high arms plus the number of activations in state $3$.
+Here we use unscaled counts.
+Given the high count $n$ and all preceding states and actions, the
+$N-n$ low types are independent, with probability $\tau$ of $\mathsf C$,
+from epoch one on. This follows by conditioning first on the identities
+of the high arms. The remaining type probabilities are the same in
+every row.
+
+Let the auxiliary rule make $h=(K-n)_+$ increases of size $d_1$,
+giving priority to $\mathsf C$. Its cost is $g_N(n)=(n-K)_+$.
+Let $Q_N$ be its transition on $n$ averaging over the current low
+types. For $n\ge K$ it is $\mathrm{Bin}(N,q)$. Its bias $b_N$
+satisfies $J_N+b_N=g_N+Q_N b_N$ for the stationary mean $J_N$.
+
+\begin{lemma}\label{lem:coin}
+The bias $b_N$ is convex on $\{0,\ldots,N\}$ (nondecreasing first
+differences) and $L_0$-Lipschitz.
+\end{lemma}
+\begin{proof}
+Write $\Delta f(n)=f(n+1)-f(n)$. For $n=K-h$, $0\le h<K$,
+pass from $n$ to $n-1$ by adding a fresh low type to the original
+$M+h$ low arms, $M=N-K$. The replaced high coin and the new low
+coin before increase have the same marginal probability $q$.
+The $h$ previously selected largest probabilities may still be
+selected among the $h+1$ largest. Conditioning on the other coins
+gives
+\begin{equation}\label{eq:coin}
+ Q_N f(n-1)-Q_N f(n)=d_1\E\Delta f(S_h).
+\end{equation}
+Here $S_h$ counts successes excluding the coin receiving the extra
+increase. It includes $n-1$ high trials, the $h$ previously increased
+trials, and trials with the $M$ smallest probabilities among the $M$
+originally unselected types and the fresh type.
+
+For $h+1<K$, $S_{h+1}$ stochastically dominates $S_h$. To see
+this, denote the fresh type by $T$ and append an independent type
+$R$ to the original sample for the comparison at $h+1$. In $S_h$
+represent one remaining high coin by an unmodified coin of type $R$.
+If $D$ is the multiset of the $M$ originally unselected probabilities,
+the list $D\cup\{R,T\}$ in $S_h$ omits a largest member of
+$D\cup\{T\}$, identifying types with probabilities. In $S_{h+1}$
+a largest member of $D\cup\{R\}$ is increased and retained.
+Of the remaining members and $T$, omit their largest. Its probability
+is at most $\max(D\cup\{T\})$, since if $R$ remains it is at most
+$\max D$. The retained list after sorting therefore dominates
+coordinatewise. Use common uniform draws for the coins.
+
+By \eqref{eq:coin}, $\Lip(Q_Nf)\le d_1\Lip(f)$ and $Q_Nf$ is
+convex on $n\le K$ for convex $f$. It is constant on $n\ge K$.
+At the join the left difference of $g_N+Q_N f$ is at most
+$d_1 L_0<1$ if $\Lip(f)\le L_0$, while the right difference is
+one. Thus $f\mapsto g_N+Q_N f$ preserves both bounds. Iterate
+from zero and normalize at zero. Convergence to the bias follows
+from summability of the Lipschitz constants of $Q_N^k g_N$.
+\end{proof}
+
+After observing the states any action pays $g_N(n)+e+u_3$ where
+$e=v_1-g_N(n)\ge0$ and makes $h+e-u_3$ increases.
+In the auxiliary problem adjust this number to $h$, changing
+expected next bias by at most $d_1 L_0(e+u_3)$. Moving an increase
+from $\mathsf B$ to an available $\mathsf C$ then reduces expected bias by
+\[
+ d_1(p_{\mathsf C}-p_{\mathsf B})\,\E\Delta^2 b_N(S)\ge0 ,
+\]
+where $S$ counts successes on the other $N-2$ arms. Indeed the sum
+of the two probabilities is unchanged and their product decreases
+by $d_1(p_{\mathsf C}-p_{\mathsf B})$. Since $d_1 L_0<1$, averaging over the
+current types conditional on $n$ and the preceding history gives
+\[
+ \E[v_1+u_3+b_N(n')\mid n,\text{ history}]\ge
+ g_N(n)+Q_N b_N(n)=J_N+b_N(n).
+\]
+Telescoping bounds the average total slack below by $J_N$.
+
+The order $1,4,2,3$ realizes the auxiliary decision whenever there
+are at least $h$ arms of type $\mathsf C$. For any policy, the unmodified
+next high count, averaged over the current low types conditional on
+$n$ and the preceding history, is $\mathrm{Bin}(N,q)$. Increases
+can only raise it under common uniform draws. Thus the stationary
+shortage $h/\sqrt N$ has uniform Gaussian tails for bounded
+$\beta_N$. Also the probability of entering state $4$ is bounded
+below by $11/100$ in all rows. Except with probability $O(e^{-cN})$
+we have both $h\le N/20$ and at least $N/20$ arms in state $4$,
+by the shortage bound and Hoeffding's inequality. On the exceptional
+event the slack and bias errors are $O(N)$ by \cref{lem:coin}.
+The order therefore pays at most $J_N+O(Ne^{-cN})$ in average
+total slack. This proves the first assertion of
+\cref{th:variance} after division by $N$.
+
+\subsection{The value of an exchange}\label{subsec:exchange}
+
+The preceding argument identifies a nearly optimal order. To
+compute the size of the gain we now evaluate \eqref{eq:linear}.
+
+\begin{proof}[Proof of \eqref{eq:variancegap}]
+We first identify the optimal division of increases at the Gaussian
+scale and then compare the effects of a single exchange on variance.
+
+\textbf{Step 1. The first-order choices.}
+Use coordinates $z=x_1$ and $y=\eta\T x$ with
+$\eta=(q,p_{\mathsf B},p_{\mathsf B},p_{\mathsf C})\T$. They represent $\bE$, since
+$H\T A=\eta\T$ and $H\T A^2=0$ on $E$. For $u$ write $l=u_2+u_4$.
+The projected transition is
+\[
+ z'=y+d_1 l+Z_1,\qquad y'=Z_y,\qquad Z_y=\eta\T Z .
+\]
+Every row has mean $q$ for the output statistic $\eta$, also
+conditional on the high indicator. Thus $Z_1,Z_y$ are uncorrelated, hence independent by joint
+normality. Their respective variances are $19/125$ and $1/125$
+by \eqref{eq:chain}, with sum $\sigma^2$.
+Under WIP, $l=(\beta-z)_+$, so in stationarity $y$ has the law of
+$Z_y$ independently of $z$, and $z\sim\mu$ by \eqref{eq:scalar}.
+
+At price zero define
+\[
+ \tilde h(x)=g(z)-\mu g+\E b(y+d_1(\beta-z)_++Z_1).
+\]
+Averaging over $y$ with the law of $Z_y$ gives $b(z)$. For any
+action and $m=Ax+Bu$ this gives
+$\mathcal H_{\tilde h}(m)=\E b(y+d_1 l+Z_1)$.
+Relative to WIP the extra immediate slack is $a_0+u_3$, where
+$a_0=u_1-(z-\beta)_+\ge0$, and $l$ changes by $a_0-u_3$.
+Since $d_1L_0<1$, the Bellman minimum for $\tilde h$ is attained
+precisely at $a_0=u_3=0$. The increases can be divided arbitrarily
+between $2$ and $4$.
+
+At an interior price $\nu$ use $\tilde h(x)-\nu\psi x$ by
+\eqref{eq:price}. This adds only $\nu\beta$ to the average cost
+in the equation. For arbitrary controls, consider horizons $n$ with
+bounded average cost. As in \cref{subsec:average}, \eqref{eq:strict}
+and stability of $A$ give $\sum_{i=0}^n\E\norm{X_i}=O(n)$.
+Choose $m\in[n-\lceil\sqrt n\rceil,n]$ with
+$\E\norm{X_m}=O(\sqrt n)$. Summing the Bellman inequality to $m$
+costs only $O(\sqrt n)$ in bias terms by linear growth. The remaining
+costs are nonnegative, and WIP attains equality in stationarity.
+Thus $\JW=\JO$ for every $\beta$. The bias agrees up to a constant
+with $v$ by the harmonicity argument in \cref{lem:proj}. The
+linear adjustment does not affect \eqref{eq:T}.
+
+\textbf{Step 2. The second-order choice.}
+From \eqref{eq:variance}, $b_2-b_4=(21/20)(e_2-e_3)$.
+The threshold rows $2,3$ are identical, so $A(b_2-b_4)=0$
+and $a(\Pi x)$ in \eqref{eq:affine} annihilates this difference at
+every projected state. Thus $(QB_0)B$ in \eqref{eq:B0} does not
+distinguish the two choices.
+
+Increasing a success probability $r$ by $d_1$ changes its variance
+by $d_1(1-2r)-d_1^2$. Its covariance with $\eta$ stays zero,
+and the change of variance of $\eta$ is the same for either type
+by the fixed conditional low split. Thus by \eqref{eq:T}, the
+excess cost per unit of increase assigned to $2$ over $4$ is
+\[
+ d_1(p_{\mathsf C}-p_{\mathsf B})\left.\frac{\dd^2}{\dd m^2}\E b(m+Z_1)
+                     \right|_{m=y+d_1(\beta-z)_+}.
+\]
+Here varying $m$ varies just the projected high coordinate, keeping
+the projected mean of $\eta$ zero. The scalar bias $b$ is convex.
+Indeed iteration of $f\mapsto g+Qf$ from zero preserves convexity
+and the $L_0$ Lipschitz bound together. On each side of $\beta$
+use affine substitution. At $\beta$ the left slope is at most
+$d_1 L_0<1$ and the right slope is one, also for the limiting
+bias. Its nonzero nonnegative second derivative measure therefore
+gives a strictly positive second derivative after Gaussian smoothing.
+
+The minimum in \eqref{eq:linear} uses only $4$ for increases, while
+WIP uses $2$. Integrating over $y$ adds the independent variance
+of $Z_y$ to that of $Z_1$. This gives \eqref{eq:variancegap}
+by \eqref{eq:two} and continuity of the coefficients.
+Here $d_1(p_{\mathsf C}-p_{\mathsf B})=1/80$ and a shortage has
+positive probability by the Gaussian density. The uniform
+orders follow from compactness and \cref{th:stationary,th:control}.
+\end{proof}

@@ -1,0 +1,355 @@
+\section{Optimal control of the fluctuations}\label{sec:control}
+
+We now allow changes in every state. The optimal loss can be
+analyzed even if WIP is unstable. Assume a singular fixed point
+as in \cref{sec:chain} with $\nu_j>\nu_\ell$, and fix
+$\nu\in(\nu_\ell,\nu_j)$ for which, writing $c=c(\nu)$,
+\begin{equation}\label{eq:strict}
+ c_*=\min_i c_i>0 .
+\end{equation}
+By full recurrence, \eqref{eq:strict} means that the threshold rule
+is the unique optimal deterministic rule at this price. This is a
+separate assumption, since \cref{def:index} permits indifference
+above an index. It gives uniqueness in \eqref{eq:lp} at $q$ as well.
+Every maximizing occupation has zero mean slack at $\nu$, so it uses
+only the threshold actions and has state marginal $p$.
+Also $D_j,D_\ell>0$ by \eqref{eq:slopes}, so
+\eqref{eq:piece} and \eqref{eq:slack} apply without \eqref{eq:uniform}.
+
+At $x\in E$ consider the Gaussian control problem with actions,
+stage cost and transition
+\begin{equation}\label{eq:actions}
+ \sa_\beta(x)=\{u\in\R^d_+:s\T u=\beta-H\T x\},\qquad
+ c\T u,\qquad X'=Ax+Bu+Z ,
+\end{equation}
+where $Z$ is fresh noise as in \eqref{eq:chain}. The componentwise
+capacities in \eqref{eq:scaled} have disappeared. Let $\JO(\beta)$
+denote the infimum over nonanticipating policies of the upper
+Ces\`aro average of expected costs.
+
+\begin{theorem}\label{th:control}
+Under \eqref{eq:strict} at the cut specified above, $\JO$ is
+Lipschitz, independent of the starting state and unchanged for lower
+averages. There exists a convex Lipschitz $v=v_\beta$ on $E$, constant
+on cosets of $\mathcal K$, with $v(0)=0$ and
+\begin{equation}\label{eq:bellman}
+ \JO(\beta)+v(x)=\min_{u\in\sa_\beta(x)}
+       \{c\T u+\E v(Ax+Bu+Z)\}.
+\end{equation}
+Every measurable minimizing selector is average optimal. Uniformly
+over bounded $\beta_N$ and all initial laws,
+\begin{equation}\label{eq:opt}
+ -Ct^2\le \lossO(\alpha_N)-t[\JO(\beta_N)-k_\nu(\beta_N)]
+       \le C t^{1+\kappa},\qquad
+ \kappa=\begin{cases}1&\text{under \eqref{eq:rank}},\\1/2&\text{otherwise}.\end{cases}
+\end{equation}
+The coefficient $\JO(\beta)-k_\nu(\beta)$ is strictly positive for
+every finite $\beta$. In particular $\lossO(\alpha_N)=\Theta(t)$
+on each bounded interval. Rounding a minimizing control near $p$ and using a return policy
+away from $p$ yields a feasible policy satisfying the upper bound.
+\end{theorem}
+
+\subsection{A feasible allocation for returning to equilibrium}
+
+We first construct a stable rule with a second use. It will allow
+one Gaussian trajectory to follow another using only additional
+nonnegative changes. The construction on the simplex specializes
+the allocations in \cite[(13), Algorithm~1]{Yan} and
+\cite[(15), Remark~1]{GA}.
+
+For any $x\in E$ put
+\begin{equation}\label{eq:return}
+ \begin{aligned}
+ \tau(x)&=\max_i(-x_i/p_i),& y(x)&=x+\tau(x)p,\\
+ S&=(1-q)P^0+qP^1,& D(x)&=S\T y(x)-\tau(x)p .
+ \end{aligned}
+\end{equation}
+The vector $y(x)$ is nonnegative with mass $\tau(x)$ and a zero
+coordinate. At $m=p+x\in\Delta$, retain the fraction $1-\tau(x)$
+of the threshold occupation and activate fraction $q$ in each
+remaining state. The active proportions are
+$(1-\tau(x))H_i p_i+q y_i(x)$ and the mean successor is $p+D(x)$.
+On the whole space $E$ the nonnegative vector
+$u_i^0(x)=\abs{q-H_i}y_i(x)$ satisfies
+\begin{equation}\label{eq:track}
+ s\T u^0(x)=-H\T x,\qquad Ax+Bu^0(x)=D(x),\qquad
+ \norm{u^0(x)}\le C\norm x .
+\end{equation}
+These identities follow by applying the two rules to $y(x)$ and
+using $Ap=p$.
+
+The map $D$ is Lipschitz and positively homogeneous, and for some
+integer $h_0\ge1$,
+\begin{equation}\label{eq:contract}
+ \norm{D^{h_0}(x)}\le\norm x/2\qquad (x\in E).
+\end{equation}
+Indeed $\norm x_1\le2\tau(x)\le C\norm x$ and $\tau(D(x))\le\tau(x)$.
+At equality $y(D(x))=S\T y(x)$. For some $b$ we have $S^b>0$
+entrywise since $P^0$ is primitive and $q<1$. Equality for $b$
+consecutive steps at $\tau(x)=1$ would give $y(D^b(x))>0$ in every
+coordinate. Compactness of $\{\tau=1\}$ therefore gives a strict
+uniform decrease in $b$ steps. Iteration proves \eqref{eq:contract}.
+
+For the actual population, add or remove total mass
+$\abs{\alpha_N-q}$ in a fixed order within available capacities.
+Round the active counts down, then raise as many distinct fractional
+counts as needed to meet $K$. Each rounding error is at most one.
+At each such step the scaled next state differs from $D(X)$ by the
+sampling error and a shift of size $O(\abs{\beta_N}+t)$. Thus the
+comparison in \eqref{eq:stochblock} holds over $h_0$ steps with
+$D_n=\norm{X_n}$, a bounded shift for bounded $\beta_N$ and noise
+of order one.
+
+\subsection{The average-cost equation}\label{subsec:average}
+
+We derive \eqref{eq:bellman} by discounting. Two bounds are needed
+because controls in \eqref{eq:actions} are unbounded. The first
+controls the variation in value with the initial state. The second
+prevents a large action from paying for itself through a large
+negative bias.
+
+Let $V_\theta$ be the discounted value for costs with discount
+$0<\theta<1$. Finite-horizon values with terminal zero are convex by
+mixing trajectories under common innovations. They are constant on
+cosets of $\mathcal K$, since a difference in $\mathcal K$ under
+common actions does not affect feasibility and remains in
+$\mathcal K$. To compare initial states $x,x'$, simulate the policy
+from $x'$ and add $u^0(d_n)$ at each step from $x$, where $d_n$ is
+the state difference. The same innovations can be used since each
+past innovation is recovered from the observed transition and action.
+By \eqref{eq:track}, $d_0=x-x'$ and $d_{n+1}=D(d_n)$. Thus
+$\sum_n\norm{d_n}\le C\norm{x-x'}$ by \eqref{eq:contract}. The
+additional cost is bounded by the same expression up to a constant.
+Reversing the roles gives a common Lipschitz bound for all horizons
+and discounts.
+
+The feasible policy $u^0(X)+w_\beta(0)$ has bounded first moments of
+states and controls from each fixed start, by comparing blocks with
+\eqref{eq:contract}. Hence the increasing limit of the finite-horizon
+values is finite for every $\theta$. It solves the discounted equation.
+Indeed the costs are nonnegative, so \eqref{eq:strict} bounds the
+minimizers on compact sets for fixed $\theta$ by comparison with this
+policy. The common Lipschitz estimate gives locally uniform convergence
+and a linear bound for passing expectations to the limit. Measurable
+minimizers can be chosen by adding $\epsilon\norm u^2$ to the
+objective and letting $\epsilon\downarrow0$. For fixed $\epsilon$
+the minimizer is unique and continuous by local boundedness and
+continuity of feasibility (add a coordinate of the required sign
+to correct a small discrepancy). The limit is the minimum norm
+minimizer. Iterating the equation under this selector bounds its
+infinite cost by the increasing limit. This identifies the limit
+with $V_\theta$.
+
+Set $v_\theta=V_\theta-V_\theta(0)$ and
+$\rho_\theta=(1-\theta)V_\theta(0)$. The comparison policy bounds
+$\rho_\theta$ uniformly for bounded $\beta$, and
+\begin{equation}\label{eq:disc}
+ \rho_\theta+v_\theta(x)=\min_{u\in\sa_\beta(x)}
+     \{c\T u+\theta\E v_\theta(Ax+Bu+Z)\}.
+\end{equation}
+
+\begin{lemma}\label{lem:bias}
+For every $\epsilon>0$ there is $C_\epsilon<\infty$ such that
+$v_\theta(x)\ge-C_\epsilon-\epsilon\norm x$. Every minimizer in
+\eqref{eq:disc} has $\norm u_1\le C(1+\norm x)$. Both bounds are
+uniform over $0<\theta<1$ and bounded $\beta$.
+\end{lemma}
+\begin{proof}
+Follow a discounted optimizer from $x$ and put $r=\theta(1-\delta)$,
+$0<\delta<1$. Multiplying \eqref{eq:disc} by $r^n$ and summing gives
+\[
+ v_\theta(x)=\sum_{n\ge0}r^n\E(c\T U_n-\rho_\theta)
+   +\delta\theta\sum_{n\ge0}r^n\E v_\theta(X_{n+1}).
+\]
+All sums converge absolutely by \eqref{eq:strict}, finiteness of the
+discounted cost and the convolution bound from the powers of $A$,
+\[
+ \sum_{n\ge0}r^n\E\norm{X_{n+1}}\le C_0\left(
+ \norm x+\sum_{n\ge0}r^n\E\norm{U_n}_1+(1-r)^{-1}\right).
+\]
+Using $v_\theta(z)\ge-L_v\norm z$ with the common Lipschitz constant,
+choose $\delta$ so $\delta L_v C_0<\min(c_*,\epsilon)$. The coefficient
+of the control sum is now nonnegative and $1-r\ge\delta$.
+This proves the lower bound. Apply it inside \eqref{eq:disc} with
+$\epsilon\norm B<c_*/2$ and use $\abs{v_\theta(x)}\le L_v\norm x$
+to bound the minimizers.
+\end{proof}
+
+Along a sequence $\theta\uparrow1$, compact convergence gives
+$v_\theta\to v$ locally uniformly and $\rho_\theta\to\rho$.
+\Cref{lem:bias} permits passage through the minimum and its bounds
+persist. Thus \eqref{eq:bellman} holds with $\rho$ in place of
+$\JO(\beta)$, with a measurable minimizer by the same regularization.
+To identify $\rho$ and later control the finite policies, define for
+$u\in\sa_\beta(x)$
+\begin{equation}\label{eq:res}
+ R_\beta(x,u)=c\T u+\E v(Ax+Bu+Z)-v(x)-\rho\ge0 .
+\end{equation}
+Take $\norm x_A=\sum_{n\ge0}\norm{A^nx}$, so
+$\norm{Ax}_A\le r_A\norm x_A$ for some $r_A<1$. For small $a>0$
+and large $b$ the Lipschitz function
+$L(x)=v(x)+a\norm x_A+b$ is bounded above and below by positive
+multiples of $1+\norm x$, by \cref{lem:bias}. With
+$\norm B_{1\to A}=\sup_{\norm u_1=1}\norm{Bu}_A$,
+\[
+ \E L(Ax+Bu+Z)-L(x)\le \rho+a\E\norm Z_A+R_\beta(x,u)
+  -a(1-r_A)\norm x_A-(c_*-a\norm B_{1\to A})\norm u_1 .
+\]
+Take $a$ small enough for the last coefficient in parentheses to
+be positive. Comparing $L$ with its Gaussian average by Lipschitz
+continuity, and using the lower bias bound also in \eqref{eq:res},
+we obtain, for some $r_0<1$,
+\begin{equation}\label{eq:drift}
+ \begin{aligned}
+ L(Ax+Bu)&\le r_0 L(x)+C+R_\beta(x,u),\\
+ \norm u_1&\le C(1+\norm x+R_\beta(x,u)).
+ \end{aligned}
+\end{equation}
+All constants are uniform on compact sets of $\beta$.
+
+For any minimizing selector the residual vanishes. Thus first
+moments stay bounded and summation of the equation gives average
+cost $\rho$. For arbitrary policies, along any sequence of horizons
+$n$ with bounded average cost, \eqref{eq:strict} and stability of $A$
+give $\sum_{i=0}^n\E\norm{X_i}=O(n)$. For some
+$m\in[n-\lceil\sqrt n\rceil,n]$, $\E\norm{X_m}=O(\sqrt n)$.
+Sum the Bellman inequality to $m$ and use nonnegativity thereafter
+to obtain a lower average at least $\rho$. Hence $\rho=\JO(\beta)$.
+Finally, to track a trajectory at $\beta$ from the same start at
+$\beta'$, add $u^0(d_n)+w_{\beta'-\beta}(0)$ to its controls.
+Now $d_{n+1}=D(d_n)+Bw_{\beta'-\beta}(0)$, so
+$\sup_n\norm{d_n}\le C\abs{\beta'-\beta}$ by \eqref{eq:contract}
+and Lipschitz continuity over each block. Comparison in both
+directions proves Lipschitz continuity of $\JO$.
+
+\subsection{Feasibility and accuracy for integer budgets}
+
+We prove \eqref{eq:opt} by comparing the Bellman equation with
+\eqref{eq:scaled}. In any stationary finite occupation,
+\begin{equation}\label{eq:first}
+ \E\norm X\le C(1+\E\norm U_1),
+\end{equation}
+by iteration, stability of $A$ and bounded first noise moments.
+Stationarity here needs only equal present and next state marginals.
+Any such occupation can be realized by conditioning its action on
+the current counts.
+
+\textbf{Lower bound.}
+For $m=Ax+Bu$ let $\xi_N^0$ denote the part of the noise from
+unchanged arms. The rest is independent and centered conditionally
+on the allocation. By convexity of $v$, then \cref{lem:couple},
+\[
+ \E v(m+\xi_N)\ge\E v(m+\xi_N^0)
+   \ge\E v(m+Z)-Ct(1+\norm x+\norm u).
+\]
+Averaging \eqref{eq:res} gives
+$\JO(\beta)\le\E[c\T U]+Ct(1+\E\norm X+\E\norm U)$.
+By \eqref{eq:first} and $c\T U\ge c_*\norm U_1$, and since $\JO$
+is bounded on the interval in question,
+$\E[c\T U]\ge\JO(\beta)-O(t)$. Apply \eqref{eq:slack}.
+
+\textbf{Rounded actions and return blocks.}
+At a decision epoch with $\norm X\le r/t$, use any minimizing
+$u$ in \eqref{eq:bellman}. Round $u/t$ to counts with the same
+signed sum, an integer by \eqref{eq:scaled}. First take floors.
+Then raise distinct fractional entries of the sign needed to
+absorb the remaining signed integer. Their fractional parts sum
+to at least the magnitude required, so this is possible. The
+resulting $U$ differs from $u$ by at most $t$ per coordinate and
+has support contained in that of $u$. Full support of $p$ and
+\eqref{eq:drift} ensure feasibility for sufficiently small fixed
+$r>0$ and large $N$, since $t\norm u\le C(t+r)$ and $M_i\ge p_i-r$.
+Decide again one step later. From $\norm X>r/t$, apply the return
+policy of \eqref{eq:return} for a fixed multiple of $h_0$ steps
+before the next decision.
+
+At consecutive decisions,
+\begin{equation}\label{eq:epochs}
+ L(X_{\rm next})\le r_1 L(X)+Y,\qquad
+ \E[\exp(c_0 Y^2)\mid X]\le C
+\end{equation}
+with some $0<r_1<1$, $c_0>0$ and $Y\ge0$. For a rounded step,
+use \eqref{eq:drift} at the minimizing action, Lipschitz continuity
+of $L$, and the conditional Hoeffding bound. In a return block
+choose the multiple of $h_0$ so that repeated halving in
+\eqref{eq:contract} absorbs the comparison constants between
+$L(X)$ and $1+\norm X$. The bounded shifts and noises over this
+fixed block have the required moment bound.
+
+The decision chain is finite for fixed choices of actions.
+Iteration of \eqref{eq:epochs} as in \eqref{eq:stochblock} gives
+uniform Gaussian tails in each invariant law, hence probability
+$O(e^{-c_0' N})$ of starting a return block. For ordinary time
+attach the remaining block length to the state. In any invariant
+law, the normalized flows at decisions are invariant for the
+decision chain, by following each outgoing flow to the next
+decision. The ordinary time fraction in return blocks is at most
+their fixed length times the fraction of decisions starting them.
+Since $\norm X+\norm U=O(1/t)$ everywhere, all stationary moments
+are bounded uniformly and the return steps have exponentially
+small total contribution to any fixed moment.
+
+On rounded steps the error in \eqref{eq:bellman} with actual cost
+and next-state expectation is at most
+$Ct^\kappa(1+\norm X)$ by \cref{lem:couple} and the Lipschitz
+bounds. On return steps it is $O(1/t)$. Averaging telescopes
+$v$ and bounds the scaled cost by $\JO(\beta)+O(t^\kappa)$ from
+every start. This gives the upper bound in \eqref{eq:opt}.
+
+\subsection{An unavoidable loss under the hard constraint}
+
+At nonzero $\beta$, some changes are free at the relevant endpoint
+price. Positivity requires ruling out stationary policies that use
+only such changes.
+
+\begin{proof}[Completion of the proof of \cref{th:control}]
+Fix $\beta$, set $\sigma=1$ if $\beta\ge0$ and $-1$ otherwise,
+and let $\nu_e$ be $\nu_\ell$ for $\sigma=1$ and $\nu_j$ for
+$\sigma=-1$. The coefficient in \eqref{eq:opt} is nonnegative by
+taking integer budgets with $\beta_N\to\beta$. Suppose it is zero.
+For these budgets take stationary occupations of optimal finite
+policies. By \eqref{eq:slack}, \eqref{eq:opt}, \eqref{eq:strict}
+and \eqref{eq:first}, their scaled first moments are bounded.
+The occupations are tight. Any weak limit has finite first moments,
+satisfies \eqref{eq:actions} and has equal current and next state
+marginals by \cref{lem:couple}. At price $\nu_e$,
+$k_{\nu_e}(\beta_N)\to0$, so by \eqref{eq:slack} and lower
+semicontinuity
+\[
+ 0\le\E[c(\nu_e)\T U]\le
+ \liminf_{N\to\infty}\big[\lossO(\alpha_N)/t+k_{\nu_e}(\beta_N)\big]=0
+\]
+along the convergent subsequence. Conditioning $U$ on $X$ gives a stationary process
+using only changes with $c_i(\nu_e)=0$.
+
+By \eqref{eq:slope} and strictness, $\sigma\gamma_i>0$ for each
+such change. On $E$ put $\psi=H\T(I-A)^{-1}$ and $z_n=\sigma\psi X_n$.
+For some $a_0>0$ the budget and transition imply
+\begin{equation}\label{eq:driftup}
+ z_{n+1}=z_n-\abs\beta+\sigma\gamma\T U_n+\sigma\psi Z_{n+1},
+ \qquad \sigma\gamma\T U_n\ge a_0\norm{U_n}_1 .
+\end{equation}
+Here $\psi\Gamma\psi\T>0$. Indeed any extension of $\psi$ to
+$\R^d$ satisfies $\psi(I-A)=H\T-q\1\T$ by evaluation on $E$ and
+at $p$. If the variance vanished, $\psi$ would be constant on the
+successors of each state under $P$, so $\psi_k-\psi_i=q-H_i$
+on every edge $i\to k$. Every return length $n$ would satisfy
+$nq\in\mathbb Z$, impossible by aperiodicity and $0<q<1$.
+Consequently $z_n$ has unbounded upper support in stationarity.
+
+By Cayley--Hamilton, $\psi$ on $E$ is a linear combination of
+$H\T A^i$, $0\le i<d$. Substituting
+$H\T X_{n+i}=\beta-s\T U_{n+i}$ after iterating the transition gives
+\[
+ \abs{z_n}\le C\left(\abs\beta+
+ \sum_{i=0}^{d-1}(\norm{U_{n+i}}_1+\norm{Z_{n+i+1}})\right).
+\]
+Sum \eqref{eq:driftup} over $d$ steps and condition on $X_n$.
+For some $c_1>0$,
+$\E[z_{n+d}\mid X_n]\ge z_n+c_1\abs{z_n}-C_1
+\ge(1+c_1)z_n-C_1$. Conditional on the positive probability event
+$z_0>(C_1+1)/c_1$, the expectations of $z_{nd}$ therefore diverge
+by iteration of the Markov transition. Yet for this event $D$,
+$\abs{\E[z_{nd}\mid D]}\le\E\abs{z_0}/\Prob(D)$ by stationarity.
+Continuity gives uniform positivity on compact intervals.
+\end{proof}
