@@ -14,7 +14,7 @@ Gast, Gaujal and Yan conjectured an inverse-square-root rate at singular attract
 
 ## Main results
 
-Let $L_N^{\mathrm W}$ denote the per-arm loss of Whittle's index policy relative to the average-activity relaxation, $L_N^*$ that of the optimal hard-budget policy, and $G_N=L_N^{\mathrm W}-L_N^*$ the attainable improvement.
+Let $L_N^{\mathrm W}$ denote the per-arm loss of Whittle's index policy relative to the average-activity relaxation, $L_N^{\ast}$ that of the optimal hard-budget policy, and $G_N=L_N^{\mathrm W}-L_N^{\ast}$ the attainable improvement.
 
 ### 1. Uniform attraction gives the conjectured rate (Theorem 2.4)
 
@@ -33,7 +33,7 @@ There exists an indexable four-state arm with strictly positive rational transit
 
 $$
 L_N^{\mathrm W}=\Theta(1/\log N),\qquad
-L_N^*=\Theta(N^{-1/2}),\qquad
+L_N^{\ast}=\Theta(N^{-1/2}),\qquad
 G_N=\Theta(1/\log N).
 $$
 
@@ -55,7 +55,7 @@ $$
 L_N^i(\alpha_N)
 =t\bigl[J_i(\beta_N)-k_\nu(\beta_N)\bigr]
 +t^2 S_i(\beta_N)+O(t^{2+\delta_i}),
-\qquad t=N^{-1/2},\quad i\in\{\mathrm W,*\}.
+\qquad t=N^{-1/2},\quad i\in\{\mathrm W,\ast\}.
 $$
 
 The functions and assumptions are given in Sections 4, 5 and 7. Integer quota rounding is retained in the actual value of $\beta_N$.
