@@ -4,6 +4,8 @@
 
 [Read the paper (PDF, 37 pages)](paper.pdf) · [LaTeX source](src/paper.tex) · [Exact reproducibility materials](evidence/README.md)
 
+**Published preprint:** [Zenodo DOI 10.5281/zenodo.25700180](https://doi.org/10.5281/zenodo.25700180) · [Hexagon 2612.09713v1](https://hexagonmath.org/2612.09713v1).
+
 ## Research question and motivation
 
 Whittle's index policy is a widely used method of allocating a limited number of actions among many restless bandits. At each discrete time, exactly $K$ of $N$ identical finite-state arms must be activated. The policy ranks the states by their Whittle indices and acts on the highest-ranked arms.
