@@ -103,7 +103,7 @@ The Lean development proves **all 10 frozen research targets and all 101 support
 
 Local verification: a separate semantic review accepted the frozen statements; Lean accepted all 111 goals using only the three standard axioms. A separate source rebuild compiled 653 modules and reproduced 3,265 build products byte for byte. All 39 full export streams passed LeanChecker, Con-Ron and NanoDa. These are local results, not certification by Palomar. The pinned official verification workflow checks the ten research targets and the conjunction of all 101 supporting obligations. Its result is pending.
 
-The original Lean code is licensed under Apache-2.0; the manuscript and its original scholarly figures remain CC BY 4.0. See [license scope](LICENSE-SCOPE.md) and [third-party notices](formalization/NOTICE).
+The original Lean code is licensed under Apache-2.0; the manuscript and its original scholarly figures remain CC BY 4.0. See [original paper notice](PAPER-LICENSE), [license scope](LICENSE-SCOPE.md) and [third-party notices](formalization/NOTICE).
 
 ## Attribution and license
 

@@ -2,9 +2,9 @@ name: Lean formal verification
 on:
   push:
     branches: [main]
-    paths: ['formalization/**', '.github/workflows/lean.yml', 'README.md', 'LICENSE-SCOPE.md']
+    paths: ['formalization/**', '.github/workflows/lean.yml', 'README.md', 'LICENSE', 'PAPER-LICENSE', 'LICENSE-SCOPE.md']
   pull_request:
-    paths: ['formalization/**', '.github/workflows/lean.yml', 'README.md', 'LICENSE-SCOPE.md']
+    paths: ['formalization/**', '.github/workflows/lean.yml', 'README.md', 'LICENSE', 'PAPER-LICENSE', 'LICENSE-SCOPE.md']
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,27 +16,38 @@ jobs:
       matrix:
         include:
           - config: formalization/Config/Calibrations.json
-            request: whittle20261228-calibrations
+            metadata: formalization/metadata/Calibrations/formalization.yaml
+            request: wh0020261228
           - config: formalization/Config/Family.json
-            request: whittle20261228-family
+            metadata: formalization/metadata/Family/formalization.yaml
+            request: wh0120261228
           - config: formalization/Config/Optimal.json
-            request: whittle20261228-optimal
+            metadata: formalization/metadata/Optimal/formalization.yaml
+            request: wh0220261228
           - config: formalization/Config/Pointwise.json
-            request: whittle20261228-pointwise
+            metadata: formalization/metadata/Pointwise/formalization.yaml
+            request: wh0320261228
           - config: formalization/Config/Ray.json
-            request: whittle20261228-ray
+            metadata: formalization/metadata/Ray/formalization.yaml
+            request: wh0420261228
           - config: formalization/Config/Reset.json
-            request: whittle20261228-reset
+            metadata: formalization/metadata/Reset/formalization.yaml
+            request: wh0520261228
           - config: formalization/Config/SecondOrder.json
-            request: whittle20261228-secondorder
+            metadata: formalization/metadata/SecondOrder/formalization.yaml
+            request: wh0620261228
           - config: formalization/Config/Stationary.json
-            request: whittle20261228-stationary
+            metadata: formalization/metadata/Stationary/formalization.yaml
+            request: wh0720261228
           - config: formalization/Config/SupportAll.json
-            request: whittle20261228-supportall
+            metadata: formalization/metadata/SupportAll/formalization.yaml
+            request: wh0820261228
           - config: formalization/Config/Uniform.json
-            request: whittle20261228-uniform
+            metadata: formalization/metadata/Uniform/formalization.yaml
+            request: wh0920261228
           - config: formalization/Config/Variance.json
-            request: whittle20261228-variance
+            metadata: formalization/metadata/Variance/formalization.yaml
+            request: wh1020261228
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
     with:
       repository: ${{ github.repository }}
@@ -45,4 +56,4 @@ jobs:
       request_id: ${{ matrix.request }}
       mode: full
       execution_profile: palomar-standard-v1
-      options: ${{ format('{{"project_path":"formalization","comparator_config_path":"{0}","formalization_metadata_path":"formalization/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}}', matrix.config) }}
+      options: ${{ format('{{"project_path":"formalization","comparator_config_path":"{0}","formalization_metadata_path":"{1}","authorization_relationship":"I am a responsible author or maintainer"}}', matrix.config, matrix.metadata) }}
