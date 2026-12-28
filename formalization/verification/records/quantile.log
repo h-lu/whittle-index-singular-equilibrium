@@ -1,0 +1,13 @@
+2026-12-28T06:20:48.833561+00:00 running leanexport Solutions.Proofs.Categorical -- Whittle.Proofs.binomial Whittle.Proofs.categorical
+exit 0
+bytes 420792773 lines 7804508 sha256 4cee0ff54ecfc38d7ce6a50bde7496df8e309048b6116a367d693e3789f29efa axioms {'Classical.choice', 'Quot.sound', 'propext'} roots ['Whittle.Proofs.binomial', 'Whittle.Proofs.categorical']
+2026-12-28T06:21:28.511817+00:00 running leanchecker --from-export .work/replay/quantile/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T06:23:54.078234+00:00 running con-ron --verified --jobs=2 .work/replay/quantile/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 58240 declarations (--verified)
+exit 0
+2026-12-28T06:25:27.901746+00:00 running nanoda_bin .work/replay/quantile/nanoda.json
+exit 0
+All replays accepted

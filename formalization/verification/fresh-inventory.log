@@ -1,0 +1,2 @@
+'Whittle.Proofs.allStatements' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whittle.Proofs.allSupport' depends on axioms: [propext, Classical.choice, Quot.sound]

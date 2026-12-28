@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Variance",
+  "solution_module": "Solutions.Variance",
+  "theorem_names": [
+    "Whittle.theorem_8_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,13 @@
+2026-12-28T13:07:29.554000+00:00 running leanexport Solutions.Variance -- Whittle.theorem_8_1 Whittle.Proofs.scalar Whittle.Proofs.exchange
+exit 0
+bytes 595086717 lines 11091890 sha256 91f841ed4ae353260852f3924c38826fe02ae9cebe4a4f61d9ae71470e211c77 axioms {'Quot.sound', 'Classical.choice', 'propext'} roots ['Whittle.Proofs.exchange', 'Whittle.Proofs.scalar', 'Whittle.theorem_8_1']
+2026-12-28T13:08:04.800798+00:00 running leanchecker --from-export .work/replay/variance/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T13:11:35.357165+00:00 running con-ron --verified --jobs=2 .work/replay/variance/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 68263 declarations (--verified)
+exit 0
+2026-12-28T13:13:36.987887+00:00 running nanoda_bin .work/replay/variance/nanoda.json
+exit 0
+All replays accepted

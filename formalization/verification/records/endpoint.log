@@ -1,0 +1,13 @@
+2026-12-28T07:32:01.216430+00:00 running leanexport Solutions.Proofs.EndpointObstruction -- Whittle.Proofs.signedDrift Whittle.Proofs.endpoint
+exit 0
+bytes 415165936 lines 7702582 sha256 87fa61fbaab3fb11415d019fd1faccc29cec1106adff90be8780455c83d31adc axioms {'Classical.choice', 'propext', 'Quot.sound'} roots ['Whittle.Proofs.endpoint', 'Whittle.Proofs.signedDrift']
+2026-12-28T07:32:32.233035+00:00 running leanchecker --from-export .work/replay/endpoint/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T07:35:00.883424+00:00 running con-ron --verified --jobs=2 .work/replay/endpoint/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 57195 declarations (--verified)
+exit 0
+2026-12-28T07:36:38.242736+00:00 running nanoda_bin .work/replay/endpoint/nanoda.json
+exit 0
+All replays accepted

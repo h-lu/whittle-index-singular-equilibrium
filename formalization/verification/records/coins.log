@@ -1,0 +1,13 @@
+2026-12-28T09:14:43.169747+00:00 running leanexport Solutions.Proofs.VarianceReset Solutions.Proofs.AuxiliaryBias -- Whittle.Proofs.varianceData Whittle.Proofs.coinDifference Whittle.Proofs.auxiliaryBias
+exit 0
+bytes 210954035 lines 3917226 sha256 1627aa783132dbea0640f902929db7cded5bfdb6359fd576305d57666b71a3fa axioms {'propext', 'Classical.choice', 'Quot.sound'} roots ['Whittle.Proofs.auxiliaryBias', 'Whittle.Proofs.coinDifference', 'Whittle.Proofs.varianceData']
+2026-12-28T09:14:56.313944+00:00 running leanchecker --from-export .work/replay/coins/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T09:15:41.048508+00:00 running con-ron --verified --jobs=2 .work/replay/coins/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 35414 declarations (--verified)
+exit 0
+2026-12-28T09:16:18.484955+00:00 running nanoda_bin .work/replay/coins/nanoda.json
+exit 0
+All replays accepted

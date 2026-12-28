@@ -1,0 +1,13 @@
+2026-12-28T05:51:04.656270+00:00 running leanexport Solutions.Proofs.RayPrice -- Whittle.Proofs.lawContinuity Whittle.Proofs.priceIndependence Whittle.Proofs.rayPrice
+exit 0
+bytes 436743265 lines 8104763 sha256 2a10acce51c39a69fdf5f87763cee1bba88ff76c80ad7ba61e37fb9e6814ceb6 axioms {'Classical.choice', 'propext', 'Quot.sound'} roots ['Whittle.Proofs.lawContinuity', 'Whittle.Proofs.priceIndependence', 'Whittle.Proofs.rayPrice']
+2026-12-28T05:51:30.615156+00:00 running leanchecker --from-export .work/replay/priceavg/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T05:53:32.391533+00:00 running con-ron --verified --jobs=2 .work/replay/priceavg/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 59286 declarations (--verified)
+exit 0
+2026-12-28T05:54:56.303846+00:00 running nanoda_bin .work/replay/priceavg/nanoda.json
+exit 0
+All replays accepted

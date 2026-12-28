@@ -1,0 +1,13 @@
+2026-12-28T09:28:46.095121+00:00 running leanexport Solutions.Proofs.Hoffman Solutions.Proofs.Midpoint -- Whittle.Proofs.hoffman Whittle.Proofs.midpoint
+exit 0
+bytes 290126931 lines 5365567 sha256 7a64e5ac1513f38dcec76a21a011ac71de1e861d04aaf7fef9c5283bd9062ceb axioms {'Quot.sound', 'Classical.choice', 'propext'} roots ['Whittle.Proofs.hoffman', 'Whittle.Proofs.midpoint']
+2026-12-28T09:29:07.501937+00:00 running leanchecker --from-export .work/replay/geometry/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T09:30:19.970554+00:00 running con-ron --verified --jobs=2 .work/replay/geometry/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 44412 declarations (--verified)
+exit 0
+2026-12-28T09:31:22.007777+00:00 running nanoda_bin .work/replay/geometry/nanoda.json
+exit 0
+All replays accepted

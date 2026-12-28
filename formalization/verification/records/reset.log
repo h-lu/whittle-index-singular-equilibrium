@@ -1,0 +1,13 @@
+2026-12-28T03:13:12.634060+00:00 running leanexport Solutions.Reset Solutions.Proofs.ResetSupport -- Whittle.theorem_reset Whittle.Proofs.reset
+exit 0
+bytes 317376375 lines 5870664 sha256 d77fe99dd579d8cf476af6d2776082875dd69edae9e150af1351e553b5901af5 axioms {'Quot.sound', 'Classical.choice', 'propext'} roots ['Whittle.Proofs.reset', 'Whittle.theorem_reset']
+2026-12-28T03:13:24.554114+00:00 running leanchecker --from-export .work/replay/reset/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T03:14:09.575840+00:00 running con-ron --verified --jobs=2 .work/replay/reset/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 47812 declarations (--verified)
+exit 0
+2026-12-28T03:14:42.881858+00:00 running nanoda_bin .work/replay/reset/nanoda.json
+exit 0
+All replays accepted

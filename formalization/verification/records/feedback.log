@@ -1,0 +1,13 @@
+2026-12-28T06:53:58.235077+00:00 running leanexport Solutions.Proofs.GaussianFeedback -- Whittle.Proofs.extension Whittle.Proofs.causalRepresentation
+exit 0
+bytes 425076360 lines 7886046 sha256 edfa1c8f0c7fdf370295184090fa87ceba78ff902f022787150ef85b78283aef axioms {'propext', 'Classical.choice', 'Quot.sound'} roots ['Whittle.Proofs.causalRepresentation', 'Whittle.Proofs.extension']
+2026-12-28T06:54:32.869648+00:00 running leanchecker --from-export .work/replay/feedback/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T06:57:05.602711+00:00 running con-ron --verified --jobs=2 .work/replay/feedback/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 58693 declarations (--verified)
+exit 0
+2026-12-28T06:58:59.205862+00:00 running nanoda_bin .work/replay/feedback/nanoda.json
+exit 0
+All replays accepted

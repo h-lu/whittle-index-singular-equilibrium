@@ -1,0 +1,13 @@
+2026-12-28T05:42:19.006780+00:00 running leanexport Solutions.Proofs.StationaryGaussian -- Whittle.Proofs.commonComponent Whittle.Proofs.lemma_4_2
+exit 0
+bytes 426109739 lines 7903770 sha256 a9bc7301fb548db55a836c2f37668a4ddd546f7f0d0a78d812b38756d5da1c59 axioms {'propext', 'Classical.choice', 'Quot.sound'} roots ['Whittle.Proofs.commonComponent', 'Whittle.Proofs.lemma_4_2']
+2026-12-28T05:42:46.571231+00:00 running leanchecker --from-export .work/replay/invariant/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T05:45:00.779180+00:00 running con-ron --verified --jobs=2 .work/replay/invariant/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 58466 declarations (--verified)
+exit 0
+2026-12-28T05:46:13.551170+00:00 running nanoda_bin .work/replay/invariant/nanoda.json
+exit 0
+All replays accepted

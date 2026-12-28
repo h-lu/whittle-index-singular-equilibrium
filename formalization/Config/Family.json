@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Family",
+  "solution_module": "Solutions.Family",
+  "theorem_names": [
+    "Whittle.theorem_6_3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,13 @@
+2026-12-28T04:15:01.271286+00:00 running leanexport Solutions.Uniform Solutions.Proofs.StrictCut -- Whittle.theorem_2_4 Whittle.Proofs.fixedPoint Whittle.Proofs.strictCut Whittle.Proofs.priorityMean Whittle.Proofs.lemma_2_3 Whittle.Proofs.attraction Whittle.Proofs.conditionalConcentration Whittle.Proofs.block Whittle.Proofs.zeroSlackNeighborhood
+exit 0
+bytes 215120090 lines 3977426 sha256 ff4d352ff170e2b884180c914985abe5a713132f26f168efa365c12ebc0a9b6d axioms {'Classical.choice', 'propext', 'Quot.sound'} roots ['Whittle.Proofs.attraction', 'Whittle.Proofs.block', 'Whittle.Proofs.conditionalConcentration', 'Whittle.Proofs.fixedPoint', 'Whittle.Proofs.lemma_2_3', 'Whittle.Proofs.priorityMean', 'Whittle.Proofs.strictCut', 'Whittle.Proofs.zeroSlackNeighborhood', 'Whittle.theorem_2_4']
+2026-12-28T04:15:10.720625+00:00 running leanchecker --from-export .work/replay/uniform/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T04:15:35.925031+00:00 running con-ron --verified --jobs=2 .work/replay/uniform/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 36658 declarations (--verified)
+exit 0
+2026-12-28T04:15:57.302305+00:00 running nanoda_bin .work/replay/uniform/nanoda.json
+exit 0
+All replays accepted

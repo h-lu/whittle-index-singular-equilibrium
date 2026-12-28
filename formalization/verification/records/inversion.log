@@ -1,0 +1,13 @@
+2026-12-28T11:57:35.996107+00:00 running leanexport Solutions.Proofs.LatticeInversion -- Whittle.Proofs.inversion
+exit 0
+bytes 430604340 lines 7996394 sha256 48db687673f383c923fd4aaeb90f7fcbeeb0132a6f5b28f3730317c16023167d axioms {'Quot.sound', 'propext', 'Classical.choice'} roots ['Whittle.Proofs.inversion']
+2026-12-28T11:58:06.163319+00:00 running leanchecker --from-export .work/replay/inversion/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T12:00:10.843710+00:00 running con-ron --verified --jobs=2 .work/replay/inversion/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 57995 declarations (--verified)
+exit 0
+2026-12-28T12:01:31.558607+00:00 running nanoda_bin .work/replay/inversion/nanoda.json
+exit 0
+All replays accepted

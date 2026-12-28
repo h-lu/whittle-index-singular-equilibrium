@@ -1,0 +1,13 @@
+2026-12-28T10:15:04.463329+00:00 running leanexport Solutions.Proofs.FaceGrowth -- Whittle.Proofs.curvature Whittle.Proofs.faceGrowth
+exit 0
+bytes 467131866 lines 8675375 sha256 c8f2483bd84bede097d4c17c7a5b62fb697e916db1fff9b9cecb4e61c65fcf90 axioms {'Classical.choice', 'Quot.sound', 'propext'} roots ['Whittle.Proofs.curvature', 'Whittle.Proofs.faceGrowth']
+2026-12-28T10:15:37.508957+00:00 running leanchecker --from-export .work/replay/curvature/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T10:18:29.548357+00:00 running con-ron --verified --jobs=2 .work/replay/curvature/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 61339 declarations (--verified)
+exit 0
+2026-12-28T10:20:04.934329+00:00 running nanoda_bin .work/replay/curvature/nanoda.json
+exit 0
+All replays accepted

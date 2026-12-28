@@ -1,0 +1,7 @@
+Copyright © 2026 Haibo Lu.
+
+The manuscript, its LaTeX source and original scholarly figures are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+The original paper's reproducibility materials are supplied to enable inspection and verification. This notice does not relicense third-party material or grant an additional software license.

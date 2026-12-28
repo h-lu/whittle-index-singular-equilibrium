@@ -1,0 +1,13 @@
+2026-12-28T11:31:40.405522+00:00 running leanexport Solutions.Proofs.LatticeCoordinates -- Whittle.Proofs.coordinates
+exit 0
+bytes 422989628 lines 7848052 sha256 fa7bf85cc39aef4d9aeda99da73f22054e3974c6d82098ec84895426ac77565d axioms {'Quot.sound', 'Classical.choice', 'propext'} roots ['Whittle.Proofs.coordinates']
+2026-12-28T11:32:04.511532+00:00 running leanchecker --from-export .work/replay/root-coordinates/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T11:34:04.955567+00:00 running con-ron --verified --jobs=2 .work/replay/root-coordinates/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 57669 declarations (--verified)
+exit 0
+2026-12-28T11:35:20.142403+00:00 running nanoda_bin .work/replay/root-coordinates/nanoda.json
+exit 0
+All replays accepted

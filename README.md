@@ -95,6 +95,16 @@ sh build.sh          # optional: compile the LaTeX manuscript with pdfLaTeX
 
 The checker uses the Python standard library. The optional build requires a TeX installation with the packages declared in [src/paper.tex](src/paper.tex). The published PDF is the checked 37-page final manuscript.
 
+## Lean formalization
+
+[Lean source and verification guide](formalization/README.md) · [Exact goal-to-proof table](formalization/verification/verification.tsv) · [Official CI workflow](https://github.com/h-lu/whittle-index-singular-equilibrium/actions/workflows/lean.yml)
+
+The Lean development proves **all 10 frozen research targets and all 101 supporting obligations** for the 37-page paper. This includes the full finite-population models with exact integer budgets, not a simulation or an asymptotic surrogate. The four-state logarithmic counterexample retains the quota $q=7/48$ and population sizes divisible by 48. The theorems preserve their original assumptions on attraction, indexability, noise, and initial distributions.
+
+Local verification: a separate semantic review accepted the frozen statements; Lean accepted all 111 goals using only the three standard axioms. A separate source rebuild compiled 653 modules and reproduced 3,265 build products byte for byte. All 39 full export streams passed LeanChecker, Con-Ron and NanoDa. These are local results, not certification by Palomar. The pinned official verification workflow checks the ten research targets and the conjunction of all 101 supporting obligations. Its result is pending.
+
+The original Lean code is licensed under Apache-2.0; the manuscript and its original scholarly figures remain CC BY 4.0. See [license scope](LICENSE-SCOPE.md) and [third-party notices](formalization/NOTICE).
+
 ## Attribution and license
 
 Copyright © 2026 Haibo Lu. The manuscript, its LaTeX source, and original scholarly figures are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reproducibility scripts and numerical records are provided alongside the work to support verification; third-party licenses remain unaffected. The paper includes the author's AI-use disclosure.

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Reset",
+  "solution_module": "Solutions.Reset",
+  "theorem_names": [
+    "Whittle.theorem_reset"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

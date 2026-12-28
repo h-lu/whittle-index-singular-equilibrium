@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Optimal",
+  "solution_module": "Solutions.Optimal",
+  "theorem_names": [
+    "Whittle.theorem_5_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,11 @@
+all Solutions modules 602, declarations 6148, theorems 5272
+distinct roots 111 with individually approved axioms
+expanded declarations 72825, theorems 57083, axioms #[propext, Classical.choice, Quot.sound]
+reachable Solutions declarations 5435, theorem bodies 4759
+provider Init 7380
+provider Whittle 687
+provider Solutions 5435
+provider Batteries 169
+provider Mathlib 59153
+provider Aesop 1
+Full transitive closure accepted

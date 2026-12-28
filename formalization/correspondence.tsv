@@ -1,0 +1,119 @@
+label	number	pdf_page	tex_location	lean_names
+sec:intro	1	1	src/introduction.tex:19	Whittle.claim_reset Whittle.Support.ResetGoal
+tab:rates	1	3	src/introduction.tex:171	Whittle.claim_reset Whittle.claim_3_1 Whittle.claim_6_2 Whittle.claim_8_1
+sec:uniform	2	4	src/attraction.tex:1	Whittle.Arm Whittle.Policy Whittle.Arm.expect Whittle.Arm.hard Whittle.Arm.run Whittle.Arm.step Whittle.Arm.cesaro Whittle.Support.PopulationProcess Whittle.Support.PathLawGoal Whittle.Support.FiniteMDPGoal Whittle.Support.CausalPopulation Whittle.Support.BehavioralGoal Whittle.Support.RecurrenceGoal
+eq:arm	2.1	5	src/attraction.tex:52	Whittle.Arm.charged Whittle.Arm.Bellman Whittle.Arm.slack Whittle.Support.BellmanGoal Whittle.Support.ruleEquation Whittle.Support.ChargedGainGoal
+def:index	2.1	5	src/attraction.tex:70	Whittle.Arm.Indexable Whittle.Arm.index Whittle.Arm.Nested Whittle.Support.IndexGoal
+eq:lp	2.2	5	src/attraction.tex:95	Whittle.Arm.feasibleLP Whittle.Arm.payoffLP Whittle.Arm.relaxed Whittle.Support.RelaxationGoal Whittle.Support.OccupationLimitGoal Whittle.Support.RelaxedRealizationGoal
+eq:gaps	2.3	6	src/attraction.tex:112	Whittle.Arm.lossW Whittle.Arm.lossOpt Whittle.Arm.gain Whittle.Support.RelaxationGoal
+eq:map	2.4	6	src/attraction.tex:127	Whittle.Arm.allocation Whittle.Arm.fluid Whittle.Arm.priorityReward Whittle.Support.PriorityMeanGoal Whittle.Support.CountReductionGoal Whittle.Support.PriorityLawGoal Whittle.Support.StationaryTransferGoal
+def:cut	2.2	6	src/attraction.tex:138	Whittle.Arm.Fixed Whittle.atCut Whittle.Regular Whittle.Cut.Singular Whittle.Arm.Uniform
+eq:uniform	2.5	6	src/attraction.tex:143	Whittle.Arm.Uniform Whittle.Support.AttractionGoal
+eq:value	2.6	6	src/attraction.tex:154	Whittle.Support.FixedPointGoal
+lem:block	2.3	6	src/attraction.tex:175	Whittle.Support.Lemma_2_3
+eq:block	2.7	6	src/attraction.tex:179	Whittle.Arm.Halving Whittle.Support.Lemma_2_3
+th:uniform	2.4	7	src/attraction.tex:198	Whittle.claim_2_4
+eq:tail	2.8	7	src/attraction.tex:202	Whittle.Arm.StationaryW Whittle.claim_2_4
+eq:upper	2.9	7	src/attraction.tex:207	Whittle.claim_2_4 Whittle.Support.ZeroSlackNeighborhoodGoal
+eq:stochblock	2.10	7	src/attraction.tex:222	Whittle.Support.ConditionalConcentrationGoal Whittle.Support.BlockGoal
+sec:point	3	8	src/counterexample.tex:1	Whittle.LogArm.arm Whittle.LogArm.cut Whittle.LogArm.other
+th:point	3.1	8	src/counterexample.tex:9	Whittle.claim_3_1
+eq:log	3.1	8	src/counterexample.tex:14	Whittle.LogArm.lattice Whittle.LogArm.invLog Whittle.TwoSided Whittle.claim_3_1 Whittle.Support.Logarithmic.ExcursionComparisonGoal Whittle.Support.Logarithmic.AlternativeGoal
+subsec:gain	3.1	8	src/counterexample.tex:21	Whittle.Support.Logarithmic.OrbitGoal Whittle.Support.RowChangeGoal Whittle.Support.Logarithmic.PriceWitnessGoal
+eq:rows	3.2	8	src/counterexample.tex:27	Whittle.LogArm.split Whittle.LogArm.passive Whittle.LogArm.arm
+eq:lossx	3.3	8	src/counterexample.tex:69	Whittle.Support.Logarithmic.OrbitGoal
+eq:xy	3.4	8	src/counterexample.tex:74	Whittle.Support.Logarithmic.xy Whittle.Support.Logarithmic.predictor Whittle.Support.Logarithmic.OrbitGoal
+fig:orbit	1	9	src/figure.tex:29	Whittle.Support.Logarithmic.ray Whittle.Support.Logarithmic.OrbitGoal
+eq:jordan	3.5	9	src/counterexample.tex:82	Whittle.Support.Logarithmic.jordan Whittle.Support.Logarithmic.JordanGoal
+eq:sum	3.6	9	src/counterexample.tex:94	Whittle.Support.Logarithmic.OrbitGoal
+eq:xyN	3.7	9	src/counterexample.tex:131	Whittle.Support.Logarithmic.scaled Whittle.Support.Logarithmic.error Whittle.Support.Logarithmic.SplitGoal
+eq:force	3.8	10	src/counterexample.tex:139	Whittle.Support.Logarithmic.ForcingGoal
+eq:jordanN	3.9	10	src/counterexample.tex:160	Whittle.Support.Logarithmic.JordanGoal
+lem:hit	3.2	10	src/counterexample.tex:165	Whittle.Support.Logarithmic.Lemma_3_2
+eq:enter	3.10	10	src/counterexample.tex:221	Whittle.Support.Logarithmic.entry Whittle.Support.Logarithmic.EntryGoal
+sec:chain	4	11	src/fluctuations.tex:1	Whittle.Cut.H Whittle.Cut.A Whittle.Cut.B Whittle.tangent Whittle.Support.StableMatrixGoal
+eq:slope	4.1	12	src/fluctuations.tex:25	Whittle.Support.resolvent Whittle.Support.gamma Whittle.Support.PriceGoal
+eq:slopes	4.2	12	src/fluctuations.tex:30	Whittle.Support.slope Whittle.Support.PriceGoal
+eq:shift	4.3	12	src/fluctuations.tex:53	Whittle.Support.QuotaShiftGoal
+eq:piece	4.4	12	src/fluctuations.tex:60	Whittle.Support.QuotaShiftGoal
+eq:scaled	4.5	12	src/fluctuations.tex:71	Whittle.Budget.beta Whittle.Cut.X Whittle.Cut.U Whittle.Support.IntegerActionsGoal Whittle.Support.ConditionalNoiseGoal Whittle.Support.QuotaGoal
+eq:slack	4.6	12	src/fluctuations.tex:82	Whittle.Cut.k Whittle.Cut.cost Whittle.Support.OccupationSlackGoal Whittle.Support.CountLimitsGoal
+eq:w	4.7	12	src/fluctuations.tex:94	Whittle.Cut.w Whittle.Cut.f Whittle.Support.LocalPriorityGoal
+eq:chain	4.8	13	src/fluctuations.tex:101	Whittle.Cut.cov Whittle.Cut.noise Whittle.Cut.WInvariant Whittle.Support.GramianGoal Whittle.Support.WProcess Whittle.Support.GaussianPathGoal
+eq:quotient	4.9	13	src/fluctuations.tex:110	Whittle.Cut.invisible Whittle.Cut.visible Whittle.Cut.proj Whittle.Support.QuotientGoal
+eq:rank	4.10	13	src/fluctuations.tex:118	Whittle.Cut.Rank Whittle.Support.QuotientGoal
+th:stationary	4.1	13	src/fluctuations.tex:124	Whittle.claim_4_1
+eq:leadingW	4.11	13	src/fluctuations.tex:134	Whittle.Cut.JW Whittle.Cut.leadW Whittle.FirstOrder Whittle.Quadratic Whittle.claim_4_1 Whittle.Support.LawContinuityGoal Whittle.Support.PriceIndependenceGoal
+lem:unique	4.2	13	src/fluctuations.tex:149	Whittle.Support.Lemma_4_2
+eq:gram	4.12	13	src/fluctuations.tex:172	Whittle.Support.GramianGoal
+eq:hinge	4.13	14	src/fluctuations.tex:178	Whittle.Support.HingeGoal Whittle.Support.CommonComponentGoal
+lem:couple	4.3	15	src/fluctuations.tex:277	Whittle.Support.Lemma_4_3
+lem:poisson	4.4	15	src/fluctuations.tex:295	Whittle.Support.Lemma_4_4
+eq:poisson	4.14	15	src/fluctuations.tex:299	Whittle.Cut.Q Whittle.Cut.hW Whittle.Support.Lemma_4_4
+sec:control	5	16	src/control.tex:1	Whittle.Cut.Admissible Whittle.Cut.infUpper Whittle.Cut.infLower Whittle.Cut.JOpt
+eq:strict	5.1	16	src/control.tex:7	Whittle.Cut.Strict Whittle.Support.StrictCutGoal
+eq:actions	5.2	16	src/control.tex:21	Whittle.Cut.actions Whittle.Cut.drift Whittle.Cut.expectedCost
+th:control	5.1	16	src/control.tex:30	Whittle.claim_5_1
+eq:bellman	5.3	16	src/control.tex:35	Whittle.Cut.v Whittle.Cut.objective Whittle.Cut.ACOE Whittle.Cut.minimizers Whittle.Cut.Selects Whittle.Support.ExtensionGoal
+eq:opt	5.4	16	src/control.tex:41	Whittle.Cut.leadOpt Whittle.Cut.kappa Whittle.Cut.Achieves Whittle.claim_5_1
+eq:return	5.5	17	src/control.tex:61	Whittle.Cut.tau Whittle.Cut.residualMass Whittle.Cut.returnDrift Whittle.Cut.returnPlan
+eq:track	5.6	17	src/control.tex:74	Whittle.Cut.returnChanges Whittle.Support.TrackingGoal
+eq:contract	5.7	17	src/control.tex:83	Whittle.Cut.ReturnBlock Whittle.Support.TrackingGoal
+subsec:average	5.2	17	src/control.tex:103	Whittle.Cut.DiscountLimit Whittle.Cut.OptimalSelector Whittle.Support.CausalRepresentationGoal
+eq:disc	5.8	18	src/control.tex:146	Whittle.Cut.discounted Whittle.Cut.relative Whittle.Support.DiscountedGoal
+lem:bias	5.2	18	src/control.tex:151	Whittle.Support.Lemma_5_2
+eq:res	5.9	18	src/control.tex:185	Whittle.Cut.residual Whittle.Support.DriftGoal
+eq:drift	5.10	18	src/control.tex:202	Whittle.Support.lyapunov Whittle.Support.DriftGoal
+eq:first	5.11	19	src/control.tex:229	Whittle.Support.FiniteLowerGoal Whittle.Support.RealizeOccupationGoal
+eq:epochs	5.12	19	src/control.tex:267	Whittle.Support.EpochGoal Whittle.Support.ReturnTailGoal Whittle.Support.IntegerRoundingGoal Whittle.Support.TableRealizationGoal
+eq:driftup	5.13	20	src/control.tex:328	Whittle.Support.SignedDriftGoal Whittle.Support.EndpointObstructionGoal
+sec:examples	6	20	src/applications.tex:1	Whittle.Cut.gainCoefficient
+eq:gap	6.1	20	src/applications.tex:13	Whittle.claim_6_1
+eq:equal	6.2	20	src/applications.tex:18	Whittle.Cut.residual Whittle.claim_6_1
+prop:ray	6.1	21	src/applications.tex:35	Whittle.claim_6_1
+eq:ray	6.3	21	src/applications.tex:38	Whittle.Cut.DW Whittle.Cut.Improving Whittle.claim_6_1
+eq:price	6.4	21	src/applications.tex:58	Whittle.Support.PriceGoal Whittle.Support.RayPriceGoal
+sec:data	6.2	21	src/applications.tex:64	Whittle.Printed.arm Whittle.Printed.cut
+eq:print	6.5	21	src/applications.tex:69	Whittle.Printed.passive Whittle.Printed.active Whittle.Printed.arm
+eq:quota	6.6	21	src/applications.tex:85	Whittle.Printed.cut Whittle.Support.PrintedGoal Whittle.claim_6_2
+prop:data	6.2	21	src/applications.tex:99	Whittle.claim_6_2
+eq:advantages	6.7	22	src/applications.tex:113	Whittle.Printed.prices Whittle.Support.PrefixGoal
+th:family	6.3	23	src/applications.tex:201	Whittle.claim_6_3
+eq:family	6.8	23	src/applications.tex:204	Whittle.Family.parameters Whittle.Family.arm Whittle.claim_6_3 Whittle.Support.Boundary.FamilyDataGoal Whittle.Support.Boundary.FiniteHorizonStepGoal Whittle.Support.Boundary.SufficiencyGoal Whittle.Support.Boundary.NecessityGoal Whittle.Support.ConditionalSplitGoal
+sec:second	7	24	src/second.tex:1	Whittle.Support.BranchData
+eq:mom	7.1	24	src/second.tex:23	Whittle.Cut.dotCov Whittle.Cut.third Whittle.Support.ConditionalNoiseGoal
+eq:T	7.2	24	src/second.tex:34	Whittle.Cut.projectedSmooth Whittle.contract2 Whittle.contract3 Whittle.Cut.correction
+eq:edge	7.3	24	src/second.tex:41	Whittle.Support.PN Whittle.Support.OneStepGoal
+eq:SW	7.4	24	src/second.tex:49	Whittle.Cut.SW Whittle.Cut.wIntegrand
+eq:SO	7.5	24	src/second.tex:56	Whittle.Cut.occupations Whittle.Cut.secondValues Whittle.Cut.SOpt Whittle.Support.LiftingGoal
+th:second	7.1	24	src/second.tex:63	Whittle.claim_7_1
+eq:two	7.6	24	src/second.tex:67	Whittle.claim_7_1 Whittle.Support.EqualityGoal
+lem:proj	7.2	25	src/second.tex:90	Whittle.Support.Lemma_7_2
+eq:projected	7.7	25	src/second.tex:95	Whittle.Cut.projectedMean Whittle.Cut.Ykernel Whittle.Cut.YInvariant
+eq:poly	7.8a	25	src/second.tex:161	Whittle.Support.FaceGoal
+eq:distance	7.8b	25	src/second.tex:166	Whittle.Support.HoffmanGoal
+eq:affine	7.9	26	src/second.tex:187	Whittle.Cut.stateRow Whittle.Cut.actionRow Whittle.Cut.skewTerm Whittle.Support.RowGoal
+eq:B0	7.10	26	src/second.tex:204	Whittle.Cut.center Whittle.Cut.rowSeries Whittle.Cut.B0 Whittle.Cut.d0
+eq:linear	7.11	26	src/second.tex:222	Whittle.Cut.cross Whittle.Cut.secondCost Whittle.Cut.LinearFormula Whittle.Cut.LinearSelects
+lem:growth	7.3	27	src/second.tex:261	Whittle.Support.Lemma_7_3
+eq:growth	7.12	27	src/second.tex:263	Whittle.Support.Lemma_7_3 Whittle.Support.CurvatureGoal
+eq:correct	7.13	27	src/second.tex:330	Whittle.Support.secondSeries Whittle.Support.secondBias
+eq:W	7.14	28	src/second.tex:342	Whittle.Support.SecondPoissonGoal
+eq:regress	7.15	28	src/second.tex:352	Whittle.Support.RegressionGoal
+eq:West	7.16	28	src/second.tex:370	Whittle.Support.SecondSamplingGoal
+eq:global	7.17	28	src/second.tex:418	Whittle.Support.discrepancyN Whittle.Support.ResidualGoal
+eq:local	7.18	29	src/second.tex:423	Whittle.Support.LocalExpansionGoal Whittle.Support.ResidualGoal
+eq:split	7.19	29	src/second.tex:454	Whittle.Support.OptimalTailsGoal
+sec:variance	8	29	src/variance.tex:1	Whittle.Variance.arm Whittle.Variance.cut Whittle.Variance.other
+eq:variance	8.1	30	src/variance.tex:9	Whittle.Variance.active Whittle.Variance.passive Whittle.Variance.arm Whittle.Support.Coins.VarianceDataGoal
+eq:scalar	8.2	30	src/variance.tex:52	Whittle.Variance.invariant Whittle.Variance.mu Whittle.Variance.Q Whittle.Variance.bias Whittle.Variance.H
+th:variance	8.1	30	src/variance.tex:67	Whittle.claim_8_1
+eq:variancegap	8.3	30	src/variance.tex:71	Whittle.Variance.coefficient Whittle.claim_8_1 Whittle.Support.Coins.ExchangeGoal
+lem:coin	8.2	31	src/variance.tex:98	Whittle.Support.Coins.Lemma_8_2
+eq:coin	8.4	31	src/variance.tex:110	Whittle.Support.Coins.QN Whittle.Support.Coins.CoinDifferenceGoal Whittle.Support.Coins.AuxiliaryComparisonGoal Whittle.Support.Coins.OrderGoal Whittle.Support.ConditionalSplitGoal
+subsec:exchange	8.2	32	src/variance.tex:173	Whittle.Support.Coins.ScalarGoal Whittle.Support.Coins.ExchangeGoal
+sec:normal	A	33	src/normal.tex:1	Whittle.Support.CategoricalGoal Whittle.Support.Lemma_4_3
+eq:bin	A.1	33	src/normal.tex:14	Whittle.Support.BinomialGoal
+sec:lattice	B	34	src/smooth.tex:1	Whittle.Support.Lattice.CoordinatesGoal Whittle.Support.Lattice.AddChangesGoal
+eq:inversion	B.1	34	src/smooth.tex:38	Whittle.Support.Lattice.InversionGoal
+eq:mid	B.2	35	src/smooth.tex:83	Whittle.Support.Lattice.MidpointGoal

@@ -1,0 +1,13 @@
+2026-12-28T07:23:37.593348+00:00 running leanexport Solutions.Proofs.OptimalEquation -- Whittle.Proofs.discounted Whittle.Proofs.drift
+exit 0
+bytes 429746552 lines 7970304 sha256 2858b22f53c783fbdf9afcc287d166806ca77ba5de4ee94a705a100edb8c4475 axioms {'propext', 'Quot.sound', 'Classical.choice'} roots ['Whittle.Proofs.discounted', 'Whittle.Proofs.drift']
+2026-12-28T07:24:12.868604+00:00 running leanchecker --from-export .work/replay/discount/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T07:26:45.327742+00:00 running con-ron --verified --jobs=2 .work/replay/discount/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 58651 declarations (--verified)
+exit 0
+2026-12-28T07:28:24.318608+00:00 running nanoda_bin .work/replay/discount/nanoda.json
+exit 0
+All replays accepted

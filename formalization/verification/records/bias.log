@@ -1,0 +1,13 @@
+2026-12-28T07:12:46.835224+00:00 running leanexport Solutions.Proofs.BiasBounds -- Whittle.Proofs.tracking Whittle.Proofs.biasBounds
+exit 0
+bytes 425913547 lines 7899535 sha256 63e5aba54d34063ab5330f1593973152d18ce06384186bfa1218d12703fd3479 axioms {'Classical.choice', 'propext', 'Quot.sound'} roots ['Whittle.Proofs.biasBounds', 'Whittle.Proofs.tracking']
+2026-12-28T07:13:12.766619+00:00 running leanchecker --from-export .work/replay/bias/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T07:15:19.064647+00:00 running con-ron --verified --jobs=2 .work/replay/bias/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 58435 declarations (--verified)
+exit 0
+2026-12-28T07:16:37.359381+00:00 running nanoda_bin .work/replay/bias/nanoda.json
+exit 0
+All replays accepted

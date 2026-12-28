@@ -1,0 +1,13 @@
+2026-12-28T05:18:08.809135+00:00 running leanexport Solutions.Proofs.ConditionalNoise Solutions.Proofs.GaussianPath -- Whittle.Proofs.conditionalNoise Whittle.Proofs.quotient Whittle.Proofs.gramian Whittle.Proofs.hinge Whittle.Proofs.gaussianPath
+exit 0
+bytes 421795716 lines 7821192 sha256 fdd2c1cce82f5c74975715727d7c0fe262a5276d5283f87087aaab016b1521e8 axioms {'Quot.sound', 'Classical.choice', 'propext'} roots ['Whittle.Proofs.conditionalNoise', 'Whittle.Proofs.gaussianPath', 'Whittle.Proofs.gramian', 'Whittle.Proofs.hinge', 'Whittle.Proofs.quotient']
+2026-12-28T05:18:42.013578+00:00 running leanchecker --from-export .work/replay/noise/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T05:20:53.296196+00:00 running con-ron --verified --jobs=2 .work/replay/noise/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 58270 declarations (--verified)
+exit 0
+2026-12-28T05:22:14.357077+00:00 running nanoda_bin .work/replay/noise/nanoda.json
+exit 0
+All replays accepted

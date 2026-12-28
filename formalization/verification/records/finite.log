@@ -1,0 +1,13 @@
+2026-12-28T03:39:06.890630+00:00 running leanexport Solutions.Proofs.Causal Solutions.Proofs.StationaryTransfer Solutions.Proofs.HardOptimal Solutions.Proofs.OccupationPolicy Solutions.Proofs.OccupationLP Solutions.Proofs.Quota -- Whittle.Proofs.pathLaw Whittle.Proofs.behavioral Whittle.Proofs.countReduction Whittle.Proofs.priorityLaw Whittle.Proofs.stationaryTransfer Whittle.Proofs.finiteMDP Whittle.Proofs.realizeOccupation Whittle.Proofs.countLimits Whittle.Proofs.quota Whittle.Proofs.occupationLimit
+exit 0
+bytes 214199247 lines 3957430 sha256 7052e9e0d74c7fc479c396fd43e37fcbecb6df3046617f25462a25e874a04cc8 axioms {'Classical.choice', 'Quot.sound', 'propext'} roots ['Whittle.Proofs.behavioral', 'Whittle.Proofs.countLimits', 'Whittle.Proofs.countReduction', 'Whittle.Proofs.finiteMDP', 'Whittle.Proofs.occupationLimit', 'Whittle.Proofs.pathLaw', 'Whittle.Proofs.priorityLaw', 'Whittle.Proofs.quota', 'Whittle.Proofs.realizeOccupation', 'Whittle.Proofs.stationaryTransfer']
+2026-12-28T03:39:18.240012+00:00 running leanchecker --from-export .work/replay/finite/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T03:39:42.251226+00:00 running con-ron --verified --jobs=2 .work/replay/finite/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 36604 declarations (--verified)
+exit 0
+2026-12-28T03:40:02.810424+00:00 running nanoda_bin .work/replay/finite/nanoda.json
+exit 0
+All replays accepted

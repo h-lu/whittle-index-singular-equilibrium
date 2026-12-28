@@ -1,0 +1,13 @@
+2026-12-28T13:16:01.130592+00:00 running leanexport Solutions.Proofs.ScalarLimit Solutions.Proofs.BiasBounds -- Whittle.Proofs.discounted Whittle.Proofs.biasBounds
+exit 0
+bytes 429407548 lines 7964183 sha256 f5a8e151725f29fae4af2d59825cd3437a304d67f9a87a7bf711f96f509f2e89 axioms {'Classical.choice', 'Quot.sound', 'propext'} roots ['Whittle.Proofs.biasBounds', 'Whittle.Proofs.discounted']
+2026-12-28T13:16:29.303834+00:00 running leanchecker --from-export .work/replay/discount-final/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T13:18:41.516417+00:00 running con-ron --verified --jobs=2 .work/replay/discount-final/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 58629 declarations (--verified)
+exit 0
+2026-12-28T13:20:20.665446+00:00 running nanoda_bin .work/replay/discount-final/nanoda.json
+exit 0
+All replays accepted

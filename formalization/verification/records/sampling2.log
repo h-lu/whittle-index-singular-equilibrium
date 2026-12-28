@@ -1,0 +1,13 @@
+2026-12-28T11:21:10.963574+00:00 running leanexport Solutions.Proofs.SecondSampling -- Whittle.Proofs.secondSampling Whittle.Proofs.optimalTails
+exit 0
+bytes 534121046 lines 9938820 sha256 4a38abb222aa1617187a6cce275e74f94f5211852ef9fd0eacd2ac304f4c54cd axioms {'Classical.choice', 'Quot.sound', 'propext'} roots ['Whittle.Proofs.optimalTails', 'Whittle.Proofs.secondSampling']
+2026-12-28T11:21:45.711484+00:00 running leanchecker --from-export .work/replay/sampling2/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T11:24:38.578358+00:00 running con-ron --verified --jobs=2 .work/replay/sampling2/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 65614 declarations (--verified)
+exit 0
+2026-12-28T11:26:15.201820+00:00 running nanoda_bin .work/replay/sampling2/nanoda.json
+exit 0
+All replays accepted

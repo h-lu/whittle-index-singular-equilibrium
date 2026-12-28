@@ -1,0 +1,13 @@
+2026-12-28T12:32:40.074560+00:00 running leanexport Solutions.Proofs.Residual -- Whittle.Proofs.localExpansion Whittle.Proofs.residual
+exit 0
+bytes 546423614 lines 10176761 sha256 82fce45f814f8867c4b06aabae6e6c430f82ede721ab78cd11e8a3321cd0075b axioms {'Quot.sound', 'Classical.choice', 'propext'} roots ['Whittle.Proofs.localExpansion', 'Whittle.Proofs.residual']
+2026-12-28T12:33:14.480101+00:00 running leanchecker --from-export .work/replay/residual/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T12:36:02.572397+00:00 running con-ron --verified --jobs=2 .work/replay/residual/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 66269 declarations (--verified)
+exit 0
+2026-12-28T12:37:47.805340+00:00 running nanoda_bin .work/replay/residual/nanoda.json
+exit 0
+All replays accepted

@@ -1,0 +1,13 @@
+2026-12-28T04:49:54.649897+00:00 running leanexport Solutions.Pointwise -- Whittle.theorem_3_1 Whittle.Proofs.lemma_3_2 Whittle.Proofs.entry
+exit 0
+bytes 231298949 lines 4292684 sha256 b22fa62cd773bc7d96fe5a09c1ef9560bd9e5d2d66a4fdbc1f08e462f6620b58 axioms {'propext', 'Quot.sound', 'Classical.choice'} roots ['Whittle.Proofs.entry', 'Whittle.Proofs.lemma_3_2', 'Whittle.theorem_3_1']
+2026-12-28T04:50:04.201622+00:00 running leanchecker --from-export .work/replay/pointwise/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T04:50:35.419530+00:00 running con-ron --verified --jobs=2 .work/replay/pointwise/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 37497 declarations (--verified)
+exit 0
+2026-12-28T04:51:01.901336+00:00 running nanoda_bin .work/replay/pointwise/nanoda.json
+exit 0
+All replays accepted

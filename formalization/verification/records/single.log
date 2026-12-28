@@ -1,0 +1,13 @@
+2026-12-28T03:56:43.360171+00:00 running leanexport Solutions.Proofs.ConditionalSplit Solutions.Proofs.Relaxation Solutions.Proofs.Realization Solutions.Proofs.Charged Solutions.Proofs.Index -- Whittle.Proofs.recurrence Whittle.Proofs.bellman Whittle.Proofs.chargedGain Whittle.Proofs.rowChange Whittle.Proofs.index Whittle.Proofs.relaxedRealization Whittle.Proofs.relaxation Whittle.Proofs.conditionalSplit
+exit 0
+bytes 227437945 lines 4201144 sha256 5c19476bbd40ce24977ec78728108e5771f9cf348dc26167add92107fa5579b7 axioms {'Quot.sound', 'propext', 'Classical.choice'} roots ['Whittle.Proofs.bellman', 'Whittle.Proofs.chargedGain', 'Whittle.Proofs.conditionalSplit', 'Whittle.Proofs.index', 'Whittle.Proofs.recurrence', 'Whittle.Proofs.relaxation', 'Whittle.Proofs.relaxedRealization', 'Whittle.Proofs.rowChange']
+2026-12-28T03:56:52.828898+00:00 running leanchecker --from-export .work/replay/single/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T03:57:17.337619+00:00 running con-ron --verified --jobs=2 .work/replay/single/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 38351 declarations (--verified)
+exit 0
+2026-12-28T03:57:40.926090+00:00 running nanoda_bin .work/replay/single/nanoda.json
+exit 0
+All replays accepted

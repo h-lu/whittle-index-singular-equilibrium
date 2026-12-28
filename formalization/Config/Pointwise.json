@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Pointwise",
+  "solution_module": "Solutions.Pointwise",
+  "theorem_names": [
+    "Whittle.theorem_3_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

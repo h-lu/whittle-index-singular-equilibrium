@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Calibrations",
+  "solution_module": "Solutions.Calibrations",
+  "theorem_names": [
+    "Whittle.theorem_6_2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

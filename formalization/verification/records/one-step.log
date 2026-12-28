@@ -1,0 +1,13 @@
+2026-12-28T12:25:13.982066+00:00 running leanexport Solutions.Proofs.OneStep -- Whittle.Proofs.oneStep Whittle.Proofs.addChanges
+exit 0
+bytes 522186163 lines 9720204 sha256 512c70bcf595a4bd66d99e9787333ba763fa48cee5b744be59ce1c7896de6c91 axioms {'Classical.choice', 'propext', 'Quot.sound'} roots ['Whittle.Proofs.addChanges', 'Whittle.Proofs.oneStep']
+2026-12-28T12:25:41.382026+00:00 running leanchecker --from-export .work/replay/one-step/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T12:28:21.328988+00:00 running con-ron --verified --jobs=2 .work/replay/one-step/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 64571 declarations (--verified)
+exit 0
+2026-12-28T12:30:12.110978+00:00 running nanoda_bin .work/replay/one-step/nanoda.json
+exit 0
+All replays accepted

@@ -1,0 +1,28 @@
+pair	source	fixed_before_limits	ordered_quantifiers	conclusion
+Uniform	2.4	Standard arm with fixed order, q,p fixed, Uniform	exists h positive before all m in simplex	halving by time h
+Uniform	2.4 (2.8)	same	exists c,C positive before all b, all stationary count laws and all u≥0	existence and tail around p with shift C times absolute quota error
+Uniform	2.4 (2.9)	same and same c,C	all b and all initial laws	0 ≤ gain ≤ lossW ≤ C(t+abs(alpha-q)), exponential at exact regular or tied cut
+Pointwise	3.1	literal arm and cut with q=7/48	all simplex starts for convergence, negated Stability and Uniform	positive rational entries, exact nested indices, pointwise but unstable singular point
+Pointwise	3.1	same	exists fixed r,c,C,n0 before all lattice b with N≥n0 and all stationary laws	WIP macroscopic shortages at least c/log N, positive part mean at most C/log N, alternate mean distance at most Ct
+Pointwise	3.1 (3.1)	same	for each rate its own c,C positive and n0 before all 48-divisible N, K=7N/48, all initial laws	two-sided log inverse lossW and gain, two-sided t lossOpt and feasible alternative loss
+Stationary	4.1	Standard singular cut, Uniform	every real beta, unique law, every Approaches sequence, every sequence of stationary laws	scaled laws converge weakly and in every absolute moment of positive real order
+Stationary	4.1 (4.11)	same, any fixed price in closed interval	all beta, each R>0, each epsilon>0, exists n0 before all b in window and all starts	finite cost, continuous coefficient, positive if distinct, common little-o(t)
+Stationary	4.1	same and Rank, same price	each R>0, exists C and n0 before all window b and starts	quadratic remainder
+Stationary	4.1	Uniform, tied endpoint indices	exists positive r,c,C before all b in fixed alpha-neighborhood and starts	exponential loss bound
+Optimal	5.1 (5.3)	Standard singular cut, any Strict price	global Lipschitz constant in beta, every beta, all x in E, all admissible laws and all measurable minimizing selectors	common upper and lower optimum, normalized convex Lipschitz discount limit on E modulo invisible directions, attained Bellman minimum
+Optimal	5.1 (5.4)	same	every R>0, exists C,r,h,n0 before all window b, all starts	lower error minus Ct^2, upper C t^(1+kappa), kappa=1 under Rank else 1/2, positive leading coefficient, two-sided t
+Optimal	5.1	same with same constants	each such b, every minimizing selector at beta_N, exists implemented policy before every initial law	feasible near rounding and far return attain the upper estimate
+Ray	6.1 (6.1)-(6.4)	Standard singular cut, Uniform and Strict	all beta, all compact windows and starts, every deterministic x in E	residual formula and little-o(t) gain, summable deterministic cost
+Ray	6.1	same plus Rank	each beta for iff, existence of one strict improvement at zero implies strict gap at every beta	quadratic remainder, all-state optimality test, two-sided t on windows if improved
+Calibrations	6.2	each of two literal arms at its own q	each R>0, constants before window b and all starts	distinct exact prices, rank, improved ray and two-sided t for all three quantities
+Calibrations	6.2	printed arm only, alpha=2/5	exists regular attracting point and c,C positive before all such budgets and starts	exponential bounds for all three quantities
+Family	6.3 (6.8)	every real lambda,chi satisfying parameters	iff encloses every b and every initial law on its optimality side	optimal at every size and quota iff chi at least (lambda-a)/(1-a lambda)
+Family	6.3	same, strict failure of inequality	each R>0, c,C,n0 before window b and all starts	two-sided t gain
+SecondOrder	7.1 (7.6)	Standard singular cut and Rank, priority branch with Uniform, any closed-interval price	all beta for formula and continuity, each R>0 then C,n0 before window b and all starts	invariant correction S_W and cubic remainder
+SecondOrder	7.1 (7.6)	Standard singular cut and Rank, optimum branch with Strict price	all beta for attained occupation minimum, linear reduction, selector existence and continuity of SOpt, each R>0 then delta,C,r,h,n0 before window b and starts	remainder C t^(2+delta), 0<delta≤1
+SecondOrder	7.1 (7.11)	same optimum branch and constants	each such b, every projected linear-cost selector at beta_N, exists one implemented policy before all starts	same absolute error for its achieved loss
+SecondOrder	7.1	both branches at common strict price	each real beta at which JW=JOpt	SOpt≤SW and equality under both endpoint uniqueness conditions
+Variance	8.1	literal arm and q=1/5	every interior price, then separately each R>0 and c,C,n0 before all window b and starts	passive-set indexability and extra tie, order 1-4-2-3 exponentially close to hard optimum
+Variance	8.1 (8.3)	same	every real beta, every Approaches sequence, every dependent sequence of initial laws	N gain tends to exact positive integral with factor 1/80
+Variance	8.1	same	each R>0, constants per quantity before all window b and starts	two-sided inverse N gain and two-sided t for each loss
+Reset	page 1 and Table 1	literal two-state reset	all b and all starts, every growing sequence at exact half	zero gain everywhere, exact binomial loss at half and scaled limit 1/sqrt(8 pi)

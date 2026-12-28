@@ -1,0 +1,9 @@
+Whittle singular equilibrium — formal verification
+Copyright 2026 Haibo Lu, Shanghai Institute of Technology.
+Original Lean software is licensed under Apache-2.0. Developed with OpenAI Codex assistance.
+
+Mathematical source: Haibo Lu, Attraction and optimality gaps for Whittle's index policy at a singular equilibrium, 37 pages, revision 5f54c98f69d21a9e8963306265e0e30af2c55c02.
+https://doi.org/10.5281/zenodo.25700180
+The manuscript, its LaTeX source and original scholarly figures retain CC BY 4.0; see licenses/paper-CC-BY-4.0.txt. The paper and its reproduction materials in the parent repository are unchanged.
+
+Whittle/Support/Sampling.lean adapts the coupling predicate IsCoupling from OpenAI, openai/math, lean/OAI/Analysis/Brenier/Basic.lean at 25d68c071b4859f800ddbe07a3d51f37830104d2, Apache-2.0, see licenses/openai-math-lean.txt. The adapted definition uses Whittle coordinates and the measure marginal API. No upstream transport theorem is used to supply conditional normal approximation. Lean, Mathlib and imported dependencies retain their respective licenses in licenses/. No additional rights in third-party work are claimed.

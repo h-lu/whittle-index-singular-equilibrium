@@ -1,0 +1,13 @@
+2026-12-28T09:51:30.976345+00:00 running leanexport Solutions.Proofs.VisibleContinuity -- Whittle.Proofs.projected Whittle.Proofs.face
+exit 0
+bytes 453066624 lines 8407511 sha256 a48a58a40fddfd81686c8590d9754bed0b23785565e8e910f528bf26f15ab930 axioms {'Classical.choice', 'propext', 'Quot.sound'} roots ['Whittle.Proofs.face', 'Whittle.Proofs.projected']
+2026-12-28T09:52:08.299006+00:00 running leanchecker --from-export .work/replay/visible/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T09:54:30.894297+00:00 running con-ron --verified --jobs=2 .work/replay/visible/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 60693 declarations (--verified)
+exit 0
+2026-12-28T09:56:13.026762+00:00 running nanoda_bin .work/replay/visible/nanoda.json
+exit 0
+All replays accepted

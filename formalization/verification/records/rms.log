@@ -1,0 +1,13 @@
+2026-12-28T06:31:05.502707+00:00 running leanexport Solutions.Proofs.ProjectedNoise -- Whittle.Proofs.normalCoupling
+exit 0
+bytes 430058674 lines 7973397 sha256 4fbdeca90cd1083cec20ea0c3fcfd314dcce8ff0309329ce30b2983622f9abe9 axioms {'propext', 'Classical.choice', 'Quot.sound'} roots ['Whittle.Proofs.normalCoupling']
+2026-12-28T06:31:33.128728+00:00 running leanchecker --from-export .work/replay/rms/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T06:33:30.845495+00:00 running con-ron --verified --jobs=2 .work/replay/rms/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 59150 declarations (--verified)
+exit 0
+2026-12-28T06:34:51.722461+00:00 running nanoda_bin .work/replay/rms/nanoda.json
+exit 0
+All replays accepted

@@ -1,0 +1,9 @@
+39 retained streams, 15871891663 bytes
+Calibrations log identical to 042, pre-rename and current 2297bfffe94eeb0018e3ff32c17394c371b82efa446b9929eaed8b94dc10222a
+LeanExport.Parse readback against current compiled declarations 39 streams, 50582 project declarations incl repeats, 38572 theorem bodies incl repeats
+old-helper expressions 17 all present with current names and values in later records
+6122 distinct declarations in local proof closure all have a current-value match without renaming in at least one checked stream
+111 unchanged final root declaration matches, 101 exact support references and 10 separately checked pairs
+102 root streams with exact current local dependency values, 9 with proved helper renaming: Calibrations, Family, Optimal, Ray, 60, 63, 64, 66, 67
+106 current local closures occur in a single matching stream, 5 use cross-stream matches: Calibrations, Family, Optimal, Ray, 60
+PASS coverage

@@ -1,0 +1,13 @@
+2026-12-28T08:14:36.850104+00:00 running leanexport Solutions.Ray -- Whittle.theorem_6_1
+exit 0
+bytes 492799029 lines 9155279 sha256 8005f795530230bc4d2f71428e2cd76f995f665899676d0bdb806360cc3ea6e1 axioms {'propext', 'Classical.choice', 'Quot.sound'} roots ['Whittle.theorem_6_1']
+2026-12-28T08:15:18.819250+00:00 running leanchecker --from-export .work/replay/ray/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T08:18:19.624483+00:00 running con-ron --verified --jobs=2 .work/replay/ray/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 63510 declarations (--verified)
+exit 0
+2026-12-28T08:20:18.428388+00:00 running nanoda_bin .work/replay/ray/nanoda.json
+exit 0
+All replays accepted

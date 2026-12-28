@@ -1,0 +1,13 @@
+2026-12-28T06:05:01.481669+00:00 running leanexport Solutions.Proofs.Poisson -- Whittle.Proofs.poisson
+exit 0
+bytes 429623499 lines 7970104 sha256 01b2b6328ed2e270843316af175d958395d44eb3d862c3560de85f0736b4f731 axioms {'Quot.sound', 'Classical.choice', 'propext'} roots ['Whittle.Proofs.poisson']
+2026-12-28T06:05:28.236849+00:00 running leanchecker --from-export .work/replay/poisson/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T06:08:04.452468+00:00 running con-ron --verified --jobs=2 .work/replay/poisson/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 58602 declarations (--verified)
+exit 0
+2026-12-28T06:10:26.209017+00:00 running nanoda_bin .work/replay/poisson/nanoda.json
+exit 0
+All replays accepted

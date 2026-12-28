@@ -1,0 +1,13 @@
+2026-12-28T10:57:26.288466+00:00 running leanexport Solutions.Proofs.SecondEquality -- Whittle.Proofs.secondPoisson Whittle.Proofs.regression Whittle.Proofs.equality
+exit 0
+bytes 492091431 lines 9146677 sha256 20ec378415c52960826ff90160d8f7ddb417643a26314d446d24d316d01d7d46 axioms {'Quot.sound', 'Classical.choice', 'propext'} roots ['Whittle.Proofs.equality', 'Whittle.Proofs.regression', 'Whittle.Proofs.secondPoisson']
+2026-12-28T10:57:55.702174+00:00 running leanchecker --from-export .work/replay/second/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T11:00:30.844819+00:00 running con-ron --verified --jobs=2 .work/replay/second/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 62757 declarations (--verified)
+exit 0
+2026-12-28T11:02:11.901384+00:00 running nanoda_bin .work/replay/second/nanoda.json
+exit 0
+All replays accepted

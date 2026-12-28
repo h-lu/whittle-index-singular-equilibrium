@@ -1,0 +1,48 @@
+name: Lean formal verification
+on:
+  push:
+    branches: [main]
+    paths: ['formalization/**', '.github/workflows/lean.yml', 'README.md', 'LICENSE-SCOPE.md']
+  pull_request:
+    paths: ['formalization/**', '.github/workflows/lean.yml', 'README.md', 'LICENSE-SCOPE.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comparator:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - config: formalization/Config/Calibrations.json
+            request: whittle20261228-calibrations
+          - config: formalization/Config/Family.json
+            request: whittle20261228-family
+          - config: formalization/Config/Optimal.json
+            request: whittle20261228-optimal
+          - config: formalization/Config/Pointwise.json
+            request: whittle20261228-pointwise
+          - config: formalization/Config/Ray.json
+            request: whittle20261228-ray
+          - config: formalization/Config/Reset.json
+            request: whittle20261228-reset
+          - config: formalization/Config/SecondOrder.json
+            request: whittle20261228-secondorder
+          - config: formalization/Config/Stationary.json
+            request: whittle20261228-stationary
+          - config: formalization/Config/SupportAll.json
+            request: whittle20261228-supportall
+          - config: formalization/Config/Uniform.json
+            request: whittle20261228-uniform
+          - config: formalization/Config/Variance.json
+            request: whittle20261228-variance
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: ${{ matrix.request }}
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: ${{ format('{{"project_path":"formalization","comparator_config_path":"{0}","formalization_metadata_path":"formalization/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}}', matrix.config) }}

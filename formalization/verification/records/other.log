@@ -1,0 +1,13 @@
+2026-12-28T09:22:25.778263+00:00 running leanexport Solutions.Proofs.VarianceExponential -- Whittle.Proofs.auxiliaryComparison Whittle.Proofs.order Whittle.Variance.alternative
+exit 0
+bytes 191634179 lines 3573212 sha256 4d985fdf7fbf99d14e10d9ad07024d30b1d9c0479d9960a0b0047e0c55d13167 axioms {'propext', 'Quot.sound', 'Classical.choice'} roots ['Whittle.Proofs.auxiliaryComparison', 'Whittle.Proofs.order', 'Whittle.Variance.alternative']
+2026-12-28T09:22:39.009034+00:00 running leanchecker --from-export .work/replay/other/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T09:23:21.691302+00:00 running con-ron --verified --jobs=2 .work/replay/other/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 31418 declarations (--verified)
+exit 0
+2026-12-28T09:24:01.865233+00:00 running nanoda_bin .work/replay/other/nanoda.json
+exit 0
+All replays accepted

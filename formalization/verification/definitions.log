@@ -1,0 +1,3 @@
+identical declarations 500, mathematical definitions 387, conjunctions 2, goals 111
+checked transitive providers and declaration data for 46267 declarations
+axioms #[propext, Classical.choice, Quot.sound]

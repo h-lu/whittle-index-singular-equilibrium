@@ -1,0 +1,13 @@
+2026-12-28T05:00:11.018350+00:00 running leanexport Solutions.Proofs.SlackScaling -- Whittle.Proofs.stableMatrix Whittle.Proofs.price Whittle.Proofs.quotaShift Whittle.Proofs.integerActions Whittle.Proofs.localPriority Whittle.Proofs.occupationSlack
+exit 0
+bytes 206553640 lines 3820852 sha256 538051a9540d4f03db1b23710137a0d14963a04d5928512ea5696898b76f2dea axioms {'propext', 'Classical.choice', 'Quot.sound'} roots ['Whittle.Proofs.integerActions', 'Whittle.Proofs.localPriority', 'Whittle.Proofs.occupationSlack', 'Whittle.Proofs.price', 'Whittle.Proofs.quotaShift', 'Whittle.Proofs.stableMatrix']
+2026-12-28T05:00:21.805427+00:00 running leanchecker --from-export .work/replay/cuts/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T05:00:53.537714+00:00 running con-ron --verified --jobs=2 .work/replay/cuts/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 35665 declarations (--verified)
+exit 0
+2026-12-28T05:01:22.655271+00:00 running nanoda_bin .work/replay/cuts/nanoda.json
+exit 0
+All replays accepted

@@ -1,0 +1,13 @@
+2026-12-28T06:45:51.894506+00:00 running leanexport Solutions.Stationary -- Whittle.theorem_4_1
+exit 0
+bytes 472393569 lines 8769535 sha256 8da1ab3ad57fd56adac0fd017a0576b54e9186ebe5f69bf8ee660b54931c94f0 axioms {'Quot.sound', 'propext', 'Classical.choice'} roots ['Whittle.theorem_4_1']
+2026-12-28T06:46:23.516656+00:00 running leanchecker --from-export .work/replay/stationary/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T06:49:32.305587+00:00 running con-ron --verified --jobs=2 .work/replay/stationary/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 62479 declarations (--verified)
+exit 0
+2026-12-28T06:51:40.488133+00:00 running nanoda_bin .work/replay/stationary/nanoda.json
+exit 0
+All replays accepted

@@ -1,0 +1,13 @@
+2026-12-28T07:54:03.796459+00:00 running leanexport Solutions.Proofs.Epoch -- Whittle.Proofs.epoch Whittle.Proofs.tableRealization
+exit 0
+bytes 438621080 lines 8140623 sha256 6e048783c549cc1869eb15d06f3361bf89b65c06955df83fe22d576f1fe20be5 axioms {'Quot.sound', 'propext', 'Classical.choice'} roots ['Whittle.Proofs.epoch', 'Whittle.Proofs.tableRealization']
+2026-12-28T07:54:31.396494+00:00 running leanchecker --from-export .work/replay/epoch/proof.ndjson
+Lean default kernel accepts the solution
+exit 0
+2026-12-28T07:56:54.520577+00:00 running con-ron --verified --jobs=2 .work/replay/epoch/proof.ndjson
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 59273 declarations (--verified)
+exit 0
+2026-12-28T07:58:31.029776+00:00 running nanoda_bin .work/replay/epoch/nanoda.json
+exit 0
+All replays accepted

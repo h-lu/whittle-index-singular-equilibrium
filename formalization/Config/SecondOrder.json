@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.SecondOrder",
+  "solution_module": "Solutions.SecondOrder",
+  "theorem_names": [
+    "Whittle.theorem_7_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

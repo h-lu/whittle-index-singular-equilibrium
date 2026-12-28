@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Stationary",
+  "solution_module": "Solutions.Stationary",
+  "theorem_names": [
+    "Whittle.theorem_4_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
