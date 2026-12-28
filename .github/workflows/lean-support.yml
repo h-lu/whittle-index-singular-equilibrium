@@ -17,127 +17,127 @@ jobs:
         include:
           - config: formalization/Config/SupportFinite.json
             metadata: formalization/metadata/SupportFinite/formalization.yaml
-            request: whs0020261229
+            request: ws0020261229
           - config: formalization/Config/SupportSingle.json
             metadata: formalization/metadata/SupportSingle/formalization.yaml
-            request: whs0120261229
+            request: ws0120261229
           - config: formalization/Config/SupportFluid.json
             metadata: formalization/metadata/SupportFluid/formalization.yaml
-            request: whs0220261229
+            request: ws0220261229
           - config: formalization/Config/SupportLogarithmic1.json
             metadata: formalization/metadata/SupportLogarithmic1/formalization.yaml
-            request: whs0320261229
+            request: ws0320261229
           - config: formalization/Config/SupportLogarithmic2.json
             metadata: formalization/metadata/SupportLogarithmic2/formalization.yaml
-            request: whs0420261229
+            request: ws0420261229
           - config: formalization/Config/SupportLogarithmic3.json
             metadata: formalization/metadata/SupportLogarithmic3/formalization.yaml
-            request: whs0520261229
+            request: ws0520261229
           - config: formalization/Config/SupportLogarithmic4.json
             metadata: formalization/metadata/SupportLogarithmic4/formalization.yaml
-            request: whs0620261229
+            request: ws0620261229
           - config: formalization/Config/SupportLogarithmic5.json
             metadata: formalization/metadata/SupportLogarithmic5/formalization.yaml
-            request: whs0720261229
+            request: ws0720261229
           - config: formalization/Config/SupportLogarithmic6.json
             metadata: formalization/metadata/SupportLogarithmic6/formalization.yaml
-            request: whs0820261229
+            request: ws0820261229
           - config: formalization/Config/SupportLogarithmic7.json
             metadata: formalization/metadata/SupportLogarithmic7/formalization.yaml
-            request: whs0920261229
+            request: ws0920261229
           - config: formalization/Config/SupportLogarithmic8.json
             metadata: formalization/metadata/SupportLogarithmic8/formalization.yaml
-            request: whs1020261229
+            request: ws1020261229
           - config: formalization/Config/SupportLogarithmic9.json
             metadata: formalization/metadata/SupportLogarithmic9/formalization.yaml
-            request: whs1120261229
+            request: ws1120261229
           - config: formalization/Config/SupportCutAnalysis.json
             metadata: formalization/metadata/SupportCutAnalysis/formalization.yaml
-            request: whs1220261229
+            request: ws1220261229
           - config: formalization/Config/SupportSampling.json
             metadata: formalization/metadata/SupportSampling/formalization.yaml
-            request: whs1320261229
+            request: ws1320261229
           - config: formalization/Config/SupportStationary.json
             metadata: formalization/metadata/SupportStationary/formalization.yaml
-            request: whs1420261229
+            request: ws1420261229
           - config: formalization/Config/SupportAverage.json
             metadata: formalization/metadata/SupportAverage/formalization.yaml
-            request: whs1520261229
+            request: ws1520261229
           - config: formalization/Config/SupportRounding.json
             metadata: formalization/metadata/SupportRounding/formalization.yaml
-            request: whs1620261229
+            request: ws1620261229
           - config: formalization/Config/SupportOrders1.json
             metadata: formalization/metadata/SupportOrders1/formalization.yaml
-            request: whs1720261229
+            request: ws1720261229
           - config: formalization/Config/SupportOrders2.json
             metadata: formalization/metadata/SupportOrders2/formalization.yaml
-            request: whs1820261229
+            request: ws1820261229
           - config: formalization/Config/SupportOrders3.json
             metadata: formalization/metadata/SupportOrders3/formalization.yaml
-            request: whs1920261229
+            request: ws1920261229
           - config: formalization/Config/SupportOrders4.json
             metadata: formalization/metadata/SupportOrders4/formalization.yaml
-            request: whs2020261229
+            request: ws2020261229
           - config: formalization/Config/SupportOrders5.json
             metadata: formalization/metadata/SupportOrders5/formalization.yaml
-            request: whs2120261229
+            request: ws2120261229
           - config: formalization/Config/SupportOrders6.json
             metadata: formalization/metadata/SupportOrders6/formalization.yaml
-            request: whs2220261229
+            request: ws2220261229
           - config: formalization/Config/SupportOrders7.json
             metadata: formalization/metadata/SupportOrders7/formalization.yaml
-            request: whs2320261229
+            request: ws2320261229
           - config: formalization/Config/SupportOrders8.json
             metadata: formalization/metadata/SupportOrders8/formalization.yaml
-            request: whs2420261229
+            request: ws2420261229
           - config: formalization/Config/SupportProjected.json
             metadata: formalization/metadata/SupportProjected/formalization.yaml
-            request: whs2520261229
+            request: ws2520261229
           - config: formalization/Config/SupportCorrection1.json
             metadata: formalization/metadata/SupportCorrection1/formalization.yaml
-            request: whs2620261229
+            request: ws2620261229
           - config: formalization/Config/SupportCorrection2.json
             metadata: formalization/metadata/SupportCorrection2/formalization.yaml
-            request: whs2720261229
+            request: ws2720261229
           - config: formalization/Config/SupportCorrection3.json
             metadata: formalization/metadata/SupportCorrection3/formalization.yaml
-            request: whs2820261229
+            request: ws2820261229
           - config: formalization/Config/SupportCorrection4.json
             metadata: formalization/metadata/SupportCorrection4/formalization.yaml
-            request: whs2920261229
+            request: ws2920261229
           - config: formalization/Config/SupportCorrection5.json
             metadata: formalization/metadata/SupportCorrection5/formalization.yaml
-            request: whs3020261229
+            request: ws3020261229
           - config: formalization/Config/SupportCorrection6.json
             metadata: formalization/metadata/SupportCorrection6/formalization.yaml
-            request: whs3120261229
+            request: ws3120261229
           - config: formalization/Config/SupportLattice.json
             metadata: formalization/metadata/SupportLattice/formalization.yaml
-            request: whs3220261229
+            request: ws3220261229
           - config: formalization/Config/SupportTransfer.json
             metadata: formalization/metadata/SupportTransfer/formalization.yaml
-            request: whs3320261229
+            request: ws3320261229
           - config: formalization/Config/SupportCoins1.json
             metadata: formalization/metadata/SupportCoins1/formalization.yaml
-            request: whs3420261229
+            request: ws3420261229
           - config: formalization/Config/SupportCoins2.json
             metadata: formalization/metadata/SupportCoins2/formalization.yaml
-            request: whs3520261229
+            request: ws3520261229
           - config: formalization/Config/SupportCoins3.json
             metadata: formalization/metadata/SupportCoins3/formalization.yaml
-            request: whs3620261229
+            request: ws3620261229
           - config: formalization/Config/SupportCoins4.json
             metadata: formalization/metadata/SupportCoins4/formalization.yaml
-            request: whs3720261229
+            request: ws3720261229
           - config: formalization/Config/SupportCoins5.json
             metadata: formalization/metadata/SupportCoins5/formalization.yaml
-            request: whs3820261229
+            request: ws3820261229
           - config: formalization/Config/SupportCoins6.json
             metadata: formalization/metadata/SupportCoins6/formalization.yaml
-            request: whs3920261229
+            request: ws3920261229
           - config: formalization/Config/SupportCoins7.json
             metadata: formalization/metadata/SupportCoins7/formalization.yaml
-            request: whs4020261229
+            request: ws4020261229
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
     with:
       repository: ${{ github.repository }}
