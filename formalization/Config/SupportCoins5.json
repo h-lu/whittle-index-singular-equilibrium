@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.SupportCoins5",
+  "solution_module": "Solutions.SupportCoins5",
+  "theorem_names": [
+    "Whittle.Proofs.supportCoins5"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.SupportAverage",
+  "solution_module": "Solutions.SupportAverage",
+  "theorem_names": [
+    "Whittle.Proofs.supportAverage"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

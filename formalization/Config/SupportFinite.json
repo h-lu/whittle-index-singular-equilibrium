@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.SupportFinite",
+  "solution_module": "Solutions.SupportFinite",
+  "theorem_names": [
+    "Whittle.Proofs.supportFinite"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

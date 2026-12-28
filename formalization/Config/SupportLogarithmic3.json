@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.SupportLogarithmic3",
+  "solution_module": "Solutions.SupportLogarithmic3",
+  "theorem_names": [
+    "Whittle.Proofs.supportLogarithmic3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

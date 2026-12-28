@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.SupportSingle",
+  "solution_module": "Solutions.SupportSingle",
+  "theorem_names": [
+    "Whittle.Proofs.supportSingle"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

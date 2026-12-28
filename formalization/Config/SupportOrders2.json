@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.SupportOrders2",
+  "solution_module": "Solutions.SupportOrders2",
+  "theorem_names": [
+    "Whittle.Proofs.supportOrders2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

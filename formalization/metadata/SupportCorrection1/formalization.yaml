@@ -1,0 +1,69 @@
+version: v0.4
+project:
+  name: Attraction and optimality gaps for Whittle's index policy at a singular equilibrium
+  description: Exact finite-population restless bandit models with integer activation
+    quotas, stationary concentration under uniform attraction, a four-state pointwise
+    attracting singular equilibrium with logarithmic Whittle loss, Gaussian leading
+    terms and optimal control, second-order corrections, and a variance-driven second-order
+    gain.
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.OC
+  - math.PR
+  msc2020:
+  - 90C40
+  - 60J10
+  - 60F05
+sources:
+- title: Attraction and optimality gaps for Whittle's index policy at a singular equilibrium
+  authors:
+  - Haibo Lu
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  location: https://github.com/h-lu/whittle-index-singular-equilibrium/blob/5f54c98f69d21a9e8963306265e0e30af2c55c02/paper.pdf
+  note: 37-page manuscript, sections 1–8 and appendices A and B.
+status:
+  scope: '1 frozen support proposition(s): Whittle.Support.OneStepGoal. Original 101-fold
+    conjunction remains proved as Whittle.Proofs.allSupport.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  notes: Proof-side status; the independent canonical Challenge contains an intentional
+    target-only placeholder. Local exact declaration closure and proof check passed;
+    this official group is pending.
+  main_results:
+  - declaration: Whittle.Proofs.supportCorrection1
+    file: Solutions/SupportCorrection1.lean
+    sorry_count: 0
+    comparator_config: Config/SupportCorrection1.json
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3 Astra
+    tool_setup: Lean 4.36.0 and pinned Mathlib; local LeanChecker, Con-Ron and NanoDa.
+  notes: AI-assisted statement alignment, proof development, independent semantic
+    review and local export replays.
+alignment:
+  namespace: Whittle
+  statements:
+  - source: '1 frozen support proposition(s): Whittle.Support.OneStepGoal'
+    lean: Whittle.Proofs.supportCorrection1
+    module: Solutions.SupportCorrection1
+    status: proved
+review:
+  status: Original statement semantic review and local proof verification completed;
+    this protected official comparison pending.
+  notes: 111 exact frozen targets, 389 definitions and conjunctions, 653 independently
+    rebuilt source modules, 3265 identical build products and 39 accepted full local
+    export streams.

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.SupportCorrection4",
+  "solution_module": "Solutions.SupportCorrection4",
+  "theorem_names": [
+    "Whittle.Proofs.supportCorrection4"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

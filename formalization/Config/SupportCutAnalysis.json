@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.SupportCutAnalysis",
+  "solution_module": "Solutions.SupportCutAnalysis",
+  "theorem_names": [
+    "Whittle.Proofs.supportCutAnalysis"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

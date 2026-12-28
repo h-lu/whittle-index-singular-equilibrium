@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.SupportRounding",
+  "solution_module": "Solutions.SupportRounding",
+  "theorem_names": [
+    "Whittle.Proofs.supportRounding"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

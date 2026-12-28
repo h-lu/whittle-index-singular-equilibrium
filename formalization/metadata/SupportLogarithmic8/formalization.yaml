@@ -29,21 +29,22 @@ sources:
   location: https://github.com/h-lu/whittle-index-singular-equilibrium/blob/5f54c98f69d21a9e8963306265e0e30af2c55c02/paper.pdf
   note: 37-page manuscript, sections 1–8 and appendices A and B.
 status:
-  scope: All ten frozen research targets and all 101 frozen support obligations proved
-    locally. The support conjunction is included in the official verification workflow.
+  scope: '1 frozen support proposition(s): Whittle.Support.Logarithmic.JordanGoal.
+    Original 101-fold conjunction remains proved as Whittle.Proofs.allSupport.'
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
   - propext
   - Quot.sound
   - Classical.choice
-  notes: Proof-side status; Challenges contain intentional comparison-only placeholders.
-    Official protected verification pending.
+  notes: Proof-side status; the independent canonical Challenge contains an intentional
+    target-only placeholder. Local exact declaration closure and proof check passed;
+    this official group is pending.
   main_results:
-  - declaration: Whittle.Proofs.allSupport
-    file: Solutions/SupportAll.lean
+  - declaration: Whittle.Proofs.supportLogarithmic8
+    file: Solutions/SupportLogarithmic8.lean
     sorry_count: 0
-    comparator_config: Config/SupportAll.json
+    comparator_config: Config/SupportLogarithmic8.json
 automation:
   methods:
   - method: agent
@@ -56,13 +57,13 @@ automation:
 alignment:
   namespace: Whittle
   statements:
-  - source: allSupport
-    lean: Whittle.Proofs.allSupport
-    module: Solutions.SupportAll
+  - source: '1 frozen support proposition(s): Whittle.Support.Logarithmic.JordanGoal'
+    lean: Whittle.Proofs.supportLogarithmic8
+    module: Solutions.SupportLogarithmic8
     status: proved
 review:
-  status: Local statement semantic review and proof verification completed; official
-    protected verification pending.
+  status: Original statement semantic review and local proof verification completed;
+    this protected official comparison pending.
   notes: 111 exact frozen targets, 389 definitions and conjunctions, 653 independently
     rebuilt source modules, 3265 identical build products and 39 accepted full local
     export streams.

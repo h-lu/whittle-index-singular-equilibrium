@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.SupportLogarithmic7",
+  "solution_module": "Solutions.SupportLogarithmic7",
+  "theorem_names": [
+    "Whittle.Proofs.supportLogarithmic7"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

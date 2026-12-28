@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.SupportFluid",
+  "solution_module": "Solutions.SupportFluid",
+  "theorem_names": [
+    "Whittle.Proofs.supportFluid"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

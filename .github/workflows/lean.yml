@@ -39,9 +39,6 @@ jobs:
           - config: formalization/Config/Stationary.json
             metadata: formalization/metadata/Stationary/formalization.yaml
             request: wh0720261228
-          - config: formalization/Config/SupportAll.json
-            metadata: formalization/metadata/SupportAll/formalization.yaml
-            request: wh0820261228
           - config: formalization/Config/Uniform.json
             metadata: formalization/metadata/Uniform/formalization.yaml
             request: wh0920261228

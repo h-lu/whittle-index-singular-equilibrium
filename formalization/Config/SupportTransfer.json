@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.SupportTransfer",
+  "solution_module": "Solutions.SupportTransfer",
+  "theorem_names": [
+    "Whittle.Proofs.supportTransfer"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

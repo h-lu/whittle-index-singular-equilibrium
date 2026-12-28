@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.SupportLogarithmic8",
+  "solution_module": "Solutions.SupportLogarithmic8",
+  "theorem_names": [
+    "Whittle.Proofs.supportLogarithmic8"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

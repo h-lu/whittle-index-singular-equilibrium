@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.SupportLogarithmic5",
+  "solution_module": "Solutions.SupportLogarithmic5",
+  "theorem_names": [
+    "Whittle.Proofs.supportLogarithmic5"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.SupportSampling",
+  "solution_module": "Solutions.SupportSampling",
+  "theorem_names": [
+    "Whittle.Proofs.supportSampling"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

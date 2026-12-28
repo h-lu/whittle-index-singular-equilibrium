@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.SupportLattice",
+  "solution_module": "Solutions.SupportLattice",
+  "theorem_names": [
+    "Whittle.Proofs.supportLattice"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
