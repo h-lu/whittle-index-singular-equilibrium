@@ -1,8 +1,12 @@
 # Attraction and optimality gaps for Whittle’s index policy at a singular equilibrium
 
+[![Official Lean CI: 10 principal targets passed](https://img.shields.io/badge/Lean_CI-10%2F10_passed-brightgreen)](https://github.com/h-lu/whittle-index-singular-equilibrium/actions/runs/52328888301) [![Official Lean CI: 101 supporting obligations passed](https://img.shields.io/badge/Support_CI-101%2F101_passed-brightgreen)](https://github.com/h-lu/whittle-index-singular-equilibrium/actions/runs/52329394164)
+
+**Formalization scope:** 10 principal targets and 101 supporting obligations passed official verification in separate runs; see the exact goal-to-proof table. [official run 1](https://github.com/h-lu/whittle-index-singular-equilibrium/actions/runs/52328888301) · [official run 2](https://github.com/h-lu/whittle-index-singular-equilibrium/actions/runs/52329394164).
+
 **Haibo Lu · Shanghai Institute of Technology**
 
-[![Official Lean CI: 10 principal targets passed](https://img.shields.io/badge/Lean_CI-10%2F10_passed-brightgreen)](https://github.com/h-lu/whittle-index-singular-equilibrium/actions/runs/52328888301) [![Official Lean CI: 101 supporting obligations passed](https://img.shields.io/badge/Support_CI-101%2F101_passed-brightgreen)](https://github.com/h-lu/whittle-index-singular-equilibrium/actions/runs/52329394164)
+ 
 
 [Read the paper (PDF, 37 pages)](paper.pdf) · [LaTeX source](src/paper.tex) · [Exact reproducibility materials](evidence/README.md)
 
